@@ -250,7 +250,7 @@ describe('ScraperUtils', () => {
         });
 
         describe('Bank vendors', () => {
-            const bankVendors = ['mizrahi', 'leumi', 'discount', 'yahav', 'beinleumi', 'otsarHahayal'];
+            const bankVendors = ['mizrahi', 'leumi', 'yahav', 'beinleumi', 'otsarHahayal'];
 
             bankVendors.forEach(vendor => {
                 it(`should use username and password for ${vendor}`, () => {
@@ -260,6 +260,56 @@ describe('ScraperUtils', () => {
                     });
                     expect(result.username).toBe('bankuser');
                     expect(result.password).toBe('bankpass');
+                });
+            });
+        });
+
+        describe('Discount (issue #125)', () => {
+            const expected = { id: '000000018', password: 'dummy-pass', num: 'ABC123' };
+
+            it('maps the manual scrape form (id, bankAccountNumber)', () => {
+                const result = prepareCredentials('discount', {
+                    id: '000000018', password: 'dummy-pass', bankAccountNumber: 'ABC123'
+                });
+                expect(result).toMatchObject(expected);
+                expect(result.username).toBeUndefined();
+            });
+
+            it('maps the single-account sync payload (username holds the ID, num)', () => {
+                const result = prepareCredentials('discount', {
+                    username: '000000018', password: 'dummy-pass', num: 'ABC123'
+                });
+                expect(result).toMatchObject(expected);
+            });
+
+            it('maps the sync-all payload (id null, bank_account_number)', () => {
+                const result = prepareCredentials('discount', {
+                    username: '000000018', password: 'dummy-pass', id: null,
+                    card6Digits: null, bank_account_number: 'ABC123'
+                });
+                expect(result).toMatchObject(expected);
+            });
+
+            it('prefers an explicit id over username and keeps leading zeros', () => {
+                const result = prepareCredentials('discount', {
+                    id: '012345678', username: 'other', password: 'p', num: 'n'
+                });
+                expect(result.id).toBe('012345678');
+            });
+
+            it('returns strings (never undefined) so Puppeteer can type them', () => {
+                const result = prepareCredentials('discount', {});
+                expect(result).toMatchObject({ id: '', password: '', num: '' });
+            });
+
+            ['manual form', 'single sync', 'sync all'].forEach((name, i) => {
+                const raw = [
+                    { id: '000000018', password: 'dummy-pass', bankAccountNumber: 'ABC123' },
+                    { username: '000000018', password: 'dummy-pass', num: 'ABC123' },
+                    { username: '000000018', password: 'dummy-pass', id: null, bank_account_number: 'ABC123' },
+                ][i];
+                it(`passes validation end to end for the ${name} payload`, () => {
+                    expect(() => validateCredentials(prepareCredentials('discount', raw), 'discount')).not.toThrow();
                 });
             });
         });
@@ -314,6 +364,26 @@ describe('ScraperUtils', () => {
             it('should not throw when credentials are valid', () => {
                 expect(() => validateCredentials({ userCode: 'code', password: 'pass' }, 'hapoalim'))
                     .not.toThrow();
+            });
+        });
+
+        describe('Discount', () => {
+            it('accepts id, password and num', () => {
+                expect(() => validateCredentials({ id: '1', password: 'p', num: 'n' }, 'discount')).not.toThrow();
+            });
+
+            ['id', 'password', 'num'].forEach(field => {
+                it(`rejects a missing ${field}`, () => {
+                    const creds: Record<string, string> = { id: '1', password: 'p', num: 'n' };
+                    creds[field] = '';
+                    expect(() => validateCredentials(creds, 'discount'))
+                        .toThrow(/id, password, and num \(identification code\) are required/);
+                });
+            });
+
+            it('no longer requires username', () => {
+                expect(() => validateCredentials({ id: '1', password: 'p', num: 'n' }, 'discount')).not.toThrow();
+                expect(() => validateCredentials({ username: 'u', password: 'p' }, 'discount')).toThrow();
             });
         });
 

@@ -263,7 +263,18 @@ export function prepareCredentials(vendor, rawCredentials) {
     } else if (phoneNumber) {
       credentials.phoneNumber = String(phoneNumber);
     }
-  } else if (STANDARD_BANK_VENDORS.includes(vendor) || BEINLEUMI_GROUP_VENDORS.includes(vendor) || vendor === 'igud' || vendor === 'massad' || vendor === 'discount') {
+  } else if (vendor === 'discount') {
+    // Discount's scraper logs in with { id, password, num } (israeli-bank-scrapers
+    // loginFields: ['id', 'password', 'num']), where num is the user identification
+    // code (קוד מזהה). The callers name these fields differently:
+    //   - manual scrape form:   id, password, bankAccountNumber
+    //   - single-account sync:  username (holds the ID), password, num
+    //   - sync-all (from DB):   username (holds the ID), id (id_number column), password, bank_account_number
+    // Sending username instead of id made Puppeteer throw "text is not iterable" (issue #125).
+    credentials.id = String(id || username || rawCredentials.id_number || '');
+    credentials.password = String(password || '');
+    credentials.num = String(num || rawCredentials.bank_account_number || rawCredentials.bankAccountNumber || '');
+  } else if (STANDARD_BANK_VENDORS.includes(vendor) || BEINLEUMI_GROUP_VENDORS.includes(vendor) || vendor === 'igud' || vendor === 'massad') {
     // Standard bank login (username + password, sometimes num)
     credentials.username = username;
     credentials.password = password;
@@ -297,6 +308,10 @@ export function validateCredentials(credentials, vendor) {
     }
     if (!credentials.otpLongTermToken && !credentials.phoneNumber) {
       throw new Error(`Invalid credentials for ${vendor}: either otpLongTermToken or phoneNumber is required.`);
+    }
+  } else if (vendor === 'discount') {
+    if (!credentials.id || !credentials.password || !credentials.num) {
+      throw new Error(`Invalid credentials for ${vendor}: id, password, and num (identification code) are required.`);
     }
   } else if (vendor === 'isracard' || vendor === 'amex') {
     if (!credentials.id || !credentials.card6Digits || !credentials.password) {
