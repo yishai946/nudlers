@@ -221,6 +221,13 @@ describe('Sync Reporting and Audit', () => {
                 expect.any(Number)
             );
             expect(mockRes.status).toHaveBeenCalledWith(200);
+
+            // The audit row must not record the login username (it is stored unencrypted)
+            expect(scraperUtils.insertScrapeAudit).toHaveBeenCalledWith(
+                expect.anything(), 'manual', 'hapoalim', expect.any(Date)
+            );
+            const auditArgs = (scraperUtils.insertScrapeAudit as any).mock.calls.at(-1);
+            expect(auditArgs).not.toContain('user');
         });
     });
 });

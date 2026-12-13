@@ -50,7 +50,8 @@ import {
     applyCategoryMappings,
     prepareCredentials,
     validateCredentials,
-    insertTransaction
+    insertTransaction,
+    getAuditSource
 } from '../pages/api/utils/scraperUtils';
 
 
@@ -346,6 +347,24 @@ describe('ScraperUtils', () => {
                 expect(result.otpLongTermToken).toBe('long.lived.jwt');
                 expect(result.phoneNumber).toBeUndefined();
             });
+        });
+    });
+
+    describe('getAuditSource', () => {
+        it('uses the account nickname when present', () => {
+            expect(getAuditSource({ nickname: '  My Discount  ', username: '000000018' })).toBe('My Discount');
+        });
+
+        it("falls back to 'manual' and never returns a login credential", () => {
+            const creds = { username: '000000018', id: '012345678', userCode: 'AB12', password: 'p' };
+            expect(getAuditSource(creds)).toBe('manual');
+            expect(getAuditSource({ ...creds, nickname: '   ' })).toBe('manual');
+        });
+
+        it("returns 'manual' for missing or non-object credentials", () => {
+            expect(getAuditSource(undefined)).toBe('manual');
+            expect(getAuditSource(null)).toBe('manual');
+            expect(getAuditSource({ nickname: 123 })).toBe('manual');
         });
     });
 

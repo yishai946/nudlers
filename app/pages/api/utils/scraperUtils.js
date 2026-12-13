@@ -620,6 +620,17 @@ export async function claimCardOwnership(client, accountNumber, vendor, credenti
 }
 
 /**
+ * What to record as scrape_events.triggered_by for a manual / single-account scrape.
+ * Never a login credential: this column is stored unencrypted and shown in the sync
+ * history. Previously it stored credentials.username || credentials.id, which for most
+ * banks is the user's ID number.
+ */
+export function getAuditSource(credentials) {
+  const nickname = typeof credentials?.nickname === 'string' ? credentials.nickname.trim() : '';
+  return nickname || 'manual';
+}
+
+/**
  * Insert a scrape audit row
  */
 export async function insertScrapeAudit(client, triggeredBy, vendor, startDate, message = 'Scrape initiated') {

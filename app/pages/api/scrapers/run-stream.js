@@ -6,6 +6,7 @@ import {
   validateCredentials,
   getScraperOptions,
   insertScrapeAudit,
+  getAuditSource,
   updateScrapeAudit,
   updateCredentialLastSynced,
   getFetchCategoriesSetting,
@@ -231,7 +232,7 @@ async function handler(req, res) {
     };
 
     // Insert audit row
-    const triggeredBy = credentials?.username || credentials?.id || credentials?.nickname || 'unknown';
+    const triggeredBy = getAuditSource(credentials);
     auditId = await insertScrapeAudit(client, triggeredBy, options.companyId, new Date(options.startDate));
 
     sendSSE(res, 'progress', {
