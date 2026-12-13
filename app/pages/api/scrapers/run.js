@@ -12,6 +12,7 @@ import {
   getScraperOptions,
   getPreparePage,
   insertScrapeAudit,
+  getAuditSource,
   updateScrapeAudit,
   updateCredentialLastSynced,
 
@@ -98,7 +99,7 @@ async function handler(req, res) {
     };
 
     // Insert audit row
-    const triggeredBy = credentials?.username || credentials?.id || credentials?.nickname || 'unknown';
+    const triggeredBy = getAuditSource(credentials);
     auditId = await insertScrapeAudit(client, triggeredBy, options.companyId, new Date(options.startDate));
 
     // Get retry settings
