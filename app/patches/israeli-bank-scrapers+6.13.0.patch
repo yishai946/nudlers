@@ -1,0 +1,17 @@
+diff --git a/node_modules/israeli-bank-scrapers/lib/scrapers/discount.js b/node_modules/israeli-bank-scrapers/lib/scrapers/discount.js
+index 730371d..feef40b 100644
+--- a/node_modules/israeli-bank-scrapers/lib/scrapers/discount.js
++++ b/node_modules/israeli-bank-scrapers/lib/scrapers/discount.js
+@@ -52,10 +52,11 @@ async function fetchAccountData(page, options) {
+   const startDate = options.startDate || defaultStartMoment.toDate();
+   const startMoment = _moment.default.max(defaultStartMoment, (0, _moment.default)(startDate));
+   const startDateStr = startMoment.format(DATE_FORMAT);
++  const endDateStr = (0, _moment.default)().format(DATE_FORMAT);
+   const accounts = accountInfo.UserAccountsData.UserAccounts.map(acc => acc.NewAccountInfo.AccountID);
+   const accountsData = [];
+   for (const accountNumber of accounts) {
+-    const txnsUrl = `${apiSiteUrl}/lastTransactions/${accountNumber}/Date?IsCategoryDescCode=True&IsTransactionDetails=True&IsEventNames=True&IsFutureTransactionFlag=True&FromDate=${startDateStr}`;
++    const txnsUrl = `${apiSiteUrl}/lastTransactions/transactions/${accountNumber}/ByDate?FromDate=${startDateStr}&ToDate=${endDateStr}&IsTransactionDetails=True&IsFutureTransactionFlag=True&IsEventNames=True&IsCategoryDescCode=True`;
+     const txnsResult = await (0, _fetch.fetchGetWithinPage)(page, txnsUrl);
+     if (!txnsResult || txnsResult.Error || !txnsResult.CurrentAccountLastTransactions) {
+       return {
