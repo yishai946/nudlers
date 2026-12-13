@@ -15,3 +15,56 @@ index 730371d..feef40b 100644
      const txnsResult = await (0, _fetch.fetchGetWithinPage)(page, txnsUrl);
      if (!txnsResult || txnsResult.Error || !txnsResult.CurrentAccountLastTransactions) {
        return {
+diff --git a/node_modules/israeli-bank-scrapers/lib/scrapers/visa-cal.js b/node_modules/israeli-bank-scrapers/lib/scrapers/visa-cal.js
+index 1e38c90..4af98aa 100644
+--- a/node_modules/israeli-bank-scrapers/lib/scrapers/visa-cal.js
++++ b/node_modules/israeli-bank-scrapers/lib/scrapers/visa-cal.js
+@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
+   value: true
+ });
+ exports.default = void 0;
++exports.isInvalidPasswordErrorUrl = isInvalidPasswordErrorUrl;
+ var _moment = _interopRequireDefault(require("moment"));
+ var _debug = require("../helpers/debug");
+ var _elementsInteractions = require("../helpers/elements-interactions");
+@@ -81,8 +82,29 @@ async function getLoginFrame(page) {
+   }
+   return frame;
+ }
++/**
++ * The current site shows a rejected login by routing the login iframe to an error route instead of the
++ * .general-error element: digital-web.cal-online.co.il/calconnect/error;...;error=<message>, or, after
++ * /regular-login, connect.cal-online.co.il/error;...;error=<message>.
++ * Backported from eshaham/israeli-bank-scrapers PR #1184.
++ */
++function isInvalidPasswordErrorUrl(frameUrl) {
++  const url = safeDecodeURIComponent(frameUrl);
++  const isErrorRoute = url.includes('/calconnect/error') || /^https:\/\/connect\.cal-online\.co\.il\/error\b/.test(url);
++  return isErrorRoute && url.includes(InvalidPasswordMessage);
++}
++function safeDecodeURIComponent(value) {
++  try {
++    return decodeURIComponent(value);
++  } catch {
++    return value;
++  }
++}
+ async function hasInvalidPasswordError(page) {
+   const frame = await getLoginFrame(page);
++  if (isInvalidPasswordErrorUrl(frame.url())) {
++    return true;
++  }
+   const errorFound = await (0, _elementsInteractions.elementPresentOnPage)(frame, 'div.general-error > div');
+   const errorMessage = errorFound ? await (0, _elementsInteractions.pageEval)(frame, 'div.general-error > div', '', item => {
+     return item.innerText;
+@@ -286,6 +308,10 @@ class VisaCalScraper extends _baseScraperWithBrowser.BaseScraperWithBrowser {
+           if (currentUrl.endsWith('dashboard')) return;
+           const requiresChangePassword = await hasChangePasswordForm(this.page);
+           if (requiresChangePassword) return;
++          // A rejected login only navigates the iframe, never the page, so the wait above times
++          // out. Return and let possibleResults report INVALID_PASSWORD instead of a timeout.
++          const invalidPassword = await hasInvalidPasswordError(this.page).catch(() => false);
++          if (invalidPassword) return;
+           throw e;
+         }
+       },
