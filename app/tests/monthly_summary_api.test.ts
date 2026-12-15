@@ -248,7 +248,9 @@ describe('Monthly Summary API Endpoint', () => {
             await handler(mockReq, mockRes);
 
             const [sql] = mockClient.query.mock.calls[0];
-            expect(sql).toContain('GROUP BY COALESCE(NULLIF(t.category, \'\'), \'Uncategorized\')');
+            expect(sql).toContain('GROUP BY 1');
+            // Card-bill debits and own-account transfers stay out of category totals
+            expect(sql).toContain("WHERE t.date >= $1::date AND t.date <= $2::date AND NOT (");
             expect(sql).toContain('ORDER BY SUM(t.price) ASC');
 
             expect(mockRes.json).toHaveBeenCalledWith({

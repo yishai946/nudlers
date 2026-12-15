@@ -4,6 +4,7 @@ import { getDB } from "../db";
 import { getBillingCycleSql } from "../../../utils/transaction_logic";
 import { getBillingCycleStartDay } from "../utils/scraperUtils";
 import { BANK_VENDORS } from "../../../utils/constants";
+import { flowTypeSql } from "../../../utils/flowClassification";
 import logger from '../../../utils/logger.js';
 
 const handler = async (req, res) => {
@@ -289,6 +290,7 @@ const getTransactions = createApiHandler({
           t.transaction_type,
           t.is_favorite,
           t.notes,
+          ${flowTypeSql('t')} as flow_type,
           vc.nickname as vendor_nickname,
           vc.card6_digits as card6_digits_encrypted
         FROM transactions t

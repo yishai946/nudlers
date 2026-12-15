@@ -43,6 +43,8 @@ export interface DetectedRecurringPayment {
  * @param {DetectionTransaction[]} transactions - List of transaction objects
  * @returns {DetectedRecurringPayment[]} - List of detected recurring payments
  */
+const MERGE_WINDOW_DAYS = 7;
+
 export function detectRecurringPayments(transactions: DetectionTransaction[]): DetectedRecurringPayment[] {
     // 1. Group by normalized name and card
     type ProcessedTransaction = Omit<DetectionTransaction, 'date'> & { date: Date; price_raw: number };
@@ -136,9 +138,30 @@ export function detectRecurringPayments(transactions: DetectionTransaction[]): D
         // 3. Fallback: Check if the entire group (variable amounts) shows a strong pattern
         // This is crucial for things like credit card settlements which vary in amount but are regular in time
         if (!foundPatterns) {
+            // A salary or bill sometimes arrives in two parts a few days apart
+            // (e.g. a main payment and a small correction). Merge parts that land
+            // within a week so the monthly rhythm stays visible.
+            const merged: ProcessedTransaction[] = [];
+            groupTransactions.forEach(t => {
+                const prev = merged[merged.length - 1];
+                if (prev && (t.date.getTime() - prev.date.getTime()) / (1000 * 60 * 60 * 24) <= MERGE_WINDOW_DAYS) {
+                    merged[merged.length - 1] = {
+                        ...prev,
+                        price_raw: prev.price_raw + t.price_raw,
+                        price: prev.price + t.price,
+                    };
+                } else {
+                    merged.push({ ...t });
+                }
+            });
+            // Merged groups need at least three payments, so two close purchases
+            // and one later one are not mistaken for a pattern.
+            const didMerge = merged.length < groupTransactions.length;
+            if (merged.length < 2 || (didMerge && merged.length < 3)) continue;
+
             const groupGaps: number[] = [];
-            for (let i = 1; i < groupTransactions.length; i++) {
-                const diffDays = Math.round((groupTransactions[i].date.getTime() - groupTransactions[i - 1].date.getTime()) / (1000 * 60 * 60 * 24));
+            for (let i = 1; i < merged.length; i++) {
+                const diffDays = Math.round((merged[i].date.getTime() - merged[i - 1].date.getTime()) / (1000 * 60 * 60 * 24));
                 groupGaps.push(diffDays);
             }
 
@@ -150,9 +173,9 @@ export function detectRecurringPayments(transactions: DetectionTransaction[]): D
             else if (biMonthlyGaps >= groupGaps.length * 0.7) frequency = 'bi-monthly';
 
             if (frequency) {
-                const lastItem = groupTransactions[groupTransactions.length - 1];
-                const totalRawAmount = groupTransactions.reduce((sum, it) => sum + it.price_raw, 0);
-                const avgRawAmount = totalRawAmount / groupTransactions.length;
+                const lastItem = merged[merged.length - 1];
+                const totalRawAmount = merged.reduce((sum, it) => sum + it.price_raw, 0);
+                const avgRawAmount = totalRawAmount / merged.length;
 
                 recurringPayments.push({
                     name: lastItem.name,
@@ -161,12 +184,12 @@ export function detectRecurringPayments(transactions: DetectionTransaction[]): D
                     account_number: lastItem.account_number,
                     monthly_amount: Math.abs(avgRawAmount),
                     price: avgRawAmount,
-                    month_count: groupTransactions.length,
+                    month_count: merged.length,
                     last_charge_date: lastItem.date,
                     last_billing_date: lastItem.processed_date ? new Date(lastItem.processed_date) : undefined,
                     frequency: frequency,
-                    months: [...new Set(groupTransactions.map(it => `${it.date.getFullYear()}-${String(it.date.getMonth() + 1).padStart(2, '0')}`).reverse() as string[])],
-                    occurrences: groupTransactions.map(it => ({ date: it.date, amount: it.price_raw })).reverse(),
+                    months: [...new Set(merged.map(it => `${it.date.getFullYear()}-${String(it.date.getMonth() + 1).padStart(2, '0')}`).reverse() as string[])],
+                    occurrences: merged.map(it => ({ date: it.date, amount: it.price_raw })).reverse(),
                     next_payment_date: calculateNextPayment(lastItem.date, frequency === 'monthly' ? 1 : 2),
                     transaction_type: lastItem.transaction_type,
                     bank_nickname: lastItem.bank_nickname,

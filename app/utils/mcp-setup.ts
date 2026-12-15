@@ -34,6 +34,21 @@ async function apiRequest<T>(
     return response.json() as Promise<T>;
 }
 
+// Card-bill debits and own-account transfers are not spending: the card's own
+// purchases are already counted. Rows from /transactions carry flow_type.
+const NON_SPEND_FLOWS = ["card_settlement", "internal_transfer"];
+function spendRows<T extends { flow_type?: string }>(rows: T[]): T[] {
+    return rows.filter((r) => !NON_SPEND_FLOWS.includes(r?.flow_type ?? ""));
+}
+
+// Label a transaction line: income, and a note for rows that are not spending.
+function flowNote(t: any): string {
+    if (t?.flow_type === "card_settlement") return " [card bill, purchases counted on the card]";
+    if (t?.flow_type === "internal_transfer") return " [transfer between own accounts]";
+    if (Number(t?.price) > 0) return " [income/refund]";
+    return "";
+}
+
 // Sum only charges (negative amounts, app-wide convention) as positive spend;
 // refunds/income are excluded so they don't inflate "Total Spending" figures.
 function totalSpend(amounts: Array<number | string | null | undefined>): number {
@@ -136,12 +151,16 @@ export function createMcpServer() {
                 let totalCardExpenses = 0;
                 let totalBankIncome = 0;
                 let totalBankExpenses = 0;
+                let totalCardSettlements = 0;
+                let totalInternalTransfers = 0;
 
                 const lines = data.map((row: any) => {
                     const cardExpenses = groupBy === "description" ? -Number(row.amount) : Number(row.card_expenses);
                     totalCardExpenses += cardExpenses || 0;
                     totalBankIncome += Number(row.bank_income) || 0;
                     totalBankExpenses += Number(row.bank_expenses) || 0;
+                    totalCardSettlements += Number(row.card_settlements) || 0;
+                    totalInternalTransfers += Number(row.internal_transfers) || 0;
 
                     if (groupBy === "description") {
                         return `• ${row.description} (${row.category || "Uncategorized"}): ${formatCurrency(cardExpenses)} (${row.transaction_count} transactions)`;
@@ -167,6 +186,10 @@ export function createMcpServer() {
                         `📈 Total Bank Income: ${formatCurrency(totalBankIncome)}`,
                         `📉 Total Bank Expenses: ${formatCurrency(totalBankExpenses)}`,
                         `💰 Net Balance: ${formatCurrency(totalBankIncome - totalBankExpenses - totalCardExpenses)}`,
+                        "",
+                        "--- Not counted as income or spending ---",
+                        `🔁 Card bills paid from the bank: ${formatCurrency(totalCardSettlements)} (their purchases are in Card Expenses)`,
+                        `↔️ Transfers between own accounts (net): ${formatCurrency(totalInternalTransfers)}`,
                     ]),
                 ].join("\n");
 
@@ -233,7 +256,7 @@ export function createMcpServer() {
                     };
                 }
 
-                const total = totalSpend(data.map((t) => t.price));
+                const total = totalSpend(spendRows(data).map((t) => t.price));
 
                 const transactions = data.slice(0, 20).map((t: any) => {
                     const date = new Date(t.date).toLocaleDateString("he-IL");
@@ -345,13 +368,13 @@ export function createMcpServer() {
                     };
                 }
 
-                const total = totalSpend(data.map((t) => t.price));
+                const total = totalSpend(spendRows(data).map((t) => t.price));
 
                 const transactions = data.slice(0, 25).map((t: any) => {
                     const date = new Date(t.date).toLocaleDateString("he-IL");
                     const category = t.category || "Uncategorized";
                     const vendor = t.vendor_nickname || t.vendor;
-                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))} [${vendor}]`;
+                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))} [${vendor}]${flowNote(t)}`;
                 });
 
                 const summary = [
@@ -655,12 +678,12 @@ export function createMcpServer() {
 
                 // Sort by date descending
                 const sorted = data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-                const total = totalSpend(sorted.map((t) => t.price));
+                const total = totalSpend(spendRows(sorted).map((t) => t.price));
 
                 const transactions = sorted.slice(0, limit).map((t: any) => {
                     const date = new Date(t.date).toLocaleDateString("he-IL");
                     const category = t.category || "Uncategorized";
-                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))}`;
+                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))}${flowNote(t)}`;
                 });
 
                 const summary = [

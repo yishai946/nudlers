@@ -77,7 +77,7 @@ describe('Transactions API Endpoint', () => {
             const [sql, params] = mockClient.query.mock.calls[0];
 
             // Should NOT have WHERE clause for transaction_type
-            expect(sql).not.toContain('transaction_type =');
+            expect(sql).not.toMatch(/t\.transaction_type = \$\d/);
             expect(sql).toContain('date >= $1::date');
             expect(sql).toContain('date <= $2::date');
             // Default limit 100, offset 0
@@ -125,7 +125,7 @@ describe('Transactions API Endpoint', () => {
 
             const [sql, params] = mockClient.query.mock.calls[0];
             // 'all' should result in no WHERE transaction_type clause
-            expect(sql).not.toContain('transaction_type =');
+            expect(sql).not.toMatch(/t\.transaction_type = \$\d/);
             expect(params).toEqual(['2023-01-01', '2023-01-31', 100, 0]);
         });
 

@@ -2,6 +2,24 @@ import { createApiHandler } from "../../../utils/apiHandler";
 import { getBillingCycleSql } from "../../../utils/transaction_logic";
 import { getBillingCycleStartDay } from "../utils/scraperUtils";
 import { BANK_VENDORS } from "../../../utils/constants";
+import { isBankRowSql, isCardSettlementSql, isInternalTransferSql, isRealFlowSql } from "../../../utils/flowClassification";
+
+// Money-flow buckets. Bank rows are found by transaction_type (not only the 'Bank'
+// category), and card-bill debits and own-account transfers are kept out of
+// income and spending so card purchases are not counted twice.
+const BANK = isBankRowSql('t');
+const SETTLEMENT = isCardSettlementSql('t');
+const TRANSFER = isInternalTransferSql('t');
+const REAL = isRealFlowSql('t');
+const BANK_INCOME_SQL = `COALESCE(SUM(CASE WHEN ${BANK} AND t.price > 0 AND NOT ${TRANSFER} THEN t.price ELSE 0 END), 0)`;
+const BANK_EXPENSES_SQL = `COALESCE(SUM(CASE WHEN ${BANK} AND t.price < 0 AND ${REAL} THEN ABS(t.price) ELSE 0 END), 0)`;
+const CARD_EXPENSES_SQL = `COALESCE(SUM(CASE WHEN NOT ${BANK} AND COALESCE(t.category, 'Uncategorized') != 'Income' THEN -t.price ELSE 0 END), 0)`;
+const CARD_SETTLEMENTS_SQL = `COALESCE(SUM(CASE WHEN ${SETTLEMENT} THEN ABS(t.price) ELSE 0 END), 0)`;
+const INTERNAL_TRANSFERS_SQL = `COALESCE(SUM(CASE WHEN ${TRANSFER} THEN t.price ELSE 0 END), 0)`;
+const CATEGORY_SQL = `CASE
+          WHEN ${BANK} AND t.price > 0 AND COALESCE(NULLIF(t.category, ''), 'Uncategorized') = 'Uncategorized' THEN 'Income'
+          ELSE COALESCE(NULLIF(t.category, ''), 'Uncategorized')
+        END`;
 
 const handler = createApiHandler({
   query: async (req, client) => {
@@ -97,11 +115,9 @@ const handler = createApiHandler({
         count: `COUNT(DISTINCT (t.identifier, t.vendor)) ${dir}, COALESCE(RIGHT(t.account_number, 4), 'Unknown') ASC`,
         transaction_count: `COUNT(DISTINCT (t.identifier, t.vendor)) ${dir}, COALESCE(RIGHT(t.account_number, 4), 'Unknown') ASC`,
         _default: `(
-          COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price > 0 THEN t.price ELSE 0 END), 0) +
-          COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price < 0 THEN ABS(t.price) ELSE 0 END), 0) +
-          COALESCE(SUM(
-            CASE WHEN COALESCE(t.category, 'Uncategorized') NOT IN ('Bank', 'Income') THEN ABS(t.price) ELSE 0 END
-          ), 0)
+          ${BANK_INCOME_SQL} +
+          ${BANK_EXPENSES_SQL} +
+          ${CARD_EXPENSES_SQL}
         ) ${dir}, COALESCE(RIGHT(t.account_number, 4), 'Unknown') ASC`,
       },
       _default: {
@@ -135,14 +151,14 @@ const handler = createApiHandler({
     } else if (groupBy === 'category') {
       sql = `
         SELECT 
-          COALESCE(NULLIF(t.category, ''), 'Uncategorized') as category,
+          ${CATEGORY_SQL} as category,
           COALESCE(SUM(t.price), 0)::numeric as total,
           COALESCE(SUM(t.price), 0)::numeric as amount,
           COUNT(*)::integer as count,
           COUNT(*) OVER() as total_count
         FROM transactions t
-        ${whereClause}
-        GROUP BY COALESCE(NULLIF(t.category, ''), 'Uncategorized')
+        ${whereClause ? `${whereClause} AND ${REAL}` : `WHERE ${REAL}`}
+        GROUP BY 1
         ORDER BY ${orderClause}
         LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
       `;
@@ -151,19 +167,17 @@ const handler = createApiHandler({
         SELECT 
           COALESCE(RIGHT(t.account_number, 4), 'Unknown') as last4digits,
           COUNT(DISTINCT (t.identifier, t.vendor)) as transaction_count,
-          COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price > 0 THEN t.price ELSE 0 END), 0)::numeric as bank_income,
-          COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price < 0 THEN ABS(t.price) ELSE 0 END), 0)::numeric as bank_expenses,
-          COALESCE(SUM(
-            CASE WHEN COALESCE(t.category, 'Uncategorized') NOT IN ('Bank', 'Income') THEN ABS(t.price) ELSE 0 END
-          ), 0)::numeric as card_expenses,
+          ${BANK_INCOME_SQL}::numeric as bank_income,
+          ${BANK_EXPENSES_SQL}::numeric as bank_expenses,
+          ${CARD_EXPENSES_SQL}::numeric as card_expenses,
+          ${CARD_SETTLEMENTS_SQL}::numeric as card_settlements,
+          ${INTERNAL_TRANSFERS_SQL}::numeric as internal_transfers,
           COALESCE(SUM(CASE WHEN t.price > 0 THEN t.price ELSE 0 END), 0)::numeric as total_income,
           COALESCE(SUM(CASE WHEN t.price < 0 THEN ABS(t.price) ELSE 0 END), 0)::numeric as total_outflow,
           (
-            COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price > 0 THEN t.price ELSE 0 END), 0) -
-            COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price < 0 THEN ABS(t.price) ELSE 0 END), 0) -
-            COALESCE(SUM(
-              CASE WHEN COALESCE(t.category, 'Uncategorized') NOT IN ('Bank', 'Income') THEN ABS(t.price) ELSE 0 END
-            ), 0)
+            ${BANK_INCOME_SQL} -
+            ${BANK_EXPENSES_SQL} -
+            ${CARD_EXPENSES_SQL}
           )::numeric as net_balance,
           COALESCE(ba.id, vc.id) as bank_account_id,
           COALESCE(ba.nickname, co.custom_bank_account_nickname, vc.nickname) as bank_account_nickname,
@@ -190,11 +204,11 @@ const handler = createApiHandler({
             TO_CHAR(t.date, 'YYYY-MM') as month,
             t.vendor,
             vc.nickname as vendor_nickname,
-            COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price > 0 THEN t.price ELSE 0 END), 0) as bank_income,
-            COALESCE(SUM(CASE WHEN t.category = 'Bank' AND t.price < 0 THEN ABS(t.price) ELSE 0 END), 0) as bank_expenses,
-            COALESCE(SUM(
-              CASE WHEN COALESCE(t.category, 'Uncategorized') NOT IN ('Bank', 'Income') THEN ABS(t.price) ELSE 0 END
-            ), 0) as card_expenses
+            ${BANK_INCOME_SQL} as bank_income,
+            ${BANK_EXPENSES_SQL} as bank_expenses,
+            ${CARD_EXPENSES_SQL} as card_expenses,
+            ${CARD_SETTLEMENTS_SQL} as card_settlements,
+            ${INTERNAL_TRANSFERS_SQL} as internal_transfers
           FROM transactions t
           ${credentialJoin}
           ${whereClause}
@@ -207,6 +221,8 @@ const handler = createApiHandler({
           bank_income::numeric as bank_income,
           bank_expenses::numeric as bank_expenses,
           card_expenses::numeric as card_expenses,
+          card_settlements::numeric as card_settlements,
+          internal_transfers::numeric as internal_transfers,
           (bank_income - bank_expenses - card_expenses)::numeric as net_balance,
           COUNT(*) OVER() as total_count
         FROM monthly_data

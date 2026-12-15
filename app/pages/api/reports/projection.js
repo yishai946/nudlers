@@ -3,6 +3,7 @@ import { detectRecurringPayments } from "../../../utils/recurringDetection";
 import logger from "../../../utils/logger";
 import { normalizeTransactionDates, generateProjection } from "../../../utils/projectionUtils";
 import { BANK_VENDORS } from "../../../utils/constants";
+import { isCardSettlementSql, isInternalTransferSql } from "../../../utils/flowClassification";
 
 export default async function handler(req, res) {
     if (req.method !== 'GET') {
@@ -39,7 +40,11 @@ export default async function handler(req, res) {
                 FROM transactions t
                 WHERE t.transaction_type = 'bank'
                   AND t.date >= CURRENT_DATE - INTERVAL '180 days'
-                  AND t.category NOT IN ('Bank', 'Income')
+                  -- Income (salary) is part of the forecast. Card bills are left out
+                  -- because the card's upcoming charges are projected below, and
+                  -- transfers between own accounts do not change the total.
+                  AND NOT ${isCardSettlementSql('t')}
+                  AND NOT ${isInternalTransferSql('t')}
                   AND NOT EXISTS (
                       SELECT 1 FROM excluded e 
                       WHERE LOWER(TRIM(t.name)) = e.name 

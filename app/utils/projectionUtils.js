@@ -196,7 +196,9 @@ export function generateProjection(accounts, bankRecurring, manualRecurring, ccP
             const d = cc.normalizedDate; // Should already be midnight via normalizeTransactionDates
 
             const targetBankId = cc.linked_bank_account_id;
-            const targetAccount = accounts.find(a => a.credential_id === targetBankId);
+            // A card with no linked bank account is paid from the only bank account, when there is one
+            const targetAccount = accounts.find(a => a.credential_id === targetBankId)
+                || (accounts.length === 1 ? accounts[0] : undefined);
 
             if (targetAccount) {
                 addEvent(d, {
@@ -236,6 +238,11 @@ export function generateProjection(accounts, bankRecurring, manualRecurring, ccP
 
             events.forEach(event => {
                 if (event.type === 'bank' || event.type === 'manual') {
+                    // Bank rows may store the account number in another format than the
+                    // balance record; with a single bank account they belong to it.
+                    if (currentAccountBalances[event.account_number] === undefined && accounts.length === 1) {
+                        event.account_number = accounts[0].account_number;
+                    }
                     if (currentAccountBalances[event.account_number] !== undefined) {
                         dailyBankRecurring.push({
                             name: event.name,
