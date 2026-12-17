@@ -43,7 +43,7 @@ describe('flowClassification', () => {
     it('builds SQL that checks connected vendors and the bank flag', () => {
         const sql = isCardSettlementSql('t');
         expect(sql).toContain("COALESCE(t.transaction_type, '') = 'bank'");
-        expect(sql).toContain('t.price < 0');
+        expect(sql).toContain('COALESCE(t.price, 0) < 0');
         expect(sql).toContain("fc_vc.vendor IN ('isracard')");
         expect(flowTypeSql('t')).toContain("'card_settlement'");
         expect(flowTypeSql('t')).toContain("'bank_income'");
