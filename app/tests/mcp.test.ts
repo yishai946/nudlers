@@ -236,6 +236,7 @@ describe('MCP Server API', () => {
         expect(initRes.body).toContain('get_all_transactions');
         expect(initRes.body).toContain('add_manual_expense');
         expect(initRes.body).toContain('get_category_breakdown');
+        expect(initRes.body).toContain('get_anomalies');
 
         // Cleanup
         initReq.emit('close');

@@ -475,6 +475,50 @@ export function createMcpServer() {
     );
 
     // ============================================================================
+    // TOOL: Get Anomalies
+    // ============================================================================
+    // Read-only view of the anomaly inbox the nightly sync fills (price hikes,
+    // new recurring charges, category spikes), so an assistant can raise them.
+    server.registerTool(
+        "get_anomalies",
+        {
+            description: "List detected spending anomalies (price hikes on recurring charges, new recurring charges, category spending spikes). Read-only. Defaults to open anomalies, highest severity first.",
+            inputSchema: {
+                status: z
+                    .enum(["open", "acknowledged", "dismissed", "normal"])
+                    .optional()
+                    .describe("Which anomalies to list (default: open)"),
+                limit: z.number().optional().describe("Maximum number to return (default 20)"),
+            },
+        },
+        async ({ status = "open", limit = MAX_LIST_ITEMS }) => {
+            try {
+                const data = await apiRequest<{ anomalies?: any[]; total?: number }>(
+                    `/anomalies?status=${encodeURIComponent(status)}`
+                );
+                const rows = Array.isArray(data?.anomalies) ? data.anomalies : [];
+                if (rows.length === 0) {
+                    return { content: [{ type: "text", text: `No ${status} anomalies.` }] };
+                }
+                const lines = rows.slice(0, limit).map((a: any) => {
+                    const when = a.created_at ? new Date(a.created_at).toLocaleDateString("he-IL") : "";
+                    const body = a.body ? ` — ${a.body}` : "";
+                    return `• [${a.severity}] ${a.type}: ${a.title}${body} (${when})`;
+                });
+                const text = [
+                    `🚨 Anomalies (${status}): ${rows.length}`,
+                    "",
+                    ...lines,
+                    rows.length > limit ? `\n... and ${rows.length - limit} more` : "",
+                ].join("\n");
+                return { content: [{ type: "text", text }] };
+            } catch (error) {
+                return { content: [{ type: "text", text: `Error fetching anomalies: ${error}` }] };
+            }
+        }
+    );
+
+    // ============================================================================
     // TOOL: Get Sync Status
     // ============================================================================
     server.registerTool(
