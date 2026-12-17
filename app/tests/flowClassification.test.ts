@@ -42,11 +42,22 @@ describe('flowClassification', () => {
 
     it('builds SQL that checks connected vendors and the bank flag', () => {
         const sql = isCardSettlementSql('t');
-        expect(sql).toContain("t.transaction_type = 'bank'");
+        expect(sql).toContain("COALESCE(t.transaction_type, '') = 'bank'");
         expect(sql).toContain('t.price < 0');
         expect(sql).toContain("fc_vc.vendor IN ('isracard')");
         expect(flowTypeSql('t')).toContain("'card_settlement'");
         expect(flowTypeSql('t')).toContain("'bank_income'");
+    });
+
+    it('never compares a nullable column bare, so NULL categories are not dropped', () => {
+        // In SQL, NULL = 'x' and NULL IN (...) are NULL, not false; NOT (NULL) stays
+        // NULL and the row silently leaves every SUM(CASE WHEN ...). Bank rows from
+        // the scrapers usually have no category, so every column must be wrapped.
+        const sql = [isCardSettlementSql('t'), flowTypeSql('t')].join(' ');
+        for (const col of ['category', 'transaction_type', 'name', 'price']) {
+            const bare = sql.match(new RegExp(`(?<!COALESCE\\()t\\.${col}\\b`, 'g')) || [];
+            expect(bare).toHaveLength(0);
+        }
     });
 });
 

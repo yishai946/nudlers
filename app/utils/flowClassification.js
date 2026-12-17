@@ -41,20 +41,22 @@ const sqlList = (items) => items.map((v) => `'${v}'`).join(', ');
 
 /** SQL: true when the row is a bank row */
 export function isBankRowSql(a = 't') {
-    return `(${a}.transaction_type = 'bank' OR ${a}.category = 'Bank')`;
+    // COALESCE everywhere: a NULL category or type must read as "no", not as
+    // NULL, or NOT (...) turns NULL too and the row drops out of every sum.
+    return `(COALESCE(${a}.transaction_type, '') = 'bank' OR COALESCE(${a}.category, '') = 'Bank')`;
 }
 
 /** SQL: true when the row is a bank debit paying a connected card company's bill */
 export function isCardSettlementSql(a = 't') {
     const rules = CARD_SETTLEMENT_RULES.map((r) =>
-        `(${a}.name ~* '${r.pattern}' AND EXISTS (SELECT 1 FROM vendor_credentials fc_vc WHERE fc_vc.vendor IN (${sqlList(r.vendors)})))`
+        `(COALESCE(${a}.name, '') ~* '${r.pattern}' AND EXISTS (SELECT 1 FROM vendor_credentials fc_vc WHERE fc_vc.vendor IN (${sqlList(r.vendors)})))`
     ).join(' OR ');
-    return `(${isBankRowSql(a)} AND ${a}.price < 0 AND (${rules}))`;
+    return `(${isBankRowSql(a)} AND COALESCE(${a}.price, 0) < 0 AND (${rules}))`;
 }
 
 /** SQL: true when the row moves money between the user's own accounts */
 export function isInternalTransferSql(a = 't') {
-    return `(${isBankRowSql(a)} AND (${a}.name ~* '${INTERNAL_TRANSFER_PATTERN}' OR ${a}.category IN (${sqlList(INTERNAL_TRANSFER_CATEGORIES)})))`;
+    return `(${isBankRowSql(a)} AND (COALESCE(${a}.name, '') ~* '${INTERNAL_TRANSFER_PATTERN}' OR COALESCE(${a}.category, '') IN (${sqlList(INTERNAL_TRANSFER_CATEGORIES)})))`;
 }
 
 /** SQL: true when the row is neither a card settlement nor an internal transfer */
@@ -70,9 +72,9 @@ export function flowTypeSql(a = 't') {
     return `CASE
         WHEN ${isCardSettlementSql(a)} THEN 'card_settlement'
         WHEN ${isInternalTransferSql(a)} THEN 'internal_transfer'
-        WHEN ${isBankRowSql(a)} AND ${a}.price > 0 THEN 'bank_income'
+        WHEN ${isBankRowSql(a)} AND COALESCE(${a}.price, 0) > 0 THEN 'bank_income'
         WHEN ${isBankRowSql(a)} THEN 'bank_expense'
-        WHEN ${a}.category = 'Income' THEN 'income'
+        WHEN COALESCE(${a}.category, '') = 'Income' THEN 'income'
         ELSE 'card_expense'
     END`;
 }
