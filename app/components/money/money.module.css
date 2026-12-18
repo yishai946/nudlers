@@ -295,6 +295,10 @@ button.line:hover {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    /* English names (e.g. "BLINK INVESTMENT PLATFORM") are cut at their end, not
+       their start, while the list stays aligned to the right */
+    unicode-bidi: plaintext;
+    text-align: right;
 }
 .evName small {
     font-size: 12px;
@@ -420,6 +424,8 @@ button.line:hover {
 .sheet {
     width: min(520px, 100%);
     max-height: 92vh;
+    max-height: 92dvh; /* phones: the visible height, not the one behind the browser bars */
+    overscroll-behavior: contain;
     overflow: auto;
     background: var(--m-s1);
     color: var(--m-ink);
@@ -558,4 +564,74 @@ button.line:hover {
 .more > summary:focus-visible {
     outline: 2px solid var(--m-ink);
     outline-offset: 2px;
+}
+
+/* related transactions, inside the edit sheet */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--m-s2);
+    border-radius: 16px;
+    padding: 12px 14px;
+}
+.linksHead {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+.links .evRow,
+.links .txRow {
+    border-top-color: var(--m-s3);
+}
+.links .date {
+    background: var(--m-s1);
+}
+.linkEnd {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.unlink {
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--m-mu);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    min-width: 40px;
+    min-height: 40px;
+    cursor: pointer;
+}
+.unlink:hover {
+    color: var(--m-out);
+    background: var(--m-s3);
+}
+.unlink:focus-visible {
+    outline: 2px solid var(--m-ink);
+    outline-offset: 1px;
+}
+.linkTotals {
+    font-size: 14px;
+    font-weight: 700;
+    padding-top: 6px;
+    border-top: 1px solid var(--m-s3);
+}
+.picker {
+    display: flex;
+    flex-direction: column;
+}
+.picker .search {
+    background: var(--m-s1);
+}
+.picker .txRow:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.linkIcon {
+    font-size: 14px !important;
+    vertical-align: -2px;
+    margin-inline-end: 3px;
 }

@@ -45,6 +45,7 @@ import { useAI } from '../context/AIContext';
 import VersionIndicator from './VersionIndicator';
 import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
+import MenuRounded from '@mui/icons-material/MenuRounded';
 import { useStatus } from '../context/StatusContext';
 import { useTranslation } from 'react-i18next';
 
@@ -274,6 +275,26 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
             </List>
           </Box>
         ))}
+        {isMobile && (
+          <Box sx={{ mt: 'auto', p: 2, pt: 1.5, display: 'flex', flexDirection: 'column', gap: 1, borderTop: 1, borderColor: 'divider' }}>
+            <ListItemButton
+              onClick={toggleColorMode}
+              sx={{ borderRadius: '10px', py: 0.6, minHeight: 44 }}
+            >
+              <ListItemIcon sx={{ color: 'text.secondary', minWidth: 32, '& .MuiSvgIcon-root': { fontSize: 19 } }}>
+                {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+              </ListItemIcon>
+              <ListItemText
+                primary={mode === 'dark' ? t('tooltip.lightMode') : t('tooltip.darkMode')}
+                sx={{ m: 0, '& .MuiTypography-root': { fontSize: '0.875rem', fontWeight: 500, color: theme.palette.text.secondary } }}
+              />
+            </ListItemButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1, flexWrap: 'wrap' }}>
+              <VersionIndicator />
+              <DatabaseIndicator />
+            </Box>
+          </Box>
+        )}
       </Box>
 
     </Box>
@@ -285,17 +306,29 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
   return (
     <>
       <StyledAppBar position="fixed">
-        <Container maxWidth={false}>
+        <Container maxWidth={false} sx={{ px: { xs: 1, sm: 2 } }}>
           <Toolbar disableGutters variant="dense" sx={{ minHeight: { xs: '56px', md: '48px' } }}>
+            {/* Phones: the side menu (accounts, settings, sync, older views) opens from here */}
+            <IconButton
+              onClick={handleDrawerToggle}
+              aria-label={t('tooltip.openMenu')}
+              aria-expanded={mobileDrawerOpen}
+              sx={{ display: { xs: 'inline-flex', md: 'none' }, flexShrink: 0, color: 'text.primary', width: 44, height: 44 }}
+            >
+              <MenuRounded />
+            </IconButton>
+
             {/* Logo - always visible */}
             <Logo
               variant="h4"
               noWrap
               onClick={handleLogoClick}
               sx={{
-                mr: 2,
+                mr: { xs: 1, md: 2 },
                 display: 'flex',
-                fontSize: { xs: '1.2rem', md: '1.5rem' },
+                flexShrink: 0,
+                gap: { xs: '6px', md: '10px' },
+                fontSize: { xs: '1.1rem', md: '1.5rem' },
               }}
             >
               <Image
@@ -355,27 +388,22 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
               <DatabaseIndicator />
             </Box>
 
-            {/* Mobile Status Indicators */}
-            <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, justifyContent: 'flex-end', alignItems: 'center', gap: 1 }}>
-              <IconButton onClick={() => onViewChange?.('monitor')} sx={{ color: 'text.primary' }} title={t('view.monitor')}>
+            {/* Mobile Status Indicators: theme, version and DB status live in the side menu on phones */}
+            <Box sx={{ flexGrow: 1, minWidth: 0, display: { xs: 'flex', md: 'none' }, justifyContent: 'flex-end', alignItems: 'center', gap: 0.5 }}>
+              <IconButton onClick={() => onViewChange?.('monitor')} sx={{ color: 'text.primary', width: 44, height: 44 }} aria-label={t('view.monitor')}>
                 <Badge badgeContent={alertCount} color="warning" max={9}><NotificationsNoneRounded /></Badge>
               </IconButton>
-              <IconButton onClick={toggleAI} sx={{ color: isAIOpen ? '#86847d' : 'text.primary' }}>
+              <IconButton onClick={toggleAI} sx={{ color: isAIOpen ? '#86847d' : 'text.primary', width: 44, height: 44 }} aria-label={t('tooltip.aiAssistant')}>
                 <AutoAwesomeIcon />
               </IconButton>
-              <VersionIndicator />
               <SyncStatusIndicator onClick={() => setSyncDrawerOpen(true)} />
               <IconButton
                 onClick={() => { if (isVaultLocked) { setIsVaultModalOpen(true); } else { lockVault(); } }}
-                sx={{ color: isVaultLocked ? '#ec7a68' : '#3dbe7a' }}
-                title={isVaultLocked ? t('tooltip.vaultLocked') : t('tooltip.vaultUnlockedClickToLock')}
+                sx={{ color: isVaultLocked ? '#ec7a68' : '#3dbe7a', width: 44, height: 44 }}
+                aria-label={isVaultLocked ? t('tooltip.vaultLockedClickToUnlock') : t('tooltip.vaultUnlockedClickToLock')}
               >
                 {isVaultLocked ? <LockIcon /> : <LockOpenIcon />}
               </IconButton>
-              <IconButton onClick={toggleColorMode} sx={{ color: 'text.primary' }}>
-                {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
-              </IconButton>
-              <DatabaseIndicator />
             </Box>
           </Toolbar>
         </Container>

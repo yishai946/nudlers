@@ -250,7 +250,8 @@ const LayoutContent: React.FC<{
               {renderView()}
             </ErrorBoundary>
           </Box>
-          {currentView !== 'chat' && <Footer />}
+          {/* phones: the tab bar sits at the bottom; version and status are in the side menu */}
+          {currentView !== 'chat' && isDesktop && <Footer />}
           {!isDesktop && <MobileTabs current={currentView} onChange={handleViewChange} />}
           <AIAssistant screenContext={screenContext} />
           <GlobalEasterEggManager />

@@ -64,7 +64,7 @@ describe('Backup and Restore APIs', () => {
 
             await exportHandler(mockReq, mockRes);
 
-            expect(mockClient.query).toHaveBeenCalledTimes(7); // Number of TABLES_TO_EXPORT
+            expect(mockClient.query).toHaveBeenCalledTimes(9); // Number of TABLES_TO_EXPORT
             expect(mockRes.status).toHaveBeenCalledWith(200);
 
             const responseData = mockRes.json.mock.calls[0][0];
@@ -72,6 +72,9 @@ describe('Backup and Restore APIs', () => {
             expect(responseData.tables).toHaveProperty('vendor_credentials');
             expect(responseData.tables).toHaveProperty('transactions');
             expect(responseData.tables.transactions.rowCount).toBe(1);
+            // related transactions travel with the backup
+            expect(responseData.tables).toHaveProperty('transaction_link_groups');
+            expect(responseData.tables).toHaveProperty('transaction_links');
             expect(mockRes.setHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
             expect(mockClient.release).toHaveBeenCalled();
         });

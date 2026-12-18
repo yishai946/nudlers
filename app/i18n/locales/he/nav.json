@@ -32,7 +32,10 @@
     "aiAssistant": "עוזר AI",
     "vaultLockedClickToUnlock": "הכספת נעולה - לחצו לפתיחה",
     "vaultUnlockedClickToLock": "הכספת פתוחה - לחצו לנעילה",
-    "vaultLocked": "הכספת נעולה"
+    "vaultLocked": "הכספת נעולה",
+    "openMenu": "פתיחת התפריט",
+    "darkMode": "מצב כהה",
+    "lightMode": "מצב בהיר"
   },
   "notification": {
     "scrapeSuccess": "תהליך הסקרייפ הושלם בהצלחה!"

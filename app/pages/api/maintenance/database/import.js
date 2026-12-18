@@ -14,6 +14,8 @@ import logger from '../../../../utils/logger.js';
 const TABLES_IMPORT_ORDER = [
   'vendor_credentials',
   'transactions',
+  'transaction_link_groups',
+  'transaction_links',
   'categorization_rules',
   'scrape_events',
   'card_ownership',
@@ -32,6 +34,16 @@ const TABLE_CONFIGS = {
     skipColumns: [] // id is SERIAL, but we want to preserve it from backup
   },
   transactions: {
+    pk: ['identifier', 'vendor'],
+    uniqueColumns: ['identifier', 'vendor'],
+    skipColumns: []
+  },
+  transaction_link_groups: {
+    pk: 'id',
+    uniqueColumns: ['id'],
+    skipColumns: []
+  },
+  transaction_links: {
     pk: ['identifier', 'vendor'],
     uniqueColumns: ['identifier', 'vendor'],
     skipColumns: []

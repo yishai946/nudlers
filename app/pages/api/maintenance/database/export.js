@@ -10,6 +10,8 @@ import logger from '../../../../utils/logger.js';
 const TABLES_TO_EXPORT = [
   'vendor_credentials',
   'transactions',
+  'transaction_link_groups',
+  'transaction_links',
   'categorization_rules',
   'scrape_events',
   'card_ownership',

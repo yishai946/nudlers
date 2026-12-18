@@ -291,11 +291,13 @@ const getTransactions = createApiHandler({
           t.is_favorite,
           t.notes,
           ${flowTypeSql('t')} as flow_type,
+          tl.group_id as link_group_id,
           vc.nickname as vendor_nickname,
           vc.card6_digits as card6_digits_encrypted
         FROM transactions t
         LEFT JOIN card_ownership co ON t.vendor = co.vendor AND t.account_number = co.account_number
         LEFT JOIN vendor_credentials vc ON co.credential_id = vc.id
+        LEFT JOIN transaction_links tl ON tl.identifier = t.identifier AND tl.vendor = t.vendor
         ${whereClause}
         ORDER BY t.${sortCol} ${sortDir}, t.identifier, t.vendor
         LIMIT ${limitParam}

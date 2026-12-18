@@ -32,7 +32,10 @@
     "aiAssistant": "AI Assistant",
     "vaultLockedClickToUnlock": "Vault Locked - Click to Unlock",
     "vaultUnlockedClickToLock": "Vault Unlocked - Click to Lock",
-    "vaultLocked": "Vault Locked"
+    "vaultLocked": "Vault Locked",
+    "openMenu": "Open menu",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "notification": {
     "scrapeSuccess": "Scraping process completed successfully!"
