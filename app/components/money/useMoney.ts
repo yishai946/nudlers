@@ -47,8 +47,9 @@ const pad = (v: number) => String(v).padStart(2, "0");
 export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const addD = (d: Date, k: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
 
+// no-store: the API sends max-age=30, and after a save the screens must show the change
 async function getJson<T>(url: string): Promise<T> {
-    const r = await fetch(url);
+    const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(`${r.status}`);
     return r.json() as Promise<T>;
 }

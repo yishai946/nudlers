@@ -32,6 +32,7 @@ import TimelineIcon from '@mui/icons-material/Timeline';
 
 import dynamic from 'next/dynamic';
 import DatabaseIndicator from './DatabaseIndicator';
+import packageJson from '../package.json';
 import SyncStatusIndicator from './SyncStatusIndicator';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import InsightsIcon from '@mui/icons-material/Insights';
@@ -290,6 +291,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
               />
             </ListItemButton>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1, flexWrap: 'wrap' }}>
+              <Typography component="span" sx={{ fontSize: '12px', color: 'text.secondary' }}>v{packageJson.version}</Typography>
               <VersionIndicator />
               <DatabaseIndicator />
             </Box>

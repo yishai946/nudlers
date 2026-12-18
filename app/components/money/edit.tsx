@@ -126,7 +126,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const PICK_WINDOW_DAYS = 60;
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-    const r = await fetch(url, init);
+    const r = await fetch(url, { cache: "no-store", ...init });
     if (!r.ok) {
         let msg = `${r.status}`;
         try { const j = await r.json(); msg = j?.type === "VAULT_LOCKED" ? "הכספת נעולה. פתח אותה ונסה שוב." : j?.error || msg; } catch { /* keep status */ }
@@ -300,7 +300,8 @@ export const MonthTransactions: React.FC<{ from: Date; to: Date }> = ({ from, to
     const [edit, setEdit] = useState<Tx | null>(null);
     const load = useCallback(async () => {
         try {
-            const r = await fetch(`/api/transactions?startDate=${iso(from)}&endDate=${iso(to)}&limit=500&sortBy=date&sortOrder=desc`);
+            // no-store: after an edit or a link the list must not come from the browser cache
+            const r = await fetch(`/api/transactions?startDate=${iso(from)}&endDate=${iso(to)}&limit=500&sortBy=date&sortOrder=desc`, { cache: "no-store" });
             if (r.status === 401) { setErr("הכספת נעולה. פתח אותה כדי לראות ולערוך עסקאות."); return; }
             if (!r.ok) throw new Error(String(r.status));
             const j = await r.json();
