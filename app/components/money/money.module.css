@@ -406,3 +406,156 @@ button.line:hover {
         transition: none;
     }
 }
+
+/* editing */
+.sheetBack {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    background: rgba(8, 9, 10, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.sheet {
+    width: min(520px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--m-s1);
+    color: var(--m-ink);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    direction: rtl;
+    font-family: var(--m-font);
+}
+@media (min-width: 700px) {
+    .sheetBack {
+        align-items: center;
+    }
+    .sheet {
+        border-radius: 24px;
+    }
+}
+.sheetTitle {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--m-mu);
+    flex: 1;
+}
+.field input,
+.search {
+    font: inherit;
+    font-size: 16px;
+    color: var(--m-ink);
+    background: var(--m-s2);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    width: 100%;
+}
+.field input:focus-visible,
+.search:focus-visible {
+    outline: 2px solid var(--m-ink);
+    outline-offset: 1px;
+}
+.search {
+    margin: 4px 0 6px;
+}
+.fieldRow {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+.seg {
+    display: flex;
+    background: var(--m-s2);
+    border-radius: 12px;
+    padding: 3px;
+    min-height: 44px;
+}
+.seg button {
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--m-mu);
+    border-radius: 9px;
+    padding: 0 12px;
+    cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+    background: var(--m-s1);
+    color: var(--m-ink);
+    font-weight: 700;
+}
+.sheetActions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+.btnMain {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--m-bg);
+    background: var(--m-ink);
+    border: 0;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 22px;
+    cursor: pointer;
+}
+.btnMain:disabled {
+    opacity: 0.6;
+}
+.linkBtn {
+    font: inherit;
+    font-size: 13px;
+    color: var(--m-mu);
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    min-height: 32px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.linkBtn:hover {
+    color: var(--m-ink);
+}
+.txRow {
+    composes: evRow;
+    width: 100%;
+    background: none;
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    font: inherit;
+    color: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+.txRow:hover {
+    background: var(--m-s2);
+}
+.btn:focus-visible,
+.btnMain:focus-visible,
+.linkBtn:focus-visible,
+.txRow:focus-visible,
+.line:focus-visible,
+.tabs button:focus-visible,
+.more > summary:focus-visible {
+    outline: 2px solid var(--m-ink);
+    outline-offset: 2px;
+}

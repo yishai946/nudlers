@@ -5,7 +5,7 @@ import { ALL_VENDORS } from "../../../utils/constants";
  * Transactions CRUD by ID
  * 
  * GET /api/transactions/[id] - Get single transaction
- * PUT /api/transactions/[id] - Update transaction (category, price, etc.)
+ * PUT /api/transactions/[id] - Update transaction (category, price, name, date, notes, favorite)
  * DELETE /api/transactions/[id] - Delete transaction
  * 
  * ID format: identifier|vendor (e.g., "txn123|visaCal")
@@ -22,8 +22,21 @@ const handler = createApiHandler({
       req.body?.price === undefined &&
       req.body?.category === undefined &&
       req.body?.is_favorite === undefined &&
-      req.body?.notes === undefined) {
-      return "Either price, category, favoriting status, or notes are required for updates";
+      req.body?.notes === undefined &&
+      req.body?.name === undefined &&
+      req.body?.date === undefined) {
+      return "Either price, category, name, date, favoriting status, or notes are required for updates";
+    }
+    if (req.method === 'PUT' && req.body?.name !== undefined &&
+      (typeof req.body.name !== 'string' || !req.body.name.trim() || req.body.name.trim().length > 100)) {
+      return "name must be a non-empty string of up to 100 characters";
+    }
+    if (req.method === 'PUT' && req.body?.date !== undefined &&
+      (typeof req.body.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(req.body.date) || isNaN(new Date(req.body.date).getTime()))) {
+      return "date must be in YYYY-MM-DD format";
+    }
+    if (req.method === 'PUT' && req.body?.price !== undefined && !Number.isFinite(Number(req.body.price))) {
+      return "price must be a number";
     }
   },
   query: async (req) => {
@@ -105,6 +118,18 @@ const handler = createApiHandler({
     if (req.body.is_favorite !== undefined) {
       updates.push(`is_favorite = $${paramIndex}`);
       params.push(req.body.is_favorite);
+      paramIndex++;
+    }
+
+    if (req.body.name !== undefined) {
+      updates.push(`name = $${paramIndex}`);
+      params.push(req.body.name.trim());
+      paramIndex++;
+    }
+
+    if (req.body.date !== undefined) {
+      updates.push(`date = $${paramIndex}`);
+      params.push(req.body.date);
       paramIndex++;
     }
 

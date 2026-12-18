@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { BANK_VENDORS } from "./constants";
+import { isCardBill } from "./money";
 
 // Configuration
 // In Next.js, we can trust the internal port or use localhost
@@ -333,7 +334,7 @@ export function createMcpServer() {
     server.registerTool(
         "search_transactions",
         {
-            description: "Search for transactions by description, vendor, category, or identifier.",
+            description: "Search for transactions by description, vendor, category, label, or identifier. Each line ends with the transaction id that update_transaction takes.",
             inputSchema: {
                 query: z.string().min(2).describe("Search query (minimum 2 characters)"),
                 billingCycle: z.string().optional().describe("Filter by billing cycle (YYYY-MM)"),
@@ -374,7 +375,7 @@ export function createMcpServer() {
                     const date = new Date(t.date).toLocaleDateString("he-IL");
                     const category = t.category || "Uncategorized";
                     const vendor = t.vendor_nickname || t.vendor;
-                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))} [${vendor}]${flowNote(t)}`;
+                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))} [${vendor}]${flowNote(t)}${t.notes ? ` label: ${t.notes}` : ""} id: ${t.identifier}|${t.vendor}`;
                 });
 
                 const summary = [
@@ -503,7 +504,7 @@ export function createMcpServer() {
                 const lines = rows.slice(0, limit).map((a: any) => {
                     const when = a.created_at ? new Date(a.created_at).toLocaleDateString("he-IL") : "";
                     const body = a.body ? ` — ${a.body}` : "";
-                    return `• [${a.severity}] ${a.type}: ${a.title}${body} (${when})`;
+                    return `• [${a.severity}] ${a.type}: ${a.title}${body} (${when}) id: ${a.id}`;
                 });
                 const text = [
                     `🚨 Anomalies (${status}): ${rows.length}`,
@@ -727,7 +728,7 @@ export function createMcpServer() {
                 const transactions = sorted.slice(0, limit).map((t: any) => {
                     const date = new Date(t.date).toLocaleDateString("he-IL");
                     const category = t.category || "Uncategorized";
-                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))}${flowNote(t)}`;
+                    return `• ${date}: ${t.name} (${category}) - ${formatCurrency(Math.abs(t.price))}${flowNote(t)}${t.notes ? ` label: ${t.notes}` : ""} id: ${t.identifier}|${t.vendor}`;
                 });
 
                 const summary = [
@@ -936,16 +937,12 @@ export function createMcpServer() {
                 projection.forEach((p: any) => {
                     if (p.bankRecurring && p.bankRecurring.length > 0) {
                         const date = new Date(p.date).toLocaleDateString("he-IL");
-                        p.bankRecurring.forEach((r: any) => {
+                        p.bankRecurring.filter((r: any) => !isCardBill(r.name)).forEach((r: any) => {
                             output.push(`• ${date}: ${r.name} (${formatCurrency(r.amount)})`);
                         });
                     }
-                    if (p.ccPayments && p.ccPayments.length > 0) {
-                        const date = new Date(p.date).toLocaleDateString("he-IL");
-                        p.ccPayments.forEach((cc: any) => {
-                            output.push(`• ${date}: CC Settlement ${cc.displayName} (${formatCurrency(cc.amount)})`);
-                        });
-                    }
+                    // Card bills paid from the bank are not listed: the card's own purchases already show them.
+                    // The balances above still include them.
                 });
 
                 return {
@@ -955,6 +952,161 @@ export function createMcpServer() {
                 return {
                     content: [{ type: "text", text: `Error fetching balance projection: ${error}` }],
                 };
+            }
+        }
+    );
+
+    // ============================================================================
+    // WRITE TOOLS: let the user correct their data by talking to Claude.
+    // Each one calls the same endpoint the app's own screens use.
+    // ============================================================================
+    const ok = (text: string) => ({ content: [{ type: "text" as const, text }] });
+
+    server.registerTool(
+        "update_transaction",
+        {
+            description:
+                "Correct one transaction: its name, amount, income/expense, category, date or label (a free-text tag). " +
+                "Use when the user says a transaction is wrong or wants to rename, re-date, re-categorize or tag it. " +
+                "Get the id from search_transactions or get_all_transactions (format identifier|vendor). Changes only this one transaction. " +
+                "To re-categorize every transaction of a merchant, use recategorize_merchant instead.",
+            inputSchema: {
+                id: z.string().min(3).describe("Transaction id, identifier|vendor"),
+                name: z.string().min(1).max(100).optional().describe("New name"),
+                amount: z.number().positive().optional().describe("New amount in ILS, as a positive number"),
+                type: z.enum(["expense", "income"]).optional().describe("expense or income; keeps the current one if left out"),
+                category: z.string().max(50).optional().describe("New category"),
+                date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("New date, YYYY-MM-DD"),
+                label: z.string().max(200).optional().describe("Label or note to put on the transaction; empty string clears it"),
+            },
+        },
+        async ({ id, name, amount, type, category, date, label }) => {
+            try {
+                const path = `/transactions/${encodeURIComponent(id)}`;
+                const current = await apiRequest<any>(path);
+                if (!current) return ok(`No transaction with id ${id}.`);
+                const body: Record<string, unknown> = {};
+                if (name !== undefined) body.name = name;
+                if (category !== undefined) body.category = category;
+                if (date !== undefined) body.date = date;
+                if (label !== undefined) body.notes = label;
+                if (amount !== undefined || type !== undefined) {
+                    const cur = Number(current.price) || 0;
+                    const kind = type ?? (cur > 0 ? "income" : "expense");
+                    body.price = signedManualPrice(amount ?? Math.abs(cur), kind);
+                }
+                if (!Object.keys(body).length) return ok("Nothing to change: give at least one field.");
+                await apiRequest(path, { method: "PUT", body: JSON.stringify(body) });
+                const changed = Object.keys(body).map((k) => (k === "notes" ? "label" : k === "price" ? "amount" : k)).join(", ");
+                return ok(`Updated "${current.name}" (${new Date(current.date).toLocaleDateString("he-IL")}): ${changed}.`);
+            } catch (error) {
+                return ok(`Error updating transaction: ${error}`);
+            }
+        }
+    );
+
+    server.registerTool(
+        "mark_one_time",
+        {
+            description:
+                "Mark a charge (or income) as one-time, not recurring. Use whenever the user says something listed as recurring or fixed is " +
+                "actually a one-off. It leaves the monthly recurring list and the 30-day balance projection; the transactions themselves stay. " +
+                "Pass the name exactly as get_recurring_payments or get_balance_projection shows it. Undo with mark_recurring_again.",
+            inputSchema: {
+                name: z.string().min(1).describe("The charge's name exactly as listed"),
+                account_number: z.string().optional().describe("Only for this account; leave out for all accounts"),
+            },
+        },
+        async ({ name, account_number }) => {
+            try {
+                await apiRequest("/reports/non-recurring-exclusions", { method: "POST", body: JSON.stringify({ name, account_number }) });
+                return ok(`"${name}" is now one-time: it no longer counts as a recurring charge or in the projection.`);
+            } catch (error) {
+                return ok(`Error marking as one-time: ${error}`);
+            }
+        }
+    );
+
+    server.registerTool(
+        "mark_recurring_again",
+        {
+            description: "Undo mark_one_time: let a charge count as recurring again when it repeats.",
+            inputSchema: {
+                name: z.string().min(1).describe("The charge's name exactly as it was marked"),
+                account_number: z.string().optional().describe("The account it was marked for, if one was given"),
+            },
+        },
+        async ({ name, account_number }) => {
+            try {
+                await apiRequest("/reports/non-recurring-exclusions", { method: "DELETE", body: JSON.stringify({ name, account_number }) });
+                return ok(`"${name}" can count as recurring again.`);
+            } catch (error) {
+                return ok(`Error undoing one-time mark: ${error}`);
+            }
+        }
+    );
+
+    server.registerTool(
+        "recategorize_merchant",
+        {
+            description:
+                "Move every transaction with this exact name (merchant) to a category, and by default keep a rule so future ones land there too. " +
+                "Use when the user says a merchant always belongs to some category.",
+            inputSchema: {
+                description: z.string().min(1).describe("The merchant / transaction name exactly as shown"),
+                category: z.string().min(1).max(50).describe("Target category"),
+                create_rule: z.boolean().optional().describe("Keep a rule for future transactions (default true)"),
+            },
+        },
+        async ({ description, category, create_rule = true }) => {
+            try {
+                await apiRequest("/categories/update-by-description", {
+                    method: "POST",
+                    body: JSON.stringify({ description, newCategory: category, createRule: create_rule }),
+                });
+                return ok(`All "${description}" transactions are now in ${category}${create_rule ? ", and future ones will be too" : ""}.`);
+            } catch (error) {
+                return ok(`Error re-categorizing: ${error}`);
+            }
+        }
+    );
+
+    server.registerTool(
+        "set_budget",
+        {
+            description: "Set or change the monthly budget for one category, in ILS. Use when the user names a monthly limit for a category.",
+            inputSchema: {
+                category: z.string().min(1).max(50).describe("Category name"),
+                limit: z.number().positive().describe("Monthly budget in ILS"),
+            },
+        },
+        async ({ category, limit }) => {
+            try {
+                await apiRequest("/budgets", { method: "POST", body: JSON.stringify({ category, budget_limit: limit }) });
+                return ok(`Budget for ${category} is now ${formatCurrency(limit)} a month.`);
+            } catch (error) {
+                return ok(`Error setting budget: ${error}`);
+            }
+        }
+    );
+
+    server.registerTool(
+        "resolve_anomaly",
+        {
+            description:
+                "Close an item from get_anomalies: 'normal' when the user says it's expected (e.g. a salary flagged as a subscription), " +
+                "'acknowledged' when they've seen it, 'dismissed' to hide it. Take the id from get_anomalies.",
+            inputSchema: {
+                id: z.number().int().positive().describe("Anomaly id"),
+                status: z.enum(["acknowledged", "dismissed", "normal"]).describe("New status"),
+            },
+        },
+        async ({ id, status }) => {
+            try {
+                await apiRequest(`/anomalies/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+                return ok(`Anomaly ${id} marked ${status}.`);
+            } catch (error) {
+                return ok(`Error updating anomaly: ${error}`);
             }
         }
     );

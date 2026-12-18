@@ -186,6 +186,25 @@ describe('Transaction by ID API', () => {
             expect(params).toContain('New note');
             expect(mockRes.status).toHaveBeenCalledWith(200);
         });
+
+        it('should update name and date', async () => {
+            mockClient.query.mockResolvedValue({ rowCount: 1 });
+            const req = { method: 'PUT', query: { id: 'txn123|visaCal' }, body: { name: '  Zara  ', date: '2026-12-03' } };
+            await handler(req as any, mockRes as any);
+            const [sql, params] = mockClient.query.mock.calls[0];
+            expect(sql).toContain('name = $3');
+            expect(sql).toContain('date = $4');
+            expect(params).toEqual(['txn123', 'visaCal', 'Zara', '2026-12-03']);
+            expect(mockRes.status).toHaveBeenCalledWith(200);
+        });
+
+        it('should reject a bad date or an empty name', async () => {
+            await handler({ method: 'PUT', query: { id: 'txn123|visaCal' }, body: { date: '3.12.2026' } } as any, mockRes as any);
+            expect(mockRes.status).toHaveBeenCalledWith(400);
+            await handler({ method: 'PUT', query: { id: 'txn123|visaCal' }, body: { name: '   ' } } as any, mockRes as any);
+            expect(mockRes.status).toHaveBeenLastCalledWith(400);
+            expect(mockClient.query).not.toHaveBeenCalled();
+        });
     });
 
     describe('Client release', () => {

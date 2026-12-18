@@ -13,7 +13,7 @@ export const nice = (name: string) =>
 
 export const C = {
     ink: "var(--m-ink)", mu: "var(--m-mu)", in: "var(--m-in)", out: "var(--m-out)", amb: "var(--m-amb)", fix: "var(--m-fix)",
-    s3: "var(--m-s3)", c1: "#C8C6BF", c2: "#A6A49D", c3: "#86847D", c4: "#6B6963", c5: "#55534E",
+    s3: "var(--m-s3)", c1: "var(--m-c1)", c2: "var(--m-c2)", c3: "var(--m-c3)", c4: "var(--m-c4)", c5: "var(--m-c5)", soft: "var(--m-soft)",
 };
 
 export const Hero: React.FC<{ label: string; value: string; color?: string; unit?: string; line?: React.ReactNode; children?: React.ReactNode }> = ({
@@ -93,7 +93,7 @@ export const EventRows: React.FC<{ list: Upcoming[]; today: Date }> = ({ list, t
 
 /* ---------- money-flow diagram ---------- */
 const toneColor = (t: FlowNode["tone"], i: number) =>
-    t === "fixed" ? "#6B6963" : t === "over" ? "#D9A441" : t === "expected" ? "rgba(166,164,157,.35)" : t === "left" ? "#3DBE7A" : t === "short" ? "#E5533D" : [C.c1, C.c2, C.c3, C.c4, C.c5][i % 5];
+    t === "fixed" ? "var(--m-fix)" : t === "over" ? "var(--m-amb)" : t === "expected" ? "var(--m-soft)" : t === "left" ? "var(--m-in)" : t === "short" ? "var(--m-out)" : [C.c1, C.c2, C.c3, C.c4, C.c5][i % 5];
 
 export const Sankey: React.FC<{ sources: FlowNode[]; dests: FlowNode[]; width?: number; height?: number }> = ({ sources, dests, width = 358, height = 400 }) => {
     const W = width, H = height, gap = 8, bw = 12;
@@ -104,7 +104,7 @@ export const Sankey: React.FC<{ sources: FlowNode[]; dests: FlowNode[]; width?: 
     const paths: React.ReactNode[] = [], nodes: React.ReactNode[] = [], txt: React.ReactNode[] = [];
     let sy = 0, my = 0;
     sources.forEach((src) => {
-        const h = src.value * sk, col = src.tone === "short" ? "#E5533D" : "#3DBE7A", op = src.tone === "expected" ? 0.45 : 1;
+        const h = src.value * sk, col = src.tone === "short" ? "var(--m-out)" : "var(--m-in)", op = src.tone === "expected" ? 0.45 : 1;
         const x0 = xs, x1 = xm + bw, cx = (x0 + x1) / 2;
         paths.push(<path key={"sp" + src.key} d={`M${x0},${sy} C${cx},${sy} ${cx},${my} ${x1},${my} L${x1},${my + h} C${cx},${my + h} ${cx},${sy + h} ${x0},${sy + h} Z`} fill={col} opacity={0.14 * op + 0.04} />);
         nodes.push(<rect key={"sn" + src.key} x={xs} y={sy} width={bw} height={Math.max(h, 2)} rx={3} fill={col} opacity={op} />);
@@ -168,14 +168,14 @@ export const BalancePath: React.FC<{ days: Date[]; bal: number[]; low?: { date: 
             </g>
             {li > 0 && (
                 <g>
-                    <circle cx={x(li)} cy={y(bal[li])} r={4.5} fill="#D9A441" />
-                    <text x={x(li) + 8} y={y(bal[li]) + 16} fontSize={11} fill="#D9A441" fontFamily="var(--m-num)">{fmt(bal[li])}</text>
+                    <circle cx={x(li)} cy={y(bal[li])} r={4.5} fill="var(--m-amb)" />
+                    <text x={x(li) + 8} y={y(bal[li]) + 16} fontSize={11} fill="var(--m-amb)" fontFamily="var(--m-num)">{fmt(bal[li])}</text>
                 </g>
             )}
             {hiI > 0 && hiI !== li && (
                 <g>
-                    <circle cx={x(hiI)} cy={y(bal[hiI])} r={4.5} fill="#3DBE7A" />
-                    <text x={x(hiI) - 8} y={y(bal[hiI]) + 4} textAnchor="end" fontSize={11} fill="#3DBE7A" fontFamily="var(--m-num)">{fmt(bal[hiI])}</text>
+                    <circle cx={x(hiI)} cy={y(bal[hiI])} r={4.5} fill="var(--m-in)" />
+                    <text x={x(hiI) - 8} y={y(bal[hiI]) + 4} textAnchor="end" fontSize={11} fill="var(--m-in)" fontFamily="var(--m-num)">{fmt(bal[hiI])}</text>
                 </g>
             )}
             {ticks.map((t, i) => (
@@ -191,7 +191,7 @@ export const MonthBars: React.FC<{ history: Array<{ date: Date; net: number; for
     return (
         <div style={{ display: "flex" }}>
             {history.map((h, i) => {
-                const hh = (Math.abs(h.net) / mx) * 46, col = h.net >= 0 ? "#3DBE7A" : "#E5533D";
+                const hh = (Math.abs(h.net) / mx) * 46, col = h.net >= 0 ? "var(--m-in)" : "var(--m-out)";
                 const fill: React.CSSProperties = h.forecast
                     ? { background: `repeating-linear-gradient(135deg, ${col} 0 4px, transparent 4px 7px)`, outline: `1px solid ${col}` }
                     : { background: col };

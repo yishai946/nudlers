@@ -3,6 +3,7 @@ import s from "./money.module.css";
 import { useMoney, type MoneyModel } from "./useMoney";
 import { useView } from "../Layout";
 import { catLabel } from "../../utils/money";
+import { MonthTransactions, OneTimeButton } from "./edit";
 import { Bar, BalancePath, C, Card, EventRows, Hero, Line, MONTHS, MonthBars, More, Sankey, dm, fmt, nice, sgn } from "./ui";
 
 // The six "שקל" screens. Each opens on one number and one sentence; the
@@ -56,8 +57,8 @@ export const TodayScreen: React.FC = () => (
             const segs = [
                 { v: m.cf.fixedWent, c: C.fix, l: "קבועים ירדו" },
                 { v: m.cf.variableSpent, c: C.ink, l: "משתנות" },
-                { v: m.cf.fixedTotal - m.cf.fixedWent, c: "rgba(107,105,99,.45)", l: "קבועים צפויים" },
-                { v: m.cf.variableForecast, c: "rgba(166,164,157,.35)", l: "משתנות צפויות" },
+                { v: m.cf.fixedTotal - m.cf.fixedWent, c: "var(--m-soft)", l: "קבועים צפויים" },
+                { v: m.cf.variableForecast, c: "var(--m-soft)", l: "משתנות צפויות" },
                 { v: Math.max(end, 0), c: C.in, l: "נשאר" },
             ];
             const segTot = segs.reduce((a, x) => a + x.v, 0) || 1;
@@ -114,7 +115,7 @@ export const MonthScreen: React.FC = () => (
             const out = m.cf.fixedTotal + m.cf.variableSpent + m.cf.variableForecast;
             const dests = m.flow.dests;
             const tot = dests.reduce((a, d) => a + d.value, 0) || 1;
-            const colorOf = (t: string, i: number) => (t === "fixed" ? C.fix : t === "over" ? C.amb : t === "expected" ? "rgba(166,164,157,.35)" : t === "left" ? C.in : [C.c1, C.c2, C.c3, C.c4, C.c5][i % 5]);
+            const colorOf = (t: string, i: number) => (t === "fixed" ? C.fix : t === "over" ? C.amb : t === "expected" ? "var(--m-soft)" : t === "left" ? C.in : [C.c1, C.c2, C.c3, C.c4, C.c5][i % 5]);
             let ci = 0;
             const rows = dests.map((d) => ({ ...d, color: colorOf(d.tone, d.tone === "cat" ? ci++ : 0) }));
             const over = m.lines.filter((l) => l.spent > l.limit);
@@ -152,6 +153,9 @@ export const MonthScreen: React.FC = () => (
                         <Card title="איך נגמרו החודשים">
                             <MonthBars history={m.history} />
                         </Card>
+                    </More>
+                    <More label="עסקאות החודש ועריכה">
+                        <MonthTransactions from={new Date(m.today.getFullYear(), m.today.getMonth(), 1)} to={m.today} />
                     </More>
                 </>
             );
@@ -231,14 +235,18 @@ export const FixedScreen: React.FC = () => (
                         <Card title="קבועים החודש" aside={fmt(m.cf.fixedTotal)}>
                             {m.cf.fixed.map((f, i) => (
                                 <div key={i} className={s.row}>
-                                    <span style={{ display: "flex", flexDirection: "column" }}><span>{nice(f.name)}</span><span className={s.sub} style={{ fontSize: 12 }}>{dm(f.date)}</span></span>
+                                    <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+                                        <span>{nice(f.name)}</span>
+                                        <span className={s.sub} style={{ fontSize: 12 }}>{dm(f.date)}</span>
+                                        <OneTimeButton name={f.name} amount={f.amount} />
+                                    </span>
                                     <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
                                         <span className={s.sub} style={{ color: f.expected ? undefined : C.in }}>{f.expected ? "צפוי" : "ירד"}</span>
                                         <span className={s.amt}>{f.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                     </span>
                                 </div>
                             ))}
-                            <p className={s.sub} style={{ marginTop: 10 }}>חיובי האשראי לא נספרים כאן פעמיים: הקניות שלהם כבר בתזרים.</p>
+                            <p className={s.sub} style={{ marginTop: 10 }}>חיובי האשראי לא נספרים כאן פעמיים: הקניות שלהם כבר בתזרים. סימון "חד־פעמי" מוציא חיוב מהקבועים ומהתחזית, ואפשר לבטל אותו.</p>
                         </Card>
                     </More>
                 </>
