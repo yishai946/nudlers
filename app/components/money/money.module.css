@@ -88,6 +88,7 @@
     background: var(--m-s1);
     border-radius: 18px;
     padding: 15px 16px;
+    box-sizing: border-box;
     font-size: 16px;
     border: 0;
     color: inherit;
@@ -469,6 +470,10 @@ button.line:hover {
     min-height: 44px;
     padding: 0 12px;
     width: 100%;
+    /* inputs are content-box by default: without this the padding adds 26px
+       and every field in the edit sheet sticks out past the phone's edge */
+    box-sizing: border-box;
+    min-width: 0;
 }
 .field input:focus-visible,
 .search:focus-visible {
