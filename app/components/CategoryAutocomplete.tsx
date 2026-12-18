@@ -53,7 +53,7 @@ const CategoryAutocomplete: React.FC<CategoryAutocompleteProps> = ({
                     minWidth: 150,
                     '& .MuiOutlinedInput-root': {
                         '& fieldset': {
-                            borderColor: '#e2e8f0',
+                            borderColor: '#dedcd6',
                         },
                         '&:hover fieldset': {
                             borderColor: 'var(--n-info)',
@@ -86,7 +86,7 @@ const CategoryAutocomplete: React.FC<CategoryAutocompleteProps> = ({
                                 onChange={(e) => onApplyToAllChange(e.target.checked)}
                                 size="small"
                                 sx={{
-                                    color: '#94a3b8',
+                                    color: '#a6a49d',
                                     '&.Mui-checked': {
                                         color: 'var(--n-info)',
                                     },
@@ -95,7 +95,7 @@ const CategoryAutocomplete: React.FC<CategoryAutocompleteProps> = ({
                             />
                         }
                         label={
-                            <Typography sx={{ fontSize: '11px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                            <Typography sx={{ fontSize: '11px', color: '#6b6963', whiteSpace: 'nowrap' }}>
                                 {t('actions.applyToAll')}
                             </Typography>
                         }

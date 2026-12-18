@@ -110,7 +110,7 @@ const spin = keyframes`
 const StyledDrawer = styled(Drawer, { shouldForwardProp: (prop) => prop !== 'width' })<{ width: number }>(({ theme, width }) => ({
   '& .MuiDrawer-paper': {
     background: theme.palette.mode === 'dark'
-      ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%)'
+      ? 'linear-gradient(135deg, rgba(14, 15, 17, 0.98) 0%, rgba(24, 25, 28, 0.98) 100%)'
       : 'rgba(255, 255, 255, 0.95)',
     backdropFilter: 'blur(20px)',
     borderLeft: `1px solid ${theme.palette.divider}`,
@@ -134,10 +134,10 @@ const ResizeHandle = styled(Box)({
   cursor: 'ew-resize',
   zIndex: 1000,
   '&:hover': {
-    backgroundColor: 'rgba(96, 165, 250, 0.5)',
+    backgroundColor: 'rgba(200, 198, 191, 0.5)',
   },
   '&:active': {
-    backgroundColor: 'rgba(96, 165, 250, 0.8)',
+    backgroundColor: 'rgba(200, 198, 191, 0.8)',
   }
 });
 
@@ -145,7 +145,7 @@ const StatusCard = styled(Box)(({ theme }) => ({
   padding: '16px',
   borderRadius: '12px',
   border: `1px solid ${theme.palette.divider}`,
-  background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.5)' : 'rgba(241, 245, 249, 0.6)',
+  background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.5)' : 'rgba(241, 245, 249, 0.6)',
   marginBottom: '12px'
 }));
 
@@ -153,7 +153,7 @@ const AccountItem = styled(ListItem)({
   borderRadius: '8px',
   marginBottom: '4px',
   '&:hover': {
-    backgroundColor: 'rgba(96, 165, 250, 0.1)',
+    backgroundColor: 'rgba(200, 198, 191, 0.1)',
   }
 });
 
@@ -1131,21 +1131,21 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
   };
 
   const getSyncHealthDisplay = () => {
-    if (!status) return { icon: <CloudOffIcon />, label: t('health.connecting.label'), color: '#64748b', description: t('health.connecting.description') };
+    if (!status) return { icon: <CloudOffIcon />, label: t('health.connecting.label'), color: '#6b6963', description: t('health.connecting.description') };
 
     switch (status.syncHealth) {
       case 'healthy':
         return {
           icon: <CloudDoneIcon sx={{ fontSize: 48 }} />,
           label: t('health.healthy.label'),
-          color: '#22c55e',
+          color: '#3dbe7a',
           description: t('health.healthy.description')
         };
       case 'syncing':
         return {
           icon: <SyncIcon sx={{ fontSize: 48, animation: `${spin} 1.5s linear infinite` }} />,
           label: t('health.syncing.label'),
-          color: '#60a5fa',
+          color: '#c8c6bf',
           description: t('health.syncing.description')
         };
       case 'error':
@@ -1173,14 +1173,14 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
         return {
           icon: <CloudOffIcon sx={{ fontSize: 48 }} />,
           label: t('health.neverSynced.label'),
-          color: '#64748b',
+          color: '#6b6963',
           description: t('health.neverSynced.description')
         };
       case 'no_accounts':
         return {
           icon: <CloudOffIcon sx={{ fontSize: 48 }} />,
           label: t('health.noAccounts.label'),
-          color: '#64748b',
+          color: '#6b6963',
           description: t('health.noAccounts.description')
         };
       default:
@@ -1188,14 +1188,14 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
           return {
             icon: <AccessTimeIcon sx={{ fontSize: 48 }} />,
             label: t('health.idle.label', { time: formatRelativeTime(status.latestScrape.created_at) }),
-            color: '#64748b',
+            color: '#6b6963',
             description: t('health.idle.description')
           };
         }
         return {
           icon: <SyncIcon sx={{ fontSize: 48 }} />,
           label: t('health.unknown.label'),
-          color: '#64748b',
+          color: '#6b6963',
           description: t('health.unknown.description')
         };
     }
@@ -1226,7 +1226,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
         pl: 3 // Extra padding for handle
       }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <SyncIcon sx={{ color: '#60a5fa' }} />
+          <SyncIcon sx={{ color: '#c8c6bf' }} />
           <Typography variant="h6" sx={{ fontWeight: 600, fontSize: '1.1rem' }}>
             {t('modal.title')}
           </Typography>
@@ -1275,8 +1275,8 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
       <Box sx={{ p: 2, overflowY: 'auto', flex: 1 }}>
         {pendingSyncRequest && !isSyncing && !showReport ? (
           <StatusCard sx={{
-            background: `linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%)`,
-            borderColor: 'rgba(96, 165, 250, 0.4)'
+            background: `linear-gradient(135deg, rgba(200, 198, 191, 0.1) 0%, rgba(200, 198, 191, 0.05) 100%)`,
+            borderColor: 'rgba(200, 198, 191, 0.4)'
           }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -1333,8 +1333,8 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
               sx={{
                 textTransform: 'none',
                 fontWeight: 600,
-                background: isVaultLocked ? theme.palette.action.disabledBackground : '#22c55e',
-                '&:hover': { background: isVaultLocked ? theme.palette.action.disabledBackground : '#16a34a' }
+                background: isVaultLocked ? theme.palette.action.disabledBackground : '#3dbe7a',
+                '&:hover': { background: isVaultLocked ? theme.palette.action.disabledBackground : '#2f9e63' }
               }}
             >
               {isVaultLocked ? t('options.vaultLocked') : t('options.startSync')}
@@ -1365,7 +1365,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
           </Box>
         ) : loading ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-            <CircularProgress sx={{ color: '#60a5fa' }} />
+            <CircularProgress sx={{ color: '#c8c6bf' }} />
           </Box>
         ) : (
           <>
@@ -1377,8 +1377,8 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                     {isStopping ? t('progress.stoppingSync') : t('progress.syncProgress')}
                   </Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                    <TimerIcon sx={{ fontSize: 14, color: '#60a5fa' }} />
-                    <Typography variant="caption" sx={{ color: '#60a5fa', fontWeight: 600 }}>
+                    <TimerIcon sx={{ fontSize: 14, color: '#c8c6bf' }} />
+                    <Typography variant="caption" sx={{ color: '#c8c6bf', fontWeight: 600 }}>
                       {formatTime(elapsedSeconds)}
                     </Typography>
                   </Box>
@@ -1386,7 +1386,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
 
                 {syncQueue.length === 0 && isInitializing && (
                   <StatusCard sx={{ textAlign: 'center', py: 3 }}>
-                    <CircularProgress size={24} sx={{ mb: 1, color: '#60a5fa' }} />
+                    <CircularProgress size={24} sx={{ mb: 1, color: '#c8c6bf' }} />
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       {t('progress.initializingSession')}
                     </Typography>
@@ -1403,27 +1403,27 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                       mb: 1,
                       p: isActive ? 2 : 1.5,
                       background: isActive
-                        ? 'linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%)'
-                        : isCompleted ? 'rgba(34, 197, 94, 0.05)' : isFailed ? 'rgba(239, 68, 68, 0.05)' : 'rgba(30, 41, 59, 0.2)',
-                      borderColor: isActive ? 'rgba(96, 165, 250, 0.4)' : isCompleted ? 'rgba(34, 197, 94, 0.2)' : isFailed ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                        ? 'linear-gradient(135deg, rgba(200, 198, 191, 0.1) 0%, rgba(200, 198, 191, 0.05) 100%)'
+                        : isCompleted ? 'rgba(61, 190, 122, 0.05)' : isFailed ? 'rgba(229, 83, 61, 0.05)' : 'rgba(24, 25, 28, 0.2)',
+                      borderColor: isActive ? 'rgba(200, 198, 191, 0.4)' : isCompleted ? 'rgba(61, 190, 122, 0.2)' : isFailed ? 'rgba(229, 83, 61, 0.2)' : 'rgba(255, 255, 255, 0.05)',
                       opacity: isActive || isCompleted || isFailed ? 1 : 0.6
                     }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         {isCompleted ? (
-                          <Box sx={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#22c55e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <Box sx={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#3dbe7a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#fff' }} />
                           </Box>
                         ) : isFailed ? (
                           <ErrorIcon sx={{ fontSize: 18, color: 'var(--n-error)' }} />
                         ) : isActive ? (
-                          <SyncIcon sx={{ fontSize: 18, color: '#60a5fa', animation: `${spin} 2s linear infinite` }} />
+                          <SyncIcon sx={{ fontSize: 18, color: '#c8c6bf', animation: `${spin} 2s linear infinite` }} />
                         ) : (
                           <Box sx={{ width: 18, height: 18, borderRadius: '50%', border: '2px solid rgba(255,255,255,0.1)' }} />
                         )}
 
                         <Box sx={{ flex: 1 }}>
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ fontWeight: isActive ? 600 : 500, color: isActive ? '#60a5fa' : isCompleted ? '#22c55e' : isFailed ? 'var(--n-error)' : 'text.secondary' }}>
+                            <Typography variant="body2" sx={{ fontWeight: isActive ? 600 : 500, color: isActive ? '#c8c6bf' : isCompleted ? '#3dbe7a' : isFailed ? 'var(--n-error)' : 'text.secondary' }}>
                               {item.accountName}
                             </Typography>
                             {isCompleted && (
@@ -1431,13 +1431,13 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                 {item.summary && (
                                   <Box sx={{ display: 'flex', gap: 0.5 }}>
                                     {item.summary.savedTransactions !== undefined && item.summary.savedTransactions > 0 && (
-                                      <Typography variant="caption" sx={{ color: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.1)', px: 0.5, borderRadius: '4px' }}>
+                                      <Typography variant="caption" sx={{ color: '#3dbe7a', backgroundColor: 'rgba(61, 190, 122, 0.1)', px: 0.5, borderRadius: '4px' }}>
                                         {t('progress.newCount', { count: item.summary.savedTransactions })}
                                       </Typography>
                                     )}
                                   </Box>
                                 )}
-                                <Typography variant="caption" sx={{ color: '#22c55e', fontWeight: 600 }}>
+                                <Typography variant="caption" sx={{ color: '#3dbe7a', fontWeight: 600 }}>
                                   {t('progress.done')}
                                 </Typography>
                               </Box>
@@ -1450,7 +1450,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                                   {syncProgress?.currentStep || t('progress.syncing')}
                                 </Typography>
-                                <Typography variant="caption" sx={{ color: '#60a5fa', fontWeight: 600 }}>
+                                <Typography variant="caption" sx={{ color: '#c8c6bf', fontWeight: 600 }}>
                                   {syncProgress?.percent || 0}%
                                 </Typography>
                               </Box>
@@ -1460,9 +1460,9 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                 sx={{
                                   height: 4,
                                   borderRadius: 2,
-                                  backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                                  backgroundColor: 'rgba(200, 198, 191, 0.1)',
                                   '& .MuiLinearProgress-bar': {
-                                    backgroundColor: isStopping ? '#94a3b8' : '#60a5fa'
+                                    backgroundColor: isStopping ? '#a6a49d' : '#c8c6bf'
                                   }
                                 }}
                               />
@@ -1472,8 +1472,8 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                   mt: 1.5,
                                   p: 1.5,
                                   borderRadius: 1,
-                                  backgroundColor: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.1)',
-                                  border: '1px solid rgba(59, 130, 246, 0.3)'
+                                  backgroundColor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : 'rgba(166, 164, 157, 0.1)',
+                                  border: '1px solid rgba(166, 164, 157, 0.3)'
                                 }}>
                                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
                                     <LockIcon sx={{ fontSize: 16, color: 'var(--n-info)' }} />
@@ -1496,7 +1496,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                       style={{
                                         flex: 1,
                                         background: theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.3)' : '#fff',
-                                        border: otpError ? '1px solid #ef4444' : '1px solid rgba(59, 130, 246, 0.3)',
+                                        border: otpError ? '1px solid #e5533d' : '1px solid rgba(166, 164, 157, 0.3)',
                                         borderRadius: '4px',
                                         padding: '4px 8px',
                                         color: theme.palette.text.primary,
@@ -1515,7 +1515,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                         minWidth: 32,
                                         p: 0,
                                         background: 'var(--n-info)',
-                                        '&:hover': { background: '#2563eb' }
+                                        '&:hover': { background: '#86847d' }
                                       }}
                                     >
                                       {otpSubmitting ? <CircularProgress size={14} color="inherit" /> : <SendIcon sx={{ fontSize: 14 }} />}
@@ -1539,11 +1539,11 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                                     sx={{
                                       fontSize: '10px',
                                       py: 0.5,
-                                      borderColor: 'rgba(96, 165, 250, 0.3)',
-                                      color: '#60a5fa',
+                                      borderColor: 'rgba(200, 198, 191, 0.3)',
+                                      color: '#c8c6bf',
                                       '&:hover': {
-                                        borderColor: '#60a5fa',
-                                        backgroundColor: 'rgba(96, 165, 250, 0.1)'
+                                        borderColor: '#c8c6bf',
+                                        backgroundColor: 'rgba(200, 198, 191, 0.1)'
                                       }
                                     }}
                                   >
@@ -1566,7 +1566,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                 })}
 
                 {isStopping && (
-                  <Box sx={{ mt: 2, p: 1.5, borderRadius: '8px', backgroundColor: 'rgba(148, 163, 184, 0.1)', border: '1px solid rgba(148, 163, 184, 0.2)' }}>
+                  <Box sx={{ mt: 2, p: 1.5, borderRadius: '8px', backgroundColor: 'rgba(166, 164, 157, 0.1)', border: '1px solid rgba(166, 164, 157, 0.2)' }}>
                     <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', textAlign: 'center' }}>
                       {stopStatus || t('progress.terminatingProcesses')}
                     </Typography>
@@ -1621,11 +1621,11 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                 flex: 1,
                 p: 1.5,
                 borderRadius: '10px',
-                backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                border: '1px solid rgba(34, 197, 94, 0.2)',
+                backgroundColor: 'rgba(61, 190, 122, 0.1)',
+                border: '1px solid rgba(61, 190, 122, 0.2)',
                 textAlign: 'center'
               }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: '#22c55e' }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: '#3dbe7a' }}>
                   {status?.activeAccounts || 0}
                 </Typography>
                 <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontSize: '10px' }}>
@@ -1640,7 +1640,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                 border: '1px solid rgba(167, 139, 250, 0.2)',
                 textAlign: 'center'
               }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: '#a78bfa' }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: '#a6a49d' }}>
                   {status?.settings.daysBack || 30}
                 </Typography>
                 <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontSize: '10px' }}>
@@ -1653,7 +1653,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
             {status?.accountSyncStatus && status.accountSyncStatus.length > 0 && (
               <StatusCard>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                  <AccountBalanceIcon sx={{ color: '#60a5fa', fontSize: 20 }} />
+                  <AccountBalanceIcon sx={{ color: '#c8c6bf', fontSize: 20 }} />
                   <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                     {t('accountStatus.title')}
                   </Typography>
@@ -1673,7 +1673,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                           <Avatar sx={{
                             width: 32,
                             height: 32,
-                            bgcolor: isRecent ? 'rgba(34, 197, 94, 0.2)' : isStale ? 'rgba(245, 158, 11, 0.2)' : 'rgba(148, 163, 184, 0.2)'
+                            bgcolor: isRecent ? 'rgba(61, 190, 122, 0.2)' : isStale ? 'rgba(217, 164, 65, 0.2)' : 'rgba(166, 164, 157, 0.2)'
                           }}>
                             {getVendorIcon(account.vendor)}
                           </Avatar>
@@ -1697,9 +1697,9 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                               onClick={() => prepareSyncOptionsForAccount(account.id, account.vendor, account.nickname || account.vendor)}
                               disabled={isSyncing || isInitializing || isStopping || isVaultLocked}
                               sx={{
-                                color: isVaultLocked ? theme.palette.text.disabled : '#60a5fa',
+                                color: isVaultLocked ? theme.palette.text.disabled : '#c8c6bf',
                                 p: 0.5,
-                                '&:hover': { backgroundColor: isVaultLocked ? 'transparent' : 'rgba(96, 165, 250, 0.1)' }
+                                '&:hover': { backgroundColor: isVaultLocked ? 'transparent' : 'rgba(200, 198, 191, 0.1)' }
                               }}
                             >
                               {isVaultLocked ? <LockIcon sx={{ fontSize: 18 }} /> : <RefreshIcon sx={{ fontSize: 18 }} />}
@@ -1710,7 +1710,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                             label={formatRelativeTime(account.last_synced_at)}
                             size="small"
                             sx={{
-                              backgroundColor: isRecent ? 'rgba(34, 197, 94, 0.2)' : isStale ? 'rgba(245, 158, 11, 0.2)' : 'rgba(148, 163, 184, 0.2)',
+                              backgroundColor: isRecent ? 'rgba(61, 190, 122, 0.2)' : isStale ? 'rgba(217, 164, 65, 0.2)' : 'rgba(166, 164, 157, 0.2)',
                               color: isRecent ? 'var(--status-success)' : isStale ? 'var(--status-warning)' : theme.palette.text.secondary,
                               '& .MuiChip-icon': {
                                 color: 'inherit'
@@ -1729,7 +1729,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
             {status?.history && status.history.length > 0 && (
               <StatusCard>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                  <HistoryIcon sx={{ color: '#a78bfa', fontSize: 20 }} />
+                  <HistoryIcon sx={{ color: '#a6a49d', fontSize: 20 }} />
                   <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                     {t('history.title')}
                   </Typography>
@@ -1742,11 +1742,11 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                     width: '6px',
                   },
                   '&::-webkit-scrollbar-track': {
-                    background: 'rgba(148, 163, 184, 0.1)',
+                    background: 'rgba(166, 164, 157, 0.1)',
                     borderRadius: '3px',
                   },
                   '&::-webkit-scrollbar-thumb': {
-                    background: 'rgba(148, 163, 184, 0.3)',
+                    background: 'rgba(166, 164, 157, 0.3)',
                     borderRadius: '3px',
                   }
                 }}>
@@ -1758,7 +1758,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                         alignItems: 'flex-start',
                         gap: 2,
                         py: 1.5,
-                        borderBottom: '1px solid rgba(148, 163, 184, 0.1)',
+                        borderBottom: '1px solid rgba(166, 164, 157, 0.1)',
                         cursor: 'pointer',
                         transition: 'all 0.2s',
                         borderRadius: '8px',
@@ -1887,11 +1887,11 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
           paper: {
             sx: {
               background: theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%)'
+                ? 'linear-gradient(135deg, rgba(14, 15, 17, 0.98) 0%, rgba(24, 25, 28, 0.98) 100%)'
                 : 'rgba(255, 255, 255, 0.98)',
               backdropFilter: 'blur(20px)',
               borderRadius: '12px',
-              border: '1px solid rgba(239, 68, 68, 0.3)'
+              border: '1px solid rgba(229, 83, 61, 0.3)'
             }
           }
         }}
@@ -1927,8 +1927,8 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                 <Box sx={{
                   p: 2,
                   borderRadius: '8px',
-                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)'
+                  backgroundColor: 'rgba(229, 83, 61, 0.1)',
+                  border: '1px solid rgba(229, 83, 61, 0.2)'
                 }}>
                   <Typography variant="body2" sx={{ color: theme.palette.text.primary, wordBreak: 'break-word' }}>
                     {selectedErrorEvent.message}
@@ -1944,11 +1944,11 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                   <Box sx={{
                     p: 1.5,
                     borderRadius: '8px',
-                    backgroundColor: 'rgba(96, 165, 250, 0.1)',
-                    border: '1px solid rgba(96, 165, 250, 0.2)',
+                    backgroundColor: 'rgba(200, 198, 191, 0.1)',
+                    border: '1px solid rgba(200, 198, 191, 0.2)',
                     textAlign: 'center'
                   }}>
-                    <Typography variant="h5" sx={{ fontWeight: 700, color: '#60a5fa' }}>
+                    <Typography variant="h5" sx={{ fontWeight: 700, color: '#c8c6bf' }}>
                       {selectedErrorEvent.retry_count !== undefined ? selectedErrorEvent.retry_count + 1 : 1}
                     </Typography>
                   </Box>
@@ -1966,7 +1966,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                       border: '1px solid rgba(167, 139, 250, 0.2)',
                       textAlign: 'center'
                     }}>
-                      <Typography variant="h5" sx={{ fontWeight: 700, color: '#a78bfa' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 700, color: '#a6a49d' }}>
                         {formatTime(Math.round(selectedErrorEvent.duration_seconds))}
                       </Typography>
                     </Box>
@@ -1989,7 +1989,7 @@ const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ open, onClose, width,
                   variant="outlined"
                   onClick={() => setSelectedErrorEvent(null)}
                   sx={{
-                    borderColor: 'rgba(148, 163, 184, 0.3)',
+                    borderColor: 'rgba(166, 164, 157, 0.3)',
                     color: theme.palette.text.secondary
                   }}
                 >

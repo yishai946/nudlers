@@ -256,10 +256,10 @@ const DatabaseBackupModal: React.FC<DatabaseBackupModalProps> = ({ open, onClose
               onClick={handleExport}
               disabled={exporting || importing}
               sx={{
-                background: 'linear-gradient(135deg, var(--status-success) 0%, #16a34a 100%)',
+                background: 'linear-gradient(135deg, var(--status-success) 0%, #2f9e63 100%)',
                 color: '#fff',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
+                  background: 'linear-gradient(135deg, #2f9e63 0%, #15803d 100%)',
                 }
               }}
             >
@@ -372,10 +372,10 @@ const DatabaseBackupModal: React.FC<DatabaseBackupModalProps> = ({ open, onClose
               disabled={!selectedFile || importing || exporting}
               sx={{
                 mt: 2,
-                background: 'linear-gradient(135deg, var(--status-info) 0%, #3b82f6 100%)',
+                background: 'linear-gradient(135deg, var(--status-info) 0%, #a6a49d 100%)',
                 color: '#fff',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                  background: 'linear-gradient(135deg, #a6a49d 0%, #86847d 100%)',
                 }
               }}
             >

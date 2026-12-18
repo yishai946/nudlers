@@ -176,8 +176,8 @@ const VaultLockScreen: React.FC = () => {
             fullWidth
         >
             <Box sx={{ position: 'relative', overflow: 'hidden' }}>
-                <GlowSphere color="rgba(99, 102, 241, 0.3)" sx={{ top: '-150px', left: '-150px' }} />
-                <GlowSphere color="rgba(236, 72, 153, 0.2)" sx={{ bottom: '-150px', right: '-150px' }} />
+                <GlowSphere color="rgba(134, 132, 125, 0.3)" sx={{ top: '-150px', left: '-150px' }} />
+                <GlowSphere color="rgba(166, 164, 157, 0.2)" sx={{ bottom: '-150px', right: '-150px' }} />
 
                 <IconButton
                     onClick={handleClose}
@@ -193,7 +193,7 @@ const VaultLockScreen: React.FC = () => {
                             <Box sx={{
                                 p: 2,
                                 borderRadius: '50%',
-                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                backgroundColor: 'rgba(61, 190, 122, 0.1)',
                                 mb: 3,
                                 display: 'flex',
                                 alignItems: 'center',
@@ -239,10 +239,10 @@ const VaultLockScreen: React.FC = () => {
                                     textTransform: 'none',
                                     fontSize: '1.1rem',
                                     fontWeight: 700,
-                                    background: 'linear-gradient(135deg, var(--n-success) 0%, #059669 100%)',
-                                    boxShadow: '0 10px 15px -12px rgba(16, 185, 129, 0.4)',
+                                    background: 'linear-gradient(135deg, var(--n-success) 0%, #2f9e63 100%)',
+                                    boxShadow: '0 10px 15px -12px rgba(61, 190, 122, 0.4)',
                                     '&:hover': {
-                                        background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                                        background: 'linear-gradient(135deg, #2f9e63 0%, #2f9e63 100%)',
                                     },
                                 }}
                             >
@@ -277,7 +277,7 @@ const VaultLockScreen: React.FC = () => {
                             <Box sx={{
                                 p: 2,
                                 borderRadius: '50%',
-                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                backgroundColor: 'rgba(134, 132, 125, 0.1)',
                                 mb: 3,
                                 display: 'flex',
                                 alignItems: 'center',
@@ -350,7 +350,7 @@ const VaultLockScreen: React.FC = () => {
                             <Box sx={{
                                 p: 2,
                                 borderRadius: '50%',
-                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                backgroundColor: 'rgba(134, 132, 125, 0.1)',
                                 mb: 3,
                                 display: 'flex',
                                 alignItems: 'center',

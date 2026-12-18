@@ -127,7 +127,7 @@ const MobileSortableTable = <T,>({
 
     const glassStyle = {
         background: theme.palette.mode === 'dark'
-            ? 'rgba(30, 41, 59, 0.8)'
+            ? 'rgba(24, 25, 28, 0.8)'
             : 'rgba(255, 255, 255, 0.9)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
@@ -139,7 +139,7 @@ const MobileSortableTable = <T,>({
         borderRadius: 'var(--n-radius-xl)',
         border: `1px solid ${theme.palette.divider}`,
         background: theme.palette.mode === 'dark'
-            ? 'rgba(30, 41, 59, 0.4)'
+            ? 'rgba(24, 25, 28, 0.4)'
             : 'rgba(255, 255, 255, 0.6)',
         backdropFilter: 'blur(10px)',
         cursor: onRowClick || onRowToggle ? 'pointer' : 'default',
@@ -147,7 +147,7 @@ const MobileSortableTable = <T,>({
         '&:active': (onRowClick || onRowToggle) ? {
             transform: 'scale(0.98)',
             backgroundColor: theme.palette.mode === 'dark'
-                ? 'rgba(30, 41, 59, 0.6)'
+                ? 'rgba(24, 25, 28, 0.6)'
                 : 'rgba(255, 255, 255, 0.8)',
         } : {},
     };
@@ -315,7 +315,7 @@ const MobileSortableTable = <T,>({
                             borderRadius: 'var(--n-radius-lg)',
                             minWidth: 180,
                             background: theme.palette.mode === 'dark'
-                                ? 'rgba(30, 41, 59, 0.95)'
+                                ? 'rgba(24, 25, 28, 0.95)'
                                 : 'rgba(255, 255, 255, 0.98)',
                             backdropFilter: 'blur(12px)',
                             border: `1px solid ${theme.palette.divider}`,
@@ -360,8 +360,8 @@ const MobileSortableTable = <T,>({
                         gap: 0.5,
                         borderBottom: `1px solid ${theme.palette.divider}`,
                         backgroundColor: theme.palette.mode === 'dark'
-                            ? 'rgba(99, 102, 241, 0.08)'
-                            : 'rgba(99, 102, 241, 0.05)',
+                            ? 'rgba(134, 132, 125, 0.08)'
+                            : 'rgba(134, 132, 125, 0.05)',
                     }}
                 >
                     <Typography

@@ -85,7 +85,7 @@ const RecentTransactionsModule: React.FC = () => {
     return (
         <Box sx={{
             height: '100%',
-            background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.95)',
+            background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(8px)',
             borderRadius: '20px',
             border: `1px solid ${theme.palette.divider}`,

@@ -8,7 +8,7 @@ export const getTableHeaderCellStyle = (theme: Theme) => ({
   fontSize: '0.75rem',
   textTransform: 'uppercase' as const,
   letterSpacing: '0.05em',
-  background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+  background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'linear-gradient(135deg, #f4f3f0 0%, #eceae5 100%)',
   padding: '16px'
 });
 
@@ -29,6 +29,6 @@ export const TABLE_ROW_HOVER_STYLE = {
 
 export const getTableRowHoverBackground = (theme: Theme) =>
   theme.palette.mode === 'dark'
-    ? 'rgba(59, 130, 246, 0.15)'
-    : 'linear-gradient(135deg, rgba(96, 165, 250, 0.05) 0%, rgba(167, 139, 250, 0.05) 100%)';
+    ? 'rgba(166, 164, 157, 0.15)'
+    : 'linear-gradient(135deg, rgba(200, 198, 191, 0.05) 0%, rgba(167, 139, 250, 0.05) 100%)';
 

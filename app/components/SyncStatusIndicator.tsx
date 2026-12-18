@@ -133,7 +133,7 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({ onClick }) =>
 
   // Update browser tab title based on sync status
   useEffect(() => {
-    const originalTitle = 'Nudlers';
+    const originalTitle = 'שקל';
     if (status?.syncHealth === 'syncing') {
       document.title = t('sync:indicator.tabSyncing', { title: originalTitle });
     } else {
@@ -161,58 +161,58 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({ onClick }) =>
     switch (health) {
       case 'healthy':
         return {
-          icon: <CheckCircleIcon sx={{ fontSize: 18, color: isDark ? '#4ADE80' : '#059669' }} />,
+          icon: <CheckCircleIcon sx={{ fontSize: 18, color: isDark ? '#3dbe7a' : '#2f9e63' }} />,
           label: t('sync:indicator.healthy.label'),
-          color: isDark ? '#4ADE80' : '#059669',
+          color: isDark ? '#3dbe7a' : '#2f9e63',
           tooltip: t('sync:indicator.healthy.tooltip', { time: oldestRelative })
         };
       case 'syncing':
         return {
-          icon: <SyncIcon sx={{ fontSize: 18, color: isDark ? '#60A5FA' : '#2563EB', animation: `${spin} 2s linear infinite` }} />,
+          icon: <SyncIcon sx={{ fontSize: 18, color: isDark ? '#c8c6bf' : '#86847d', animation: `${spin} 2s linear infinite` }} />,
           label: t('sync:indicator.syncing.label'),
-          color: isDark ? '#60A5FA' : '#2563EB',
+          color: isDark ? '#c8c6bf' : '#86847d',
           tooltip: t('sync:indicator.syncing.tooltip')
         };
       case 'error':
         return {
-          icon: <ErrorIcon sx={{ fontSize: 18, color: isDark ? '#F87171' : '#DC2626', animation: `${pulse} 2s ease-in-out infinite` }} />,
+          icon: <ErrorIcon sx={{ fontSize: 18, color: isDark ? '#ec7a68' : '#d1442f', animation: `${pulse} 2s ease-in-out infinite` }} />,
           label: t('sync:indicator.error.label'),
-          color: isDark ? '#F87171' : '#DC2626',
+          color: isDark ? '#ec7a68' : '#d1442f',
           tooltip: t('sync:indicator.error.tooltip')
         };
       case 'stale':
         return {
-          icon: <WarningIcon sx={{ fontSize: 18, color: isDark ? '#FBBF24' : '#D97706' }} />,
+          icon: <WarningIcon sx={{ fontSize: 18, color: isDark ? '#e0b65f' : '#b9862a' }} />,
           label: t('sync:indicator.stale.label'),
-          color: isDark ? '#FBBF24' : '#D97706',
+          color: isDark ? '#e0b65f' : '#b9862a',
           tooltip: t('sync:indicator.stale.tooltip', { time: oldestRelative })
         };
       case 'outdated':
         return {
-          icon: <WarningIcon sx={{ fontSize: 18, color: isDark ? '#FBBF24' : '#D97706' }} />,
+          icon: <WarningIcon sx={{ fontSize: 18, color: isDark ? '#e0b65f' : '#b9862a' }} />,
           label: t('sync:indicator.outdated.label'),
-          color: isDark ? '#FBBF24' : '#D97706',
+          color: isDark ? '#e0b65f' : '#b9862a',
           tooltip: t('sync:indicator.outdated.tooltip', { time: oldestRelative })
         };
       case 'no_accounts':
         return {
-          icon: <SyncDisabledIcon sx={{ fontSize: 18, color: isDark ? '#94A3B8' : '#64748B' }} />,
+          icon: <SyncDisabledIcon sx={{ fontSize: 18, color: isDark ? '#a6a49d' : '#6b6963' }} />,
           label: t('sync:indicator.noAccounts.label'),
-          color: isDark ? '#94A3B8' : '#64748B',
+          color: isDark ? '#a6a49d' : '#6b6963',
           tooltip: t('sync:indicator.noAccounts.tooltip')
         };
       case 'never_synced':
         return {
-          icon: <SyncIcon sx={{ fontSize: 18, color: isDark ? '#FBBF24' : '#D97706' }} />,
+          icon: <SyncIcon sx={{ fontSize: 18, color: isDark ? '#e0b65f' : '#b9862a' }} />,
           label: t('sync:indicator.neverSynced.label'),
-          color: isDark ? '#FBBF24' : '#D97706',
+          color: isDark ? '#e0b65f' : '#b9862a',
           tooltip: t('sync:indicator.neverSynced.tooltip')
         };
       default:
         return {
-          icon: <CloudOffIcon sx={{ fontSize: 18, color: isDark ? '#94A3B8' : '#64748B' }} />,
+          icon: <CloudOffIcon sx={{ fontSize: 18, color: isDark ? '#a6a49d' : '#6b6963' }} />,
           label: t('sync:indicator.unknown.label'),
-          color: isDark ? '#94A3B8' : '#64748B',
+          color: isDark ? '#a6a49d' : '#6b6963',
           tooltip: t('sync:indicator.unknown.tooltip')
         };
     }

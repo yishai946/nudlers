@@ -7,8 +7,8 @@ type Direction = 'ltr' | 'rtl';
 // Common settings
 const baseTheme: ThemeOptions = {
     typography: {
-        fontFamily: "'Outfit', 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
-        h1: { fontWeight: 800, letterSpacing: '-0.025em' },
+        fontFamily: "'Heebo', 'Inter', 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+        h1: { fontWeight: 700, letterSpacing: '-0.02em' },
         h2: { fontWeight: 700, letterSpacing: '-0.02em' },
         h3: { fontWeight: 700, letterSpacing: '-0.015em' },
         h4: { fontWeight: 700, letterSpacing: '-0.01em' },
@@ -27,18 +27,13 @@ const baseTheme: ThemeOptions = {
                     boxShadow: 'none',
                     transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                     '&:hover': {
-                        transform: 'translateY(-1px)',
-                        boxShadow: 'var(--n-shadow-md)',
-                    },
-                    '&:active': {
-                        transform: 'translateY(0)',
+                        boxShadow: 'none',
                     },
                     '&.MuiButton-containedPrimary': {
-                        background: 'var(--n-gradient-primary)',
+                        background: 'var(--n-primary)',
+                        color: 'var(--n-primary-foreground)',
                         '&:hover': {
-                            background: 'var(--n-gradient-primary)',
-                            filter: 'brightness(1.08)',
-                            boxShadow: 'var(--n-shadow-glow)',
+                            background: 'var(--n-primary-hover)',
                         },
                     },
                 },
@@ -48,15 +43,10 @@ const baseTheme: ThemeOptions = {
             styleOverrides: {
                 root: {
                     backgroundImage: 'none',
-                    borderRadius: 16,
-                    border: '1px solid var(--n-border)',
+                    borderRadius: 22,
+                    border: '1px solid transparent',
                     backgroundColor: 'var(--n-bg-surface)',
-                    boxShadow: 'var(--n-shadow-sm)',
-                    transition: 'all 0.3s ease',
-                    '&:hover': {
-                        boxShadow: 'var(--n-shadow-lg)',
-                        borderColor: 'var(--n-border-hover)',
-                    },
+                    boxShadow: 'none',
                 },
             },
         },
@@ -77,7 +67,7 @@ const baseTheme: ThemeOptions = {
                     },
                     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
                         borderWidth: 1,
-                        boxShadow: '0 0 0 3px rgb(99 102 241 / 0.15)',
+                        boxShadow: '0 0 0 3px rgb(134 132 125 / 0.25)',
                     },
                 },
                 notchedOutline: {
@@ -157,8 +147,6 @@ const baseTheme: ThemeOptions = {
                 head: {
                     fontWeight: 700,
                     fontSize: '0.75rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     backgroundColor: 'var(--n-bg-surface-alt)',
                     color: 'var(--n-text-secondary)',
                 },
@@ -176,7 +164,7 @@ const baseTheme: ThemeOptions = {
         MuiBackdrop: {
             styleOverrides: {
                 root: {
-                    backgroundColor: 'rgba(14, 14, 22, 0.55)',
+                    backgroundColor: 'rgba(8, 9, 10, 0.6)',
                     backdropFilter: 'blur(4px)',
                     '&.MuiBackdrop-invisible': {
                         backgroundColor: 'transparent',
@@ -191,47 +179,57 @@ const baseTheme: ThemeOptions = {
 const lightPalette: ThemeOptions['palette'] = {
     mode: 'light',
     primary: {
-        main: '#6366f1',
-        light: '#818cf8',
-        dark: '#4f46e5',
+        main: '#18191c',
+        light: '#4a4945',
+        dark: '#0e0f11',
+        contrastText: '#f4f3f0',
     },
     secondary: {
-        main: '#70708c',
-        light: '#9c9cb4',
-        dark: '#52526d',
+        main: '#6b6963',
+        light: '#86847d',
+        dark: '#4a4945',
     },
+    success: { main: '#2f9e63' },
+    error: { main: '#d1442f' },
+    warning: { main: '#b9862a' },
+    info: { main: '#6b6963' },
     background: {
-        default: '#f8f8fc',
+        default: '#f4f3f0',
         paper: '#ffffff',
     },
     text: {
-        primary: '#171722',
-        secondary: '#52526d',
+        primary: '#18191c',
+        secondary: 'rgba(24, 25, 28, 0.62)',
     },
-    divider: '#e2e2ec',
+    divider: '#dedcd6',
 };
 
 const darkPalette: ThemeOptions['palette'] = {
     mode: 'dark',
     primary: {
-        main: '#818cf8',
-        light: '#a5b4fc',
-        dark: '#6366f1',
+        main: '#ecebe7',
+        light: '#ffffff',
+        dark: '#c8c6bf',
+        contrastText: '#0e0f11',
     },
     secondary: {
-        main: '#9c9cb4',
-        light: '#cdcdde',
-        dark: '#70708c',
+        main: '#a6a49d',
+        light: '#c8c6bf',
+        dark: '#86847d',
     },
+    success: { main: '#3dbe7a' },
+    error: { main: '#e5533d' },
+    warning: { main: '#d9a441' },
+    info: { main: '#a6a49d' },
     background: {
-        default: '#0e0e16',
-        paper: '#171722',
+        default: '#0e0f11',
+        paper: '#18191c',
     },
     text: {
-        primary: '#f8f8fc',
-        secondary: '#9c9cb4',
+        primary: '#ecebe7',
+        secondary: 'rgba(236, 235, 231, 0.6)',
     },
-    divider: '#232333',
+    divider: '#24252a',
 };
 
 export const buildTheme = (mode: Mode, direction: Direction = 'ltr') =>

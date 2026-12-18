@@ -56,11 +56,11 @@ const AccountDisplay: React.FC<AccountDisplayProps & { compact?: boolean }> = Re
                         width: '32px',
                         height: '32px',
                         borderRadius: '10px',
-                        background: 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
+                        background: 'linear-gradient(135deg, #a6a49d 0%, #0284c7 100%)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 2px 6px rgba(14, 165, 233, 0.2)'
+                        boxShadow: '0 2px 6px rgba(166, 164, 157, 0.2)'
                     }}>
                         <CardVendorIcon vendor={vendor} size={18} />
                     </div>
@@ -104,11 +104,11 @@ const AccountDisplay: React.FC<AccountDisplayProps & { compact?: boolean }> = Re
                         width: '32px',
                         height: '32px',
                         borderRadius: '10px',
-                        background: 'linear-gradient(135deg, #334155 0%, #1e293b 100%)',
+                        background: 'linear-gradient(135deg, #2c2d32 0%, #18191c 100%)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 2px 6px rgba(15, 23, 42, 0.2)'
+                        boxShadow: '0 2px 6px rgba(14, 15, 17, 0.2)'
                     }}>
                         <CardVendorIcon vendor={vendor} size={18} />
                     </div>
@@ -155,7 +155,7 @@ const AccountDisplay: React.FC<AccountDisplayProps & { compact?: boolean }> = Re
                         <span style={{
                             fontWeight: '500',
                             color: theme.palette.text.secondary,
-                            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(148, 163, 184, 0.1)',
+                            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(166, 164, 157, 0.1)',
                             padding: compact ? '2px 4px' : '4px 8px',
                             borderRadius: '6px',
                             fontSize: compact ? '10px' : '11px',

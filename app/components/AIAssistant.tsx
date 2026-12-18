@@ -388,7 +388,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
           sx: {
             width: isMobile ? '100%' : 400,
             background: theme.palette.mode === 'dark'
-              ? 'rgba(15, 23, 42, 0.95)'
+              ? 'rgba(14, 15, 17, 0.95)'
               : 'rgba(255, 255, 255, 0.98)',
             backdropFilter: 'blur(12px)',
             borderLeft: `1px solid ${theme.palette.divider}`,
@@ -406,19 +406,19 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
           alignItems: 'center',
           gap: 1.5,
           background: theme.palette.mode === 'dark'
-            ? 'rgba(99, 102, 241, 0.1)'
-            : 'rgba(99, 102, 241, 0.05)',
+            ? 'rgba(134, 132, 125, 0.1)'
+            : 'rgba(134, 132, 125, 0.05)',
         }}
       >
         <Box sx={{
           width: 40,
           height: 40,
           borderRadius: '12px',
-          background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+          background: 'linear-gradient(135deg, #86847d 0%, #86847d 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 12px rgba(99, 102, 241, 0.2)'
+          boxShadow: '0 4px 12px rgba(134, 132, 125, 0.2)'
         }}>
           <AutoAwesomeIcon sx={{ color: 'white', fontSize: 24 }} />
         </Box>
@@ -545,7 +545,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
                         sx={{
                           p: 1.5,
                           borderRadius: '10px',
-                          background: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f8fafc',
+                          background: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f4f3f0',
                           border: `1px solid ${theme.palette.divider}`,
                           cursor: 'pointer',
                           textAlign: 'left',
@@ -553,7 +553,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
                           transition: 'all 0.2s',
                           '&:hover': {
                             borderColor: theme.palette.primary.main,
-                            background: theme.palette.mode === 'dark' ? 'rgba(99, 102, 241, 0.1)' : '#eff6ff',
+                            background: theme.palette.mode === 'dark' ? 'rgba(134, 132, 125, 0.1)' : '#f4f3f0',
                             color: theme.palette.primary.main
                           }
                         }}
@@ -581,10 +581,10 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
                         height: 28,
                         borderRadius: '8px',
                         background: message.role === 'user'
-                          ? 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)'
+                          ? 'linear-gradient(135deg, #a6a49d 0%, #c8c6bf 100%)'
                           : message.status === 'error'
-                            ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)'
-                            : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                            ? 'linear-gradient(135deg, #e5533d 0%, #ec7a68 100%)'
+                            : 'linear-gradient(135deg, #86847d 0%, #86847d 100%)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -603,10 +603,10 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
                         padding: '10px 14px',
                         borderRadius: message.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
                         background: message.role === 'user'
-                          ? 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)'
+                          ? 'linear-gradient(135deg, #a6a49d 0%, #c8c6bf 100%)'
                           : message.status === 'error'
-                            ? 'rgba(239, 68, 68, 0.1)'
-                            : (theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9'),
+                            ? 'rgba(229, 83, 61, 0.1)'
+                            : (theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : '#eceae5'),
                         color: message.role === 'user'
                           ? 'white'
                           : message.status === 'error'
@@ -671,11 +671,11 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ screenContext }) => {
                     borderRadius: '12px',
                     flexShrink: 0,
                     background: inputValue.trim() && !isLoading
-                      ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
+                      ? 'linear-gradient(135deg, #86847d 0%, #86847d 100%)'
                       : theme.palette.action.disabledBackground,
                     color: 'white',
                     '&:hover': {
-                      background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                      background: 'linear-gradient(135deg, #6b6963 0%, #6b6963 100%)',
                     }
                   }}
                 >

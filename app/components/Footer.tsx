@@ -9,7 +9,7 @@ const StyledFooter = styled('footer')(({ theme }) => ({
     marginTop: 'auto',
     borderTop: `1px solid ${theme.palette.divider}`,
     background: theme.palette.mode === 'dark'
-        ? 'rgba(15, 23, 42, 0.4)'
+        ? 'rgba(14, 15, 17, 0.4)'
         : 'rgba(255, 255, 255, 0.4)',
     backdropFilter: 'blur(10px)',
     transition: 'all 0.3s ease',
@@ -51,8 +51,8 @@ const Footer: React.FC = () => {
             <FooterContainer maxWidth="xl">
                 <LogoSection>
                     <Image
-                        src="/nudlers-logo.svg"
-                        alt="Nudlers Logo"
+                        src="/shekel-logo.svg"
+                        alt="שקל"
                         width={20}
                         height={20}
                         style={{ objectFit: 'contain' }}
@@ -62,14 +62,11 @@ const Footer: React.FC = () => {
                         sx={{
                             fontWeight: 700,
                             letterSpacing: '-0.02em',
-                            background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
+                            color: 'text.primary',
                             fontSize: '0.85rem',
-                            fontFamily: 'Inter, sans-serif'
                         }}
                     >
-                        Nudlers
+                        שקל
                     </Typography>
                 </LogoSection>
 

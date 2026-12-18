@@ -60,7 +60,7 @@ const GlobalEasterEggManager: React.FC = () => {
                     particleCount: 80,
                     spread: 60,
                     origin: { x, y },
-                    colors: ['#ff4081', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'],
+                    colors: ['#ff4081', '#a6a49d', '#3dbe7a', '#d9a441', '#86847d'],
                     gravity: 1.1,
                     zIndex: 9999,
                 });

@@ -56,7 +56,7 @@ h6 {
 
 /* Animated Gradients */
 .n-gradient-bg {
-    background: linear-gradient(-45deg, #6366f1, #8b5cf6, #a855f7, #818cf8);
+    background: linear-gradient(-45deg, #86847d, #86847d, #86847d, #a6a49d);
     background-size: 400% 400%;
     animation: n-gradient-animation 15s ease infinite;
 }
@@ -168,7 +168,7 @@ h6 {
 .n-select:focus {
     outline: none;
     border-color: var(--n-primary);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 2px rgba(134, 132, 125, 0.2);
 }
 
 .n-select option {

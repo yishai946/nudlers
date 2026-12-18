@@ -370,7 +370,7 @@ const BreakdownView: React.FC = () => {
             />
             <Box sx={{
                 marginTop: '24px',
-                background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.95)',
+                background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.95)',
                 backdropFilter: 'blur(8px)',
                 borderRadius: { xs: '20px', md: '32px' },
                 padding: { xs: '16px', md: '32px' },
@@ -470,7 +470,7 @@ const BreakdownView: React.FC = () => {
                                                 p: 2.5,
                                                 borderRadius: '16px',
                                                 border: `2px solid ${theme.palette.primary.main}`,
-                                                background: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.05)',
+                                                background: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : 'rgba(166, 164, 157, 0.05)',
                                                 backdropFilter: 'blur(10px)',
                                             }}
                                         >
@@ -500,7 +500,7 @@ const BreakdownView: React.FC = () => {
                                                     position: 'sticky',
                                                     top: 0,
                                                     zIndex: 10,
-                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f8fafc'
+                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#f4f3f0'
                                                 }}
                                             >
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -518,7 +518,7 @@ const BreakdownView: React.FC = () => {
                                                     position: 'sticky',
                                                     top: 0,
                                                     zIndex: 10,
-                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f8fafc'
+                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#f4f3f0'
                                                 }}
                                             >
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -537,7 +537,7 @@ const BreakdownView: React.FC = () => {
                                                     position: 'sticky',
                                                     top: 0,
                                                     zIndex: 10,
-                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f8fafc'
+                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#f4f3f0'
                                                 }}
                                             >
                                                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
@@ -556,7 +556,7 @@ const BreakdownView: React.FC = () => {
                                                     position: 'sticky',
                                                     top: 0,
                                                     zIndex: 10,
-                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f8fafc'
+                                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#f4f3f0'
                                                 }}
                                             >
                                                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0.5 }}>
@@ -607,13 +607,13 @@ const BreakdownView: React.FC = () => {
                                                                     sx={{ minWidth: 150 }}
                                                                     renderInput={(params) => <TextField {...params} autoFocus placeholder={t('breakdown.categoryPlaceholder')} />}
                                                                 />
-                                                                <IconButton size="small" onClick={() => handleCategorySave(row.description!)} sx={{ color: '#4ADE80' }}><CheckIcon /></IconButton>
+                                                                <IconButton size="small" onClick={() => handleCategorySave(row.description!)} sx={{ color: '#3dbe7a' }}><CheckIcon /></IconButton>
                                                                 <IconButton size="small" onClick={handleCategoryCancel} sx={{ color: 'var(--n-error)' }}><CloseIcon /></IconButton>
                                                             </Box>
                                                         ) : (
                                                             <span
                                                                 style={{
-                                                                    background: 'rgba(59, 130, 246, 0.1)',
+                                                                    background: 'rgba(166, 164, 157, 0.1)',
                                                                     padding: '4px 10px',
                                                                     borderRadius: '6px',
                                                                     fontSize: '13px',
@@ -636,7 +636,7 @@ const BreakdownView: React.FC = () => {
                                                         variant="body2"
                                                         sx={{
                                                             fontWeight: 700,
-                                                            color: row.amount && row.amount >= 0 ? '#10B981' : '#F43F5E'
+                                                            color: row.amount && row.amount >= 0 ? '#3dbe7a' : '#F43F5E'
                                                         }}
                                                     >
                                                         {row.amount !== undefined
@@ -650,7 +650,7 @@ const BreakdownView: React.FC = () => {
                                         {/* Totals Row */}
                                         <TableRow sx={{
                                             borderTop: `2px solid ${theme.palette.divider}`,
-                                            bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f1f5f9',
+                                            bgcolor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#eceae5',
                                             position: 'sticky',
                                             bottom: 0,
                                             zIndex: 10,
@@ -699,7 +699,7 @@ const BreakdownView: React.FC = () => {
                     open={isModalOpen}
                     onClose={() => setIsModalOpen(false)}
                     data={modalData}
-                    color="#3b82f6"
+                    color="#a6a49d"
                     setModalData={setModalData}
                     currentMonth={dateRangeMode === "custom" ? `${customStartDate}` : `${selectedYear}-${selectedMonth}`}
                 />
@@ -761,7 +761,7 @@ const BreakdownMobileCardContent = ({
                     variant="subtitle2"
                     sx={{
                         fontWeight: 800,
-                        color: row.amount && row.amount >= 0 ? '#10B981' : '#F43F5E',
+                        color: row.amount && row.amount >= 0 ? '#3dbe7a' : '#F43F5E',
                         ml: 2
                     }}
                 >
@@ -786,13 +786,13 @@ const BreakdownMobileCardContent = ({
                                 sx={{ minWidth: 120, '& .MuiInputBase-root': { fontSize: '12px', py: 0.5 } }}
                                 renderInput={(params) => <TextField {...params} autoFocus placeholder={t('breakdown.categoryPlaceholder')} />}
                             />
-                            <IconButton size="small" onClick={() => handleCategorySave(row.description!)} sx={{ color: '#4ADE80' }}><CheckIcon fontSize="small" /></IconButton>
+                            <IconButton size="small" onClick={() => handleCategorySave(row.description!)} sx={{ color: '#3dbe7a' }}><CheckIcon fontSize="small" /></IconButton>
                             <IconButton size="small" onClick={handleCategoryCancel} sx={{ color: 'var(--n-error)' }}><CloseIcon fontSize="small" /></IconButton>
                         </Box>
                     ) : (
                         <span
                             style={{
-                                background: 'rgba(59, 130, 246, 0.1)',
+                                background: 'rgba(166, 164, 157, 0.1)',
                                 padding: '4px 10px',
                                 borderRadius: '6px',
                                 fontSize: '11px',

@@ -99,7 +99,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ open, onClose }) =>
                     paper: {
                         sx: {
                             background: theme.palette.mode === 'dark'
-                                ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%)'
+                                ? 'linear-gradient(135deg, rgba(14, 15, 17, 0.98) 0%, rgba(24, 25, 28, 0.98) 100%)'
                                 : 'rgba(255, 255, 255, 0.95)',
                             backdropFilter: 'blur(20px)',
                             border: `1px solid ${theme.palette.divider}`,

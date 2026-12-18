@@ -137,23 +137,23 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
         return (
             <Box sx={{ width: '100%' }}>
                 <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2, mb: 3 }}>
-                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.15)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.3)' : '#bbf7d0'}`, borderRadius: 3, textAlign: 'center' }}>
-                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#166534', fontWeight: 700, mb: 0.5 }}>0</Typography>
-                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#166534', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.new')}</Typography>
+                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.15)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.3)' : '#bbf7d0'}`, borderRadius: 3, textAlign: 'center' }}>
+                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#166534', fontWeight: 700, mb: 0.5 }}>0</Typography>
+                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#166534', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.new')}</Typography>
                     </Paper>
-                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : '#eff6ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.3)' : '#bfdbfe'}`, borderRadius: 3, textAlign: 'center' }}>
-                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#60a5fa' : '#1e40af', fontWeight: 700, mb: 0.5 }}>0</Typography>
-                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#60a5fa' : '#1e40af', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.updated')}</Typography>
+                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : '#f4f3f0', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.3)' : '#dedcd6'}`, borderRadius: 3, textAlign: 'center' }}>
+                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#c8c6bf' : '#4a4945', fontWeight: 700, mb: 0.5 }}>0</Typography>
+                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#c8c6bf' : '#4a4945', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.updated')}</Typography>
                     </Paper>
                     <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(251, 146, 60, 0.15)' : '#fff7ed', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(251, 146, 60, 0.3)' : '#fed7aa'}`, borderRadius: 3, textAlign: 'center' }}>
                         <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#fb923c' : '#9a3412', fontWeight: 700, mb: 0.5 }}>{stats.duplicateTransactions}</Typography>
                         <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#fb923c' : '#9a3412', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.duplicates')}</Typography>
                     </Paper>
-                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.15)' : '#f5f3ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#ddd6fe'}`, borderRadius: 3, textAlign: 'center' }}>
-                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#a78bfa' : '#5b21b6', fontWeight: 700, mb: 0.5 }}>
+                    <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.15)' : '#f4f3f0', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#dedcd6'}`, borderRadius: 3, textAlign: 'center' }}>
+                        <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#5b21b6', fontWeight: 700, mb: 0.5 }}>
                             {formatDuration(stats.durationSeconds)}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a78bfa' : '#5b21b6', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.time')}</Typography>
+                        <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#5b21b6', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.time')}</Typography>
                     </Paper>
                 </Box>
                 <Box sx={{ p: 4, textAlign: 'center', color: '#9ca3af', border: `1px dashed ${theme.palette.divider}`, borderRadius: 3 }}>
@@ -214,7 +214,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
             </td>
             <td style={{ padding: '6px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                 <Typography variant="body2" sx={{
-                    color: tx.amount < 0 ? 'var(--n-error)' : '#22c55e',
+                    color: tx.amount < 0 ? 'var(--n-error)' : '#3dbe7a',
                     fontSize: '0.8rem',
                     fontWeight: 600
                 }}>
@@ -252,13 +252,13 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
                         width: 'fit-content',
                         fontSize: '0.75rem',
                         bgcolor: tx.isUpdate
-                            ? (theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : '#eff6ff')
-                            : (theme.palette.mode === 'dark' ? 'rgba(148, 163, 184, 0.1)' : '#f3f4f6'),
+                            ? (theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : '#f4f3f0')
+                            : (theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.1)' : '#f3f4f6'),
                         px: 1,
                         py: 0.25,
                         borderRadius: 1,
                         border: tx.isUpdate
-                            ? `1px solid ${theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.3)' : '#bfdbfe'}`
+                            ? `1px solid ${theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.3)' : '#dedcd6'}`
                             : '1px solid transparent',
                         whiteSpace: 'nowrap',
                         maxWidth: '100%',
@@ -271,7 +271,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
                                     {tx.oldCategory}
                                 </span>
                                 <span style={{ color: '#9ca3af' }}>→</span>
-                                <span style={{ fontWeight: 600, color: '#1e40af' }}>
+                                <span style={{ fontWeight: 600, color: '#4a4945' }}>
                                     {tx.category || '-'}
                                 </span>
                             </Box>
@@ -284,7 +284,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
             <td style={{ padding: '6px 12px', whiteSpace: 'nowrap' }}>
                 <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'nowrap', alignItems: 'center' }}>
                     {tx.isUpdate ? (
-                        <Chip size="small" label={t('scrape:report.status.updated')} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#dbeafe', color: '#1e40af' }} />
+                        <Chip size="small" label={t('scrape:report.status.updated')} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#eceae5', color: '#4a4945' }} />
                     ) : tx.isDuplicate ? (
                         <Chip size="small" label={t('scrape:report.status.duplicate')} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#f3f4f6', color: '#6b7280' }} />
                     ) : null}
@@ -296,7 +296,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
                     ) : tx.source === 'cache' ? (
                         <Chip size="small" label={t('scrape:report.status.cache')} icon={<StorageIcon sx={{ fontSize: '10px !important' }} />} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#f3e8ff', color: '#6b21a8', '& .MuiChip-icon': { color: 'inherit' } }} />
                     ) : tx.source === 'scraper' ? (
-                        <Chip size="small" label={t('scrape:report.status.scraper')} icon={<AutorenewIcon sx={{ fontSize: '10px !important' }} />} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#dcfce7', color: '#15803d', '& .MuiChip-icon': { color: 'inherit' } }} />
+                        <Chip size="small" label={t('scrape:report.status.scraper')} icon={<AutorenewIcon sx={{ fontSize: '10px !important' }} />} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#e3f4ea', color: '#15803d', '& .MuiChip-icon': { color: 'inherit' } }} />
                     ) : (!tx.isUpdate && !tx.isDuplicate) && (
                         <Chip size="small" label={t('scrape:report.status.saved')} sx={{ height: 18, fontSize: '0.65rem', bgcolor: '#f3f4f6', color: '#6b7280' }} />
                     )}
@@ -308,45 +308,45 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
     return (
         <Box sx={{ width: '100%', ...virtuosoStyles }}>
             <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2, mb: 3 }}>
-                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.15)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.3)' : '#bbf7d0'}`, borderRadius: 3, textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#166534', fontWeight: 700, mb: 0.5 }}>{stats.savedTransactions || 0}</Typography>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#166534', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.new')}</Typography>
+                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.15)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.3)' : '#bbf7d0'}`, borderRadius: 3, textAlign: 'center' }}>
+                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#166534', fontWeight: 700, mb: 0.5 }}>{stats.savedTransactions || 0}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#166534', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.new')}</Typography>
                 </Paper>
-                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : '#eff6ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.3)' : '#bfdbfe'}`, borderRadius: 3, textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#60a5fa' : '#1e40af', fontWeight: 700, mb: 0.5 }}>{stats.updatedTransactions || 0}</Typography>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#60a5fa' : '#1e40af', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.updated')}</Typography>
+                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : '#f4f3f0', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.3)' : '#dedcd6'}`, borderRadius: 3, textAlign: 'center' }}>
+                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#c8c6bf' : '#4a4945', fontWeight: 700, mb: 0.5 }}>{stats.updatedTransactions || 0}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#c8c6bf' : '#4a4945', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.updated')}</Typography>
                 </Paper>
                 <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(251, 146, 60, 0.15)' : '#fff7ed', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(251, 146, 60, 0.3)' : '#fed7aa'}`, borderRadius: 3, textAlign: 'center' }}>
                     <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#fb923c' : '#9a3412', fontWeight: 700, mb: 0.5 }}>{stats.duplicateTransactions || 0}</Typography>
                     <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#fb923c' : '#9a3412', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.duplicates')}</Typography>
                 </Paper>
-                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.15)' : '#f5f3ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#ddd6fe'}`, borderRadius: 3, textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#a78bfa' : '#5b21b6', fontWeight: 700, mb: 0.5 }}>{formatDuration(stats.durationSeconds)}</Typography>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a78bfa' : '#5b21b6', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.time')}</Typography>
+                <Paper elevation={0} sx={{ p: 2, bgcolor: theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.15)' : '#f4f3f0', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#dedcd6'}`, borderRadius: 3, textAlign: 'center' }}>
+                    <Typography variant="h4" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#5b21b6', fontWeight: 700, mb: 0.5 }}>{formatDuration(stats.durationSeconds)}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#5b21b6', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('scrape:report.stats.time')}</Typography>
                 </Paper>
             </Box>
 
             <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2, mb: 3 }}>
-                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(168, 85, 247, 0.05)' : '#faf5ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(168, 85, 247, 0.2)' : '#f3e8ff'}`, borderRadius: 3, textAlign: 'center' }}>
+                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(134, 132, 125, 0.05)' : '#faf5ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(134, 132, 125, 0.2)' : '#f3e8ff'}`, borderRadius: 3, textAlign: 'center' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 0.5 }}>
-                        <StorageIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#a855f7' : '#6b21a8' }} />
-                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#a855f7' : '#6b21a8', fontWeight: 700 }}>{stats.cachedCategories || 0}</Typography>
+                        <StorageIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#86847d' : '#6b21a8' }} />
+                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#86847d' : '#6b21a8', fontWeight: 700 }}>{stats.cachedCategories || 0}</Typography>
                     </Box>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a855f7' : '#6b21a8', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromCache')}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#86847d' : '#6b21a8', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromCache')}</Typography>
                 </Paper>
-                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(14, 165, 233, 0.05)' : '#f0f9ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(14, 165, 233, 0.2)' : '#e0f2fe'}`, borderRadius: 3, textAlign: 'center' }}>
+                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.05)' : '#f0f9ff', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.2)' : '#e0f2fe'}`, borderRadius: 3, textAlign: 'center' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 0.5 }}>
-                        <RuleIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#0ea5e9' : '#0369a1' }} />
-                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#0ea5e9' : '#0369a1', fontWeight: 700 }}>{stats.ruleCategories || 0}</Typography>
+                        <RuleIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#a6a49d' : '#0369a1' }} />
+                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#0369a1', fontWeight: 700 }}>{stats.ruleCategories || 0}</Typography>
                     </Box>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#0ea5e9' : '#0369a1', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromRules')}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#a6a49d' : '#0369a1', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromRules')}</Typography>
                 </Paper>
-                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.05)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(34, 197, 94, 0.2)' : '#dcfce7'}`, borderRadius: 3, textAlign: 'center' }}>
+                <Paper elevation={0} sx={{ p: 1.5, bgcolor: theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.05)' : '#f0fdf4', border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.2)' : '#e3f4ea'}`, borderRadius: 3, textAlign: 'center' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 0.5 }}>
-                        <AutorenewIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#4ade80' : '#15803d' }} />
-                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#15803d', fontWeight: 700 }}>{stats.scraperCategories || 0}</Typography>
+                        <AutorenewIcon sx={{ fontSize: 16, color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#15803d' }} />
+                        <Typography variant="h6" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#15803d', fontWeight: 700 }}>{stats.scraperCategories || 0}</Typography>
                     </Box>
-                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#4ade80' : '#15803d', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromScraper')}</Typography>
+                    <Typography variant="caption" sx={{ color: theme.palette.mode === 'dark' ? '#3dbe7a' : '#15803d', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', letterSpacing: 0.5 }}>{t('scrape:report.stats.fromScraper')}</Typography>
                 </Paper>
             </Box>
 
@@ -372,7 +372,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
                         <Tab label={
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                 {t('scrape:report.tabs.updated')}
-                                {counts.updated > 0 && <Chip label={counts.updated} size="small" sx={{ height: 20, fontSize: '0.7rem', bgcolor: '#bfdbfe', color: '#1e40af' }} />}
+                                {counts.updated > 0 && <Chip label={counts.updated} size="small" sx={{ height: 20, fontSize: '0.7rem', bgcolor: '#dedcd6', color: '#4a4945' }} />}
                             </Box>
                         } />
                         <Tab label={
@@ -399,7 +399,7 @@ export default function ScrapeReport({ report, summary }: ScrapeReportProps) {
                         />
                     )}
                 </Box>
-                <Box sx={{ p: 1, bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.3)' : '#f9fafb', borderTop: `1px solid ${theme.palette.divider}`, display: 'flex', justifyContent: 'center' }}>
+                <Box sx={{ p: 1, bgcolor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.3)' : '#f9fafb', borderTop: `1px solid ${theme.palette.divider}`, display: 'flex', justifyContent: 'center' }}>
                     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         {t('scrape:report.footer', { filtered: filteredTransactions.length, total: report.length })}
                     </Typography>

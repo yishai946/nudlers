@@ -100,13 +100,13 @@ const Table = <T,>({
                                 p: 2,
                                 borderRadius: '16px',
                                 border: `1px solid ${theme.palette.divider}`,
-                                background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.6)',
+                                background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.6)',
                                 backdropFilter: 'blur(10px)',
                                 cursor: onRowClick || onRowToggle ? 'pointer' : 'default',
                                 transition: 'all 0.2s ease',
                                 '&:active': (onRowClick || onRowToggle) ? {
                                     transform: 'scale(0.98)',
-                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.6)' : 'rgba(255, 255, 255, 0.8)',
+                                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.6)' : 'rgba(255, 255, 255, 0.8)',
                                 } : {}
                             }}
                             onClick={() => {
@@ -137,7 +137,7 @@ const Table = <T,>({
             sx={{
                 borderRadius: '24px',
                 border: `1px solid ${theme.palette.divider}`,
-                background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.6)',
+                background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.6)',
                 backdropFilter: 'blur(20px)',
                 overflowX: 'auto',
                 maxHeight: stickyHeader ? maxHeight : 'none',
@@ -165,7 +165,7 @@ const Table = <T,>({
                             textTransform: 'uppercase',
                             letterSpacing: '0.05em',
                             color: 'text.secondary',
-                            bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#f8fafc',
+                            bgcolor: theme.palette.mode === 'dark' ? '#18191c' : '#f4f3f0',
                             position: stickyHeader ? 'sticky' : 'static',
                             top: 0,
                             zIndex: 10
@@ -220,7 +220,7 @@ const Table = <T,>({
                                         '&:last-child td, &:last-child th': { border: 0 },
                                         transition: 'background-color 0.2s',
                                         '&:hover': {
-                                            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.1)' : 'rgba(59, 130, 246, 0.05)'
+                                            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.1)' : 'rgba(166, 164, 157, 0.05)'
                                         }
                                     }}
                                 >

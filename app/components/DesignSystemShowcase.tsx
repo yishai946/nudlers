@@ -5,7 +5,7 @@ const DesignSystemShowcase: React.FC = () => {
     return (
         <Box sx={{ p: 4 }}>
             <Typography variant="h2" gutterBottom className="gradient-text">
-                Nudlers Design System
+                שקל: מערכת העיצוב
             </Typography>
             <Typography variant="body1" sx={{ mb: 6, color: 'text.secondary', maxWidth: '800px' }}>
                 A premium, modern design system built with Zinc and Indigo tones,
@@ -87,10 +87,10 @@ const DesignSystemShowcase: React.FC = () => {
                         <button className="n-btn n-btn-outline">Vanilla Outline</button>
                     </Stack>
                     <Stack spacing={1} direction="row" sx={{ mt: 3 }}>
-                        <Chip label="Success" sx={{ bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }} />
-                        <Chip label="Error" sx={{ bgcolor: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)' }} />
-                        <Chip label="Warning" sx={{ bgcolor: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.2)' }} />
-                        <Chip label="Info" sx={{ bgcolor: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.2)' }} />
+                        <Chip label="Success" sx={{ bgcolor: 'rgba(61, 190, 122, 0.1)', color: '#3dbe7a', border: '1px solid rgba(61, 190, 122, 0.2)' }} />
+                        <Chip label="Error" sx={{ bgcolor: 'rgba(229, 83, 61, 0.1)', color: '#e5533d', border: '1px solid rgba(229, 83, 61, 0.2)' }} />
+                        <Chip label="Warning" sx={{ bgcolor: 'rgba(217, 164, 65, 0.1)', color: '#d9a441', border: '1px solid rgba(217, 164, 65, 0.2)' }} />
+                        <Chip label="Info" sx={{ bgcolor: 'rgba(166, 164, 157, 0.1)', color: '#a6a49d', border: '1px solid rgba(166, 164, 157, 0.2)' }} />
                     </Stack>
                 </Grid>
 

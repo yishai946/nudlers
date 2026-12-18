@@ -372,7 +372,7 @@ const RecurringPaymentsView: React.FC = () => {
                 borderRadius: '32px',
                 border: `1px solid ${theme.palette.divider}`,
                 overflow: 'hidden',
-                background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.95)',
+                background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.95)',
                 backdropFilter: 'blur(20px)',
                 boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)'
             }}>
@@ -403,8 +403,8 @@ const RecurringPaymentsView: React.FC = () => {
                         mb: 3,
                         p: 2,
                         borderRadius: '16px',
-                        bgcolor: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.08)' : 'rgba(59, 130, 246, 0.04)',
-                        border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.2)' : 'rgba(59, 130, 246, 0.1)'}`,
+                        bgcolor: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.08)' : 'rgba(166, 164, 157, 0.04)',
+                        border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.2)' : 'rgba(166, 164, 157, 0.1)'}`,
                         color: 'text.secondary',
                         display: 'flex',
                         alignItems: 'center',

@@ -104,7 +104,7 @@ const CardChip = styled(Box)({
   gap: '12px',
   padding: '8px 16px',
   borderRadius: '12px',
-  background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
+  background: 'linear-gradient(135deg, #18191c 0%, #2c2d32 100%)',
   color: '#fff',
   fontFamily: 'monospace',
   fontSize: '18px',
@@ -132,14 +132,14 @@ export const CardVendorIcon: React.FC<{ vendor: string | null; size?: number }> 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(148, 163, 184, 0.2)',
+          backgroundColor: 'rgba(166, 164, 157, 0.2)',
           borderRadius: '8px',
         }}
       >
         {isBankVendor ? (
           <AccountBalanceIcon sx={{ fontSize: size * 0.7, color: 'primary.main' }} />
         ) : (
-          <CreditCardIcon sx={{ fontSize: size * 0.7, color: '#64748b' }} />
+          <CreditCardIcon sx={{ fontSize: size * 0.7, color: '#6b6963' }} />
         )}
       </Box>
     );
@@ -407,7 +407,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
       format: (_: unknown, card: CardData) => (
         <Typography
           sx={{
-            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            backgroundColor: 'rgba(134, 132, 125, 0.1)',
             color: 'var(--n-primary-500)',
             padding: '4px 12px',
             borderRadius: '20px',
@@ -486,7 +486,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
             borderRadius: '12px',
             transition: 'all 0.2s',
             '&:hover': {
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              backgroundColor: 'rgba(166, 164, 157, 0.1)',
             },
           }}
           onClick={(e) => handleEdit(card, 'vendor', e)}
@@ -549,7 +549,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
             padding: '8px 12px',
             borderRadius: '12px',
             '&:hover': {
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              backgroundColor: 'rgba(166, 164, 157, 0.1)',
             }
           }}
           onClick={(e) => handleEdit(card, 'nickname', e)}
@@ -671,7 +671,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
             padding: '8px 12px',
             borderRadius: '12px',
             '&:hover': {
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              backgroundColor: 'rgba(166, 164, 157, 0.1)',
             }
           }}
           onClick={(e) => handleEdit(card, 'bankAccount', e)}
@@ -705,7 +705,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
             style: {
               background: theme.palette.mode === 'dark'
                 ? `linear-gradient(135deg, ${alpha(theme.palette.background.paper, 0.98)} 0%, ${alpha(theme.palette.background.default, 0.98)} 100%)`
-                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%)',
+                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 243, 240, 0.98) 100%)',
               backdropFilter: 'blur(20px)',
               borderRadius: '28px',
               boxShadow: '0 24px 64px rgba(0, 0, 0, 0.15)',
@@ -737,7 +737,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
                 boxShadow: '0 2px 12px rgba(0, 0, 0, 0.04)',
                 background: theme.palette.mode === 'dark'
                   ? `linear-gradient(135deg, ${alpha(theme.palette.background.paper, 0.95)} 0%, ${alpha(theme.palette.background.default, 0.95)} 100%)`
-                  : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%)',
+                  : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 243, 240, 0.95) 100%)',
                 backdropFilter: 'blur(10px)',
               }}
             >
@@ -755,7 +755,7 @@ export default function CardVendorsModal({ open, onClose }: CardVendorsModalProp
                       </CardChip>
                       <Typography
                         sx={{
-                          backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                          backgroundColor: 'rgba(134, 132, 125, 0.1)',
                           color: 'var(--n-primary-500)',
                           padding: '2px 8px',
                           borderRadius: '12px',

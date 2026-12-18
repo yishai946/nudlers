@@ -155,7 +155,7 @@ const DroppableBankWrapper = ({ id, children }: { id: number, children: React.Re
   const style: React.CSSProperties = {
     transition: 'all 0.2s ease',
     transform: isOver ? 'scale(1.02)' : 'none',
-    boxShadow: isOver ? '0 0 0 2px #3b82f6' : 'inherit',
+    boxShadow: isOver ? '0 0 0 2px #a6a49d' : 'inherit',
     borderRadius: '16px',
     height: '100%'
   };
@@ -1080,8 +1080,8 @@ const MonthlySummary: React.FC = () => {
               padding: { xs: '16px', md: '20px' },
               borderRadius: '24px',
               background: theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%)'
-                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.95) 100%)',
+                ? 'linear-gradient(135deg, rgba(24, 25, 28, 0.6) 0%, rgba(14, 15, 17, 0.8) 100%)'
+                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 243, 240, 0.95) 100%)',
               backdropFilter: 'blur(8px)',
               border: `1px solid ${theme.palette.divider}`,
               boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)',
@@ -1116,8 +1116,8 @@ const MonthlySummary: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-                    boxShadow: '0 8px 16px rgba(59, 130, 246, 0.2)',
+                    background: 'linear-gradient(135deg, #a6a49d 0%, #86847d 100%)',
+                    boxShadow: '0 8px 16px rgba(166, 164, 157, 0.2)',
                     color: 'white',
                     flexShrink: 0
                   }}>
@@ -1218,11 +1218,11 @@ const MonthlySummary: React.FC = () => {
                       fontWeight: 700,
                       fontSize: '0.7rem',
                       py: 0,
-                      color: '#8b5cf6',
-                      borderColor: 'rgba(139, 92, 246, 0.3)',
+                      color: '#86847d',
+                      borderColor: 'rgba(134, 132, 125, 0.3)',
                       '&:hover': {
-                        background: 'rgba(139, 92, 246, 0.05)',
-                        borderColor: '#8b5cf6'
+                        background: 'rgba(134, 132, 125, 0.05)',
+                        borderColor: '#86847d'
                       }
                     }}
                     variant="outlined"
@@ -1265,7 +1265,7 @@ const MonthlySummary: React.FC = () => {
                           sx={{
                             p: 0,
                             borderRadius: '16px',
-                            bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.8)',
+                            bgcolor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.8)',
                             border: `1px solid ${theme.palette.divider}`,
                             overflow: 'hidden',
                             position: 'relative',
@@ -1274,7 +1274,7 @@ const MonthlySummary: React.FC = () => {
                             transition: 'all 0.3s',
                             '&:hover': {
                               boxShadow: '0 12px 24px -10px rgba(0, 0, 0, 0.1)',
-                              bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.6)' : 'rgba(255, 255, 255, 1)',
+                              bgcolor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.6)' : 'rgba(255, 255, 255, 1)',
                               borderColor: theme.palette.primary.main
                             }
                           }}
@@ -1295,7 +1295,7 @@ const MonthlySummary: React.FC = () => {
                                 sx={{
                                   p: 1.5,
                                   background: hasBalance
-                                    ? `linear-gradient(to right, ${theme.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(16, 185, 129, 0.05)'}, transparent)`
+                                    ? `linear-gradient(to right, ${theme.palette.mode === 'dark' ? 'rgba(61, 190, 122, 0.1)' : 'rgba(61, 190, 122, 0.05)'}, transparent)`
                                     : 'transparent',
                                   borderBottom: `1px solid ${theme.palette.divider}`,
                                   cursor: hasBalance ? 'pointer' : 'default',
@@ -1344,7 +1344,7 @@ const MonthlySummary: React.FC = () => {
                                           sx={{
                                             fontWeight: 800,
                                             fontSize: '0.8125rem',
-                                            color: balance >= 0 ? '#10B981' : '#F43F5E'
+                                            color: balance >= 0 ? '#3dbe7a' : '#F43F5E'
                                           }}
                                         >
                                           ₪{fmt(balance)}
@@ -1433,7 +1433,7 @@ const MonthlySummary: React.FC = () => {
                                               display: 'flex',
                                               alignItems: 'center',
                                               justifyContent: 'center',
-                                              backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                                              backgroundColor: 'rgba(166, 164, 157, 0.2)',
                                               borderRadius: '6px',
                                               flexShrink: 0
                                             }}>
@@ -1485,7 +1485,7 @@ const MonthlySummary: React.FC = () => {
                                               transition: 'all 0.2s',
                                               padding: '2px',
                                               color: 'text.secondary',
-                                              '&:hover': { color: 'primary.main', bgcolor: 'rgba(59, 130, 246, 0.1)' },
+                                              '&:hover': { color: 'primary.main', bgcolor: 'rgba(166, 164, 157, 0.1)' },
                                               display: { xs: 'none', sm: 'flex' },
                                               visibility: 'hidden',
                                               ...(theme.breakpoints.down('sm') ? { opacity: 1, visibility: 'visible', transform: 'none', display: 'flex' } : {})
@@ -1537,7 +1537,7 @@ const MonthlySummary: React.FC = () => {
                     boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
                     minWidth: '240px',
                     maxHeight: '500px',
-                    background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.95)' : undefined,
+                    background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.95)' : undefined,
                     backdropFilter: 'blur(10px)',
                     border: `1px solid ${theme.palette.divider}`
                   }
@@ -1565,7 +1565,7 @@ const MonthlySummary: React.FC = () => {
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       borderRadius: '10px',
-                      backgroundColor: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.5)' : '#f8fafc',
+                      backgroundColor: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.5)' : '#f4f3f0',
                       color: 'text.primary'
                     }
                   }}
@@ -1605,7 +1605,7 @@ const MonthlySummary: React.FC = () => {
                     gap: '12px',
                     py: 1.5,
                     '&:hover': {
-                      backgroundColor: 'rgba(59, 130, 246, 0.08)'
+                      backgroundColor: 'rgba(166, 164, 157, 0.08)'
                     }
                   }}
                 >
@@ -1679,7 +1679,7 @@ const MonthlySummary: React.FC = () => {
             open={isModalOpen}
             onClose={() => setIsModalOpen(false)}
             data={modalData}
-            color="#3b82f6"
+            color="#a6a49d"
             setModalData={setModalData}
             currentMonth={dateRangeMode === "custom" ? `${customStartDate}` : `${selectedYear}-${selectedMonth}`}
           />

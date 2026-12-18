@@ -72,15 +72,15 @@ const PremiumCard = styled(Box, {
     cursor: 'pointer',
     opacity: isActive ? 1 : 0.8,
     background: isBank
-        ? 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)'
-        : 'linear-gradient(135deg, #334155 0%, #0f172a 100%)',
+        ? 'linear-gradient(135deg, #a6a49d 0%, #0284c7 100%)'
+        : 'linear-gradient(135deg, #2c2d32 0%, #0e0f11 100%)',
     boxShadow: isActive
-        ? `0 10px 30px ${isBank ? 'rgba(14, 165, 233, 0.3)' : 'rgba(30, 41, 59, 0.3)'}`
+        ? `0 10px 30px ${isBank ? 'rgba(166, 164, 157, 0.3)' : 'rgba(24, 25, 28, 0.3)'}`
         : 'none',
     border: `1px solid ${alpha(theme.palette.common.white, 0.1)}`,
     '&:hover': {
         transform: 'translateY(-8px)',
-        boxShadow: `0 20px 40px ${isBank ? 'rgba(14, 165, 233, 0.4)' : 'rgba(30, 41, 59, 0.4)'}`,
+        boxShadow: `0 20px 40px ${isBank ? 'rgba(166, 164, 157, 0.4)' : 'rgba(24, 25, 28, 0.4)'}`,
         '& .card-actions': {
             opacity: 1,
             transform: 'translateY(0)',

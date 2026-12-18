@@ -48,13 +48,13 @@ interface ListResponse {
 const TYPE_META: Record<AnomalyType, { icon: React.ReactNode; tone: string }> = {
     price_hike: { icon: <TrendingUpIcon fontSize="small" />, tone: 'var(--n-warning)' },
     new_recurring: { icon: <AutorenewIcon fontSize="small" />, tone: 'var(--n-primary-500)' },
-    category_spike: { icon: <LocalFireDepartmentIcon fontSize="small" />, tone: '#ec4899' },
+    category_spike: { icon: <LocalFireDepartmentIcon fontSize="small" />, tone: '#a6a49d' },
 };
 
 const SEVERITY_TONE: Record<Severity, string> = {
     high: 'var(--n-error)',
     medium: 'var(--n-warning)',
-    low: '#94a3b8',
+    low: '#a6a49d',
 };
 
 const InsightsView: React.FC = () => {

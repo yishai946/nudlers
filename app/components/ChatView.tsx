@@ -51,8 +51,8 @@ const Sidebar = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     background: theme.palette.mode === 'dark'
-        ? 'rgba(15, 23, 42, 0.4)'
-        : 'rgba(248, 250, 252, 0.8)',
+        ? 'rgba(14, 15, 17, 0.4)'
+        : 'rgba(244, 243, 240, 0.8)',
     transition: 'all 0.3s ease',
     [theme.breakpoints.down('md')]: {
         width: 0,
@@ -308,11 +308,11 @@ const ChatView: React.FC = () => {
                             textTransform: 'none',
                             fontWeight: 600,
                             py: 1,
-                            borderColor: 'rgba(99, 102, 241, 0.3)',
+                            borderColor: 'rgba(134, 132, 125, 0.3)',
                             color: 'var(--n-primary-500)',
                             '&:hover': {
                                 borderColor: 'var(--n-primary-500)',
-                                backgroundColor: 'rgba(99, 102, 241, 0.04)',
+                                backgroundColor: 'rgba(134, 132, 125, 0.04)',
                             }
                         }}
                     >
@@ -338,12 +338,12 @@ const ChatView: React.FC = () => {
                                             borderRadius: '10px',
                                             '&.Mui-selected': {
                                                 backgroundColor: theme.palette.mode === 'dark'
-                                                    ? 'rgba(99, 102, 241, 0.15)'
-                                                    : 'rgba(99, 102, 241, 0.08)',
+                                                    ? 'rgba(134, 132, 125, 0.15)'
+                                                    : 'rgba(134, 132, 125, 0.08)',
                                                 '&:hover': {
                                                     backgroundColor: theme.palette.mode === 'dark'
-                                                        ? 'rgba(99, 102, 241, 0.2)'
-                                                        : 'rgba(99, 102, 241, 0.12)',
+                                                        ? 'rgba(134, 132, 125, 0.2)'
+                                                        : 'rgba(134, 132, 125, 0.12)',
                                                 }
                                             }
                                         }}
@@ -387,12 +387,12 @@ const ChatView: React.FC = () => {
                                 width: 80,
                                 height: 80,
                                 borderRadius: '24px',
-                                background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                background: 'linear-gradient(135deg, #86847d 0%, #86847d 100%)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 mb: 3,
-                                boxShadow: '0 8px 24px rgba(99, 102, 241, 0.2)'
+                                boxShadow: '0 8px 24px rgba(134, 132, 125, 0.2)'
                             }}>
                                 <ForumIcon sx={{ fontSize: 40, color: 'white' }} />
                             </Box>
@@ -436,8 +436,8 @@ const ChatView: React.FC = () => {
                                         height: 36,
                                         borderRadius: '10px',
                                         background: msg.role === 'user'
-                                            ? 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)'
-                                            : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                            ? 'linear-gradient(135deg, #a6a49d 0%, #c8c6bf 100%)'
+                                            : 'linear-gradient(135deg, #86847d 0%, #86847d 100%)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -450,7 +450,7 @@ const ChatView: React.FC = () => {
                                         borderRadius: msg.role === 'user' ? '20px 4px 20px 20px' : '4px 20px 20px 20px',
                                         maxWidth: '80%',
                                         background: msg.role === 'user'
-                                            ? 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)'
+                                            ? 'linear-gradient(135deg, #a6a49d 0%, #c8c6bf 100%)'
                                             : theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f8f9fa',
                                         color: msg.role === 'user' ? 'white' : 'text.primary',
                                         border: msg.role === 'user' ? 'none' : `1px solid ${theme.palette.divider}`,
@@ -518,10 +518,10 @@ const ChatView: React.FC = () => {
                                     width: 48,
                                     height: 48,
                                     borderRadius: '14px',
-                                    background: inputValue.trim() && !isLoading ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)' : 'rgba(0,0,0,0.05)',
+                                    background: inputValue.trim() && !isLoading ? 'linear-gradient(135deg, #86847d 0%, #86847d 100%)' : 'rgba(0,0,0,0.05)',
                                     color: 'white',
                                     '&:hover': {
-                                        background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                                        background: 'linear-gradient(135deg, #6b6963 0%, #6b6963 100%)',
                                         transform: 'translateY(-2px)'
                                     },
                                     '&.Mui-disabled': {

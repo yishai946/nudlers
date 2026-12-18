@@ -309,7 +309,7 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
           <TableBody>
             {groupByDate ? sortedDates.map(date => (
               <React.Fragment key={date}>
-                <TableRow sx={{ background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 1)' : '#f8fafc', position: 'sticky', top: 53, zIndex: 9 }}>
+                <TableRow sx={{ background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 1)' : '#f4f3f0', position: 'sticky', top: 53, zIndex: 9 }}>
                   <TableCell colSpan={7} sx={{ fontWeight: 700, p: 1 }}>{formatDateHeader(date)}</TableCell>
                 </TableRow>
                 {groupedTransactions[date].map((t) => {
@@ -471,16 +471,16 @@ const TransactionRow = React.memo(({
               size="small"
               onClick={(e) => { e.stopPropagation(); onToggleFavorite(transaction); }}
               sx={{
-                color: transaction.is_favorite ? '#fbbf24' : theme.palette.text.disabled,
+                color: transaction.is_favorite ? '#e0b65f' : theme.palette.text.disabled,
                 transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                 p: '4px',
                 '&:hover': {
                   transform: 'scale(1.2) rotate(5deg)',
-                  color: '#fbbf24',
-                  background: 'rgba(251, 191, 36, 0.08)'
+                  color: '#e0b65f',
+                  background: 'rgba(224, 182, 95, 0.08)'
                 },
                 '& svg': {
-                  filter: transaction.is_favorite ? 'drop-shadow(0 0 2px rgba(251, 191, 36, 0.4))' : 'none'
+                  filter: transaction.is_favorite ? 'drop-shadow(0 0 2px rgba(224, 182, 95, 0.4))' : 'none'
                 }
               }}
             >
@@ -551,7 +551,7 @@ const TransactionRow = React.memo(({
           {editingTransaction?.identifier === transaction.identifier ? (
             <>
               <Tooltip title={t('common:actions.save')}>
-                <IconButton onClick={handleSaveClick} sx={{ color: '#4ADE80' }}><CheckIcon /></IconButton>
+                <IconButton onClick={handleSaveClick} sx={{ color: '#3dbe7a' }}><CheckIcon /></IconButton>
               </Tooltip>
               <Tooltip title={t('common:actions.cancel')}>
                 <IconButton onClick={handleCancelClick} sx={{ color: 'var(--n-error)' }}><CloseIcon /></IconButton>
@@ -646,12 +646,12 @@ const TransactionMobileCardContent = ({
             size="small"
             onClick={(e) => { e.stopPropagation(); onToggleFavorite?.(); }}
             sx={{
-              color: transaction.is_favorite ? '#fbbf24' : theme.palette.text.disabled,
+              color: transaction.is_favorite ? '#e0b65f' : theme.palette.text.disabled,
               transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
               p: '4px',
               '&:hover': {
                 transform: 'scale(1.1)',
-                color: '#fbbf24',
+                color: '#e0b65f',
               }
             }}
           >
@@ -681,7 +681,7 @@ const TransactionMobileCardContent = ({
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
         {isEditing ? (
           <CategoryAutocomplete value={editCategory || ''} onChange={setEditCategory || (() => { })} options={availableCategories || []} applyToAll={applyToAll || false} onApplyToAllChange={setApplyToAll || (() => { })} showApplyToAll={editCategory !== transaction.category} />
-        ) : <Typography variant="caption" sx={{ color: 'var(--n-info)', background: 'rgba(59, 130, 246, 0.1)', p: '2px 8px', borderRadius: 1 }}>{transaction.category}</Typography>}
+        ) : <Typography variant="caption" sx={{ color: 'var(--n-info)', background: 'rgba(166, 164, 157, 0.1)', p: '2px 8px', borderRadius: 1 }}>{transaction.category}</Typography>}
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>

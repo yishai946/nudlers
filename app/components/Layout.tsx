@@ -215,34 +215,6 @@ const LayoutContent: React.FC<{
             marginRight: isDesktop ? `${(isOpen ? DRAWER_WIDTH : 0) + (contextValue.syncDrawerOpen ? contextValue.syncDrawerWidth : 0)}px` : 0,
           }}
         >
-          {/* Ambient Background Glows */}
-          <Box
-            sx={{
-              position: 'fixed',
-              top: '-10%',
-              left: '-10%',
-              width: '40%',
-              height: '40%',
-              background: 'radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 70%)',
-              zIndex: 0,
-              pointerEvents: 'none',
-              filter: 'blur(40px)',
-            }}
-          />
-          <Box
-            sx={{
-              position: 'fixed',
-              bottom: '-10%',
-              right: '-10%',
-              width: '40%',
-              height: '40%',
-              background: 'radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(236, 72, 153, 0) 70%)',
-              zIndex: 0,
-              pointerEvents: 'none',
-              filter: 'blur(40px)',
-            }}
-          />
-
           <ResponsiveAppBar
             currentView={currentView}
             onViewChange={handleViewChange}

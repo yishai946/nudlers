@@ -117,7 +117,7 @@ export default function ScrapeAuditView() {
             </Box>
             {/* Content Section */}
             <Box sx={{
-                background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.95)',
+                background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.7)' : 'rgba(255, 255, 255, 0.95)',
                 backdropFilter: 'blur(20px)',
                 borderRadius: '24px',
                 padding: '24px',

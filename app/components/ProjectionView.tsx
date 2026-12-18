@@ -380,7 +380,7 @@ export const ProjectionViewContent: React.FC<ProjectionViewContentProps> = ({
                                             .filter(br => selectedAccount === 'total' || br.account_number === selectedAccount)
                                             .map((br, i) => (
                                                 <Box key={`br-${i}`} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                                    <Box sx={{ p: 0.8, borderRadius: '10px', background: 'rgba(99, 102, 241, 0.1)', display: 'flex' }}>
+                                                    <Box sx={{ p: 0.8, borderRadius: '10px', background: 'rgba(134, 132, 125, 0.1)', display: 'flex' }}>
                                                         <RepeatIcon sx={{ fontSize: 18, color: 'primary.main' }} />
                                                     </Box>
                                                     <Box sx={{ flexGrow: 1 }}>
@@ -409,8 +409,8 @@ export const ProjectionViewContent: React.FC<ProjectionViewContentProps> = ({
                                             .filter(cc => selectedAccount === 'total' || cc.account_number === selectedAccount)
                                             .map((cc, i) => (
                                                 <Box key={`cc-${i}`} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                                    <Box sx={{ p: 0.8, borderRadius: '10px', background: 'rgba(236, 72, 153, 0.1)', display: 'flex' }}>
-                                                        <CreditCardIcon sx={{ fontSize: 18, color: '#ec4899' }} />
+                                                    <Box sx={{ p: 0.8, borderRadius: '10px', background: 'rgba(166, 164, 157, 0.1)', display: 'flex' }}>
+                                                        <CreditCardIcon sx={{ fontSize: 18, color: '#a6a49d' }} />
                                                     </Box>
                                                     <Box sx={{ flexGrow: 1 }}>
                                                         <Typography variant="body2" sx={{ fontWeight: 700 }}>{cc.displayName}</Typography>

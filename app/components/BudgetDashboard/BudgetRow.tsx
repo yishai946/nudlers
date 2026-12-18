@@ -52,7 +52,7 @@ const BudgetRow: React.FC<BudgetRowProps> = ({
                 position: 'relative',
                 border: isOverBudget ? '1px solid var(--n-error-opacity)' : '1px solid var(--n-border)',
                 background: isOverBudget
-                    ? 'linear-gradient(90deg, var(--n-bg-surface) 0%, rgba(239, 68, 68, 0.05) 100%)'
+                    ? 'linear-gradient(90deg, var(--n-bg-surface) 0%, rgba(229, 83, 61, 0.05) 100%)'
                     : 'var(--n-bg-surface)'
             }}
         >

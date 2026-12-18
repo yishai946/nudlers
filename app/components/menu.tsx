@@ -73,24 +73,15 @@ const StyledAppBar = styled(AppBar)(({ }) => ({
 }));
 
 const Logo = styled(Typography)({
-  fontFamily: "Inter, Outfit, sans-serif",
   fontWeight: 700,
-  letterSpacing: "-0.04em",
-  background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%)',
-  WebkitBackgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
-  backgroundClip: 'text',
+  letterSpacing: "-0.01em",
+  color: 'var(--n-text-primary)',
   textDecoration: "none",
   cursor: "pointer",
-  fontSize: '1.25rem',
+  fontSize: '1.15rem',
   display: 'flex',
   alignItems: 'center',
-  gap: '8px',
-  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-  '&:hover': {
-    transform: 'translateY(-2px)',
-    filter: 'brightness(1.2)',
-  },
+  gap: '10px',
 });
 
 
@@ -234,7 +225,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
                     mb: 0.25,
                     py: 0.5,
                     minHeight: 32,
-                    backgroundColor: currentView === item.view ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
+                    backgroundColor: currentView === item.view ? 'rgba(166, 164, 157, 0.15)' : 'transparent',
                     '&:hover': {
                       backgroundColor: theme.palette.action.hover,
                     },
@@ -287,7 +278,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
                     mb: 0.25,
                     py: 0.5,
                     minHeight: 32,
-                    backgroundColor: item.view && currentView === item.view ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
+                    backgroundColor: item.view && currentView === item.view ? 'rgba(166, 164, 157, 0.15)' : 'transparent',
                     '&:hover': {
                       backgroundColor: theme.palette.action.hover,
                     },
@@ -338,8 +329,8 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
               }}
             >
               <Image
-                src="/nudlers-logo.svg"
-                alt="Nudlers Logo"
+                src="/shekel-logo.svg"
+                alt="שקל"
                 width={32}
                 height={32}
                 style={{
@@ -348,7 +339,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
                   objectFit: 'contain'
                 }}
               />
-              Nudlers
+              שקל
             </Logo>
 
             <Box sx={{ flexGrow: 1 }} />
@@ -358,11 +349,11 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
               <IconButton
                 onClick={toggleAI}
                 sx={{
-                  color: isAIOpen ? '#8b5cf6' : 'text.primary',
-                  background: isAIOpen ? 'rgba(139, 92, 246, 0.1)' : 'transparent',
+                  color: isAIOpen ? '#86847d' : 'text.primary',
+                  background: isAIOpen ? 'rgba(134, 132, 125, 0.1)' : 'transparent',
                   transition: 'all 0.2s',
                   '&:hover': {
-                    background: 'rgba(139, 92, 246, 0.2)',
+                    background: 'rgba(134, 132, 125, 0.2)',
                     transform: 'scale(1.1)'
                   }
                 }}
@@ -375,10 +366,10 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
               <IconButton
                 onClick={() => { if (isVaultLocked) { setIsVaultModalOpen(true); } else { lockVault(); } }}
                 sx={{
-                  color: isVaultLocked ? '#f87171' : '#4ade80',
-                  background: isVaultLocked ? 'rgba(248, 113, 113, 0.05)' : 'rgba(74, 222, 128, 0.05)',
+                  color: isVaultLocked ? '#ec7a68' : '#3dbe7a',
+                  background: isVaultLocked ? 'rgba(236, 122, 104, 0.05)' : 'rgba(61, 190, 122, 0.05)',
                   '&:hover': {
-                    background: isVaultLocked ? 'rgba(248, 113, 113, 0.1)' : 'rgba(74, 222, 128, 0.1)',
+                    background: isVaultLocked ? 'rgba(236, 122, 104, 0.1)' : 'rgba(61, 190, 122, 0.1)',
                   }
                 }}
                 title={isVaultLocked ? t('tooltip.vaultLockedClickToUnlock') : t('tooltip.vaultUnlockedClickToLock')}
@@ -393,14 +384,14 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
 
             {/* Mobile Status Indicators */}
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, justifyContent: 'flex-end', alignItems: 'center', gap: 1 }}>
-              <IconButton onClick={toggleAI} sx={{ color: isAIOpen ? '#8b5cf6' : 'text.primary' }}>
+              <IconButton onClick={toggleAI} sx={{ color: isAIOpen ? '#86847d' : 'text.primary' }}>
                 <AutoAwesomeIcon />
               </IconButton>
               <VersionIndicator />
               <SyncStatusIndicator onClick={() => setSyncDrawerOpen(true)} />
               <IconButton
                 onClick={() => { if (isVaultLocked) { setIsVaultModalOpen(true); } else { lockVault(); } }}
-                sx={{ color: isVaultLocked ? '#f87171' : '#4ade80' }}
+                sx={{ color: isVaultLocked ? '#ec7a68' : '#3dbe7a' }}
                 title={isVaultLocked ? t('tooltip.vaultLocked') : t('tooltip.vaultUnlockedClickToLock')}
               >
                 {isVaultLocked ? <LockIcon /> : <LockOpenIcon />}
@@ -427,7 +418,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
             width: 250,
-            background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+            background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.9)' : 'rgba(255, 255, 255, 0.9)',
             backdropFilter: 'blur(12px)',
           },
         }}
@@ -445,7 +436,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
             width: 220,
-            background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.4)',
+            background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.4)' : 'rgba(255, 255, 255, 0.4)',
             backdropFilter: 'blur(10px)',
             borderRight: 'none',
             top: '48px', // Height of AppBar

@@ -169,7 +169,7 @@ const CategoryDashboard: React.FC = () => {
         <Box
           onScroll={handleScroll}
           sx={{
-            background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.95)',
+            background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(20px)',
             borderRadius: { xs: '20px', md: '32px' },
             padding: { xs: '12px', md: '32px' },
@@ -224,7 +224,7 @@ const CategoryDashboard: React.FC = () => {
             open={isModalOpen}
             onClose={() => setIsModalOpen(false)}
             data={modalData}
-            color={categoryColors[modalData?.type || 'expense'] || '#94a3b8'}
+            color={categoryColors[modalData?.type || 'expense'] || '#a6a49d'}
             setModalData={setModalData}
             currentMonth={`${selectedYear}-${selectedMonth}`}
           />

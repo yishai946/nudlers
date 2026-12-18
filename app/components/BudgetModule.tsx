@@ -128,7 +128,7 @@ const MinimalBudgetRow: React.FC<{
                             color: 'error.main',
                             fontSize: '0.6rem',
                             fontWeight: 700,
-                            bgcolor: 'rgba(239, 68, 68, 0.1)',
+                            bgcolor: 'rgba(229, 83, 61, 0.1)',
                             px: 0.6,
                             py: 0.1,
                             borderRadius: '4px',
@@ -169,7 +169,7 @@ const MinimalBudgetRow: React.FC<{
                             padding: '3px',
                             opacity: 0.3,
                             transition: 'all 0.2s',
-                            '&:hover': { opacity: 1, color: hasBudget ? 'primary.main' : 'success.main', bgcolor: hasBudget ? 'rgba(59, 130, 246, 0.1)' : 'rgba(34, 197, 94, 0.1)' }
+                            '&:hover': { opacity: 1, color: hasBudget ? 'primary.main' : 'success.main', bgcolor: hasBudget ? 'rgba(166, 164, 157, 0.1)' : 'rgba(61, 190, 122, 0.1)' }
                         }}
                     >
                         {hasBudget ? <EditIcon sx={{ fontSize: '13px' }} /> : <AddIcon sx={{ fontSize: '13px' }} />}
@@ -407,7 +407,7 @@ const BudgetModule: React.FC<BudgetModuleProps> = ({ onViewTransactions }) => {
     return (
         <Box sx={{
             mb: 2,
-            background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.95)',
+            background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(8px)',
             borderRadius: '20px',
             border: `1px solid ${theme.palette.divider}`,
@@ -429,7 +429,7 @@ const BudgetModule: React.FC<BudgetModuleProps> = ({ onViewTransactions }) => {
                     <SavingsIcon sx={{ color: 'primary.main', fontSize: 20 }} />
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: '0.85rem' }}>{t('budget.categoryBudgets')}</Typography>
                     <Box sx={{
-                        bgcolor: 'rgba(59, 130, 246, 0.1)',
+                        bgcolor: 'rgba(166, 164, 157, 0.1)',
                         color: 'primary.main',
                         px: 0.8,
                         py: 0.1,
@@ -453,8 +453,8 @@ const BudgetModule: React.FC<BudgetModuleProps> = ({ onViewTransactions }) => {
                             }}
                             sx={{
                                 color: 'primary.main',
-                                bgcolor: 'rgba(59, 130, 246, 0.05)',
-                                '&:hover': { bgcolor: 'rgba(59, 130, 246, 0.15)' }
+                                bgcolor: 'rgba(166, 164, 157, 0.05)',
+                                '&:hover': { bgcolor: 'rgba(166, 164, 157, 0.15)' }
                             }}
                         >
                             <AddIcon sx={{ fontSize: 18 }} />
@@ -507,7 +507,7 @@ const BudgetModule: React.FC<BudgetModuleProps> = ({ onViewTransactions }) => {
                                     '&:hover': {
                                         borderColor: 'primary.main',
                                         color: 'primary.main',
-                                        bgcolor: 'rgba(59, 130, 246, 0.05)'
+                                        bgcolor: 'rgba(166, 164, 157, 0.05)'
                                     }
                                 }}
                             >

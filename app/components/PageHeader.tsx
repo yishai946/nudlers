@@ -99,7 +99,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
             position: 'relative',
             overflow: 'hidden',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.04)',
-            background: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.4)' : 'rgba(255, 255, 255, 0.6)',
+            background: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.4)' : 'rgba(255, 255, 255, 0.6)',
             backdropFilter: 'blur(8px)',
         }} className="n-glass">
 
@@ -108,7 +108,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                 position: 'absolute',
                 top: -100, right: -100,
                 width: 400, height: 400,
-                background: 'radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(166, 164, 157, 0.08) 0%, transparent 70%)',
                 zIndex: 0,
                 pointerEvents: 'none'
             }} />
@@ -125,13 +125,13 @@ const PageHeader: React.FC<PageHeaderProps> = ({
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <Box sx={{
-                        background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                        background: 'linear-gradient(135deg, #a6a49d 0%, #86847d 100%)',
                         width: 56, height: 56,
                         borderRadius: '16px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 8px 16px rgba(59, 130, 246, 0.25)'
+                        boxShadow: '0 8px 16px rgba(166, 164, 157, 0.25)'
                     }}>
                         {icon}
                     </Box>
@@ -172,7 +172,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                         display: 'flex',
                         alignItems: 'center',
                         gap: 3,
-                        bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.5)' : 'rgba(255,255,255,0.5)',
+                        bgcolor: theme.palette.mode === 'dark' ? 'rgba(24, 25, 28, 0.5)' : 'rgba(255,255,255,0.5)',
                         borderRadius: '20px',
                         padding: '12px 24px',
                         border: `1px solid ${theme.palette.divider}`,
@@ -202,7 +202,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                     {showDateSelectors && onDateRangeModeChange && (
                         <div style={{
                             display: 'flex',
-                            background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.8)',
+                            background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.6)' : 'rgba(255, 255, 255, 0.8)',
                             padding: '4px',
                             borderRadius: '14px',
                             border: `1px solid ${theme.palette.divider}`
@@ -221,7 +221,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                                         background: dateRangeMode === mode.id ? 'var(--n-primary)' : 'transparent',
                                         color: dateRangeMode === mode.id ? '#ffffff' : theme.palette.text.secondary,
                                         transition: 'all 0.2s ease',
-                                        boxShadow: dateRangeMode === mode.id ? '0 2px 8px rgba(59, 130, 246, 0.3)' : 'none'
+                                        boxShadow: dateRangeMode === mode.id ? '0 2px 8px rgba(166, 164, 157, 0.3)' : 'none'
                                     }}
                                 >
                                     {mode.icon} {mode.label}
@@ -296,7 +296,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                             sx={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.8)',
+                                background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.6)' : 'rgba(255, 255, 255, 0.8)',
                                 padding: '4px 8px 4px 16px',
                                 borderRadius: '14px',
                                 border: `1px solid ${theme.palette.divider}`,
@@ -304,7 +304,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                                 maxWidth: '300px',
                                 height: '40px',
                                 transition: 'all 0.2s',
-                                '&:focus-within': { borderColor: 'primary.main', boxShadow: '0 0 0 2px rgba(59, 130, 246, 0.2)' }
+                                '&:focus-within': { borderColor: 'primary.main', boxShadow: '0 0 0 2px rgba(166, 164, 157, 0.2)' }
                             }}
                         >
                             <input
@@ -353,7 +353,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                 }}>
                     {dateRangeMode === 'billing' ? (
                         <span style={{
-                            background: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.1)',
+                            background: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : 'rgba(166, 164, 157, 0.1)',
                             padding: '6px 16px',
                             borderRadius: '12px',
                             border: `1px solid ${theme.palette.primary.main}`,
@@ -373,7 +373,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                         </span>
                     ) : (
                         <span style={{
-                            background: theme.palette.mode === 'dark' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.1)',
+                            background: theme.palette.mode === 'dark' ? 'rgba(166, 164, 157, 0.15)' : 'rgba(166, 164, 157, 0.1)',
                             padding: '6px 16px',
                             borderRadius: '12px',
                             border: `1px solid ${theme.palette.primary.main}`,

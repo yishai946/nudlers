@@ -29,7 +29,7 @@ const StatusDot = styled('div')<{ connected: boolean }>(({ connected }) => ({
   width: '8px',
   height: '8px',
   borderRadius: '50%',
-  backgroundColor: connected ? '#10B981' : '#EF4444',
+  backgroundColor: connected ? '#3dbe7a' : '#e5533d',
   position: 'relative',
   '&::after': {
     content: '""',
@@ -39,7 +39,7 @@ const StatusDot = styled('div')<{ connected: boolean }>(({ connected }) => ({
     right: -2,
     bottom: -2,
     borderRadius: '50%',
-    backgroundColor: connected ? '#10B981' : '#EF4444',
+    backgroundColor: connected ? '#3dbe7a' : '#e5533d',
     opacity: 0.4,
     animation: connected ? 'pulse 2s infinite' : 'none',
   },
@@ -61,7 +61,7 @@ const DatabaseIndicator: React.FC = () => {
         <StorageIcon
           sx={{
             fontSize: '16px',
-            color: theme.palette.mode === 'dark' ? '#94A3B8' : '#64748B'
+            color: theme.palette.mode === 'dark' ? '#a6a49d' : '#6b6963'
           }}
         />
         <StatusDot connected={isDbConnected} />

@@ -60,10 +60,10 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                     sx: {
                         borderRadius: '24px',
                         padding: '8px',
-                        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%)',
+                        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 243, 240, 0.98) 100%)',
                         backdropFilter: 'blur(20px)',
-                        boxShadow: '0 24px 64px rgba(239, 68, 68, 0.2)',
-                        border: '1px solid rgba(239, 68, 68, 0.2)',
+                        boxShadow: '0 24px 64px rgba(229, 83, 61, 0.2)',
+                        border: '1px solid rgba(229, 83, 61, 0.2)',
                     }
                 }
             }}>
@@ -79,11 +79,11 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                     width: '48px',
                     height: '48px',
                     borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                    background: 'linear-gradient(135deg, #e5533d 0%, #d1442f 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 8px 24px rgba(239, 68, 68, 0.3)'
+                    boxShadow: '0 8px 24px rgba(229, 83, 61, 0.3)'
                 }}>
                     <WarningAmberIcon sx={{ color: '#fff', fontSize: '28px' }} />
                 </Box>
@@ -94,12 +94,12 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                     marginTop: '16px',
                     padding: '20px',
                     borderRadius: '16px',
-                    background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.04) 100%)',
-                    border: '1px solid rgba(239, 68, 68, 0.15)'
+                    background: 'linear-gradient(135deg, rgba(229, 83, 61, 0.08) 0%, rgba(229, 83, 61, 0.04) 100%)',
+                    border: '1px solid rgba(229, 83, 61, 0.15)'
                 }}>
                     <Typography sx={{
                         fontSize: '14px',
-                        color: '#64748b',
+                        color: '#6b6963',
                         marginBottom: '16px',
                         fontWeight: 500
                     }}>
@@ -113,19 +113,19 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                         padding: '16px',
                         borderRadius: '12px',
                         background: 'rgba(255, 255, 255, 0.8)',
-                        border: '1px solid rgba(148, 163, 184, 0.2)'
+                        border: '1px solid rgba(166, 164, 157, 0.2)'
                     }}>
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                            <Typography sx={{ fontSize: '13px', color: '#6b6963', fontWeight: 600 }}>
                                 {t('deleteConfirm.fields.description')}
                             </Typography>
-                            <Typography sx={{ fontSize: '14px', color: '#1e293b', fontWeight: 600 }}>
+                            <Typography sx={{ fontSize: '14px', color: '#18191c', fontWeight: 600 }}>
                                 {transaction.name}
                             </Typography>
                         </Box>
 
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                            <Typography sx={{ fontSize: '13px', color: '#6b6963', fontWeight: 600 }}>
                                 {t('deleteConfirm.fields.amount')}
                             </Typography>
                             <Typography sx={{
@@ -138,24 +138,24 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                         </Box>
 
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                            <Typography sx={{ fontSize: '13px', color: '#6b6963', fontWeight: 600 }}>
                                 {t('deleteConfirm.fields.date')}
                             </Typography>
-                            <Typography sx={{ fontSize: '14px', color: '#1e293b', fontWeight: 600 }}>
+                            <Typography sx={{ fontSize: '14px', color: '#18191c', fontWeight: 600 }}>
                                 {dateUtils.formatDate(transaction.date)}
                             </Typography>
                         </Box>
 
                         {transaction.category && (
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <Typography sx={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                                <Typography sx={{ fontSize: '13px', color: '#6b6963', fontWeight: 600 }}>
                                     {t('deleteConfirm.fields.category')}
                                 </Typography>
                                 <Typography sx={{
                                     fontSize: '13px',
                                     color: 'var(--n-info)',
                                     fontWeight: 600,
-                                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                    backgroundColor: 'rgba(166, 164, 157, 0.1)',
                                     padding: '4px 10px',
                                     borderRadius: '6px'
                                 }}>
@@ -175,11 +175,11 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                         padding: '10px 20px',
                         textTransform: 'none',
                         fontWeight: 600,
-                        color: '#64748b',
-                        border: '1px solid rgba(148, 163, 184, 0.2)',
+                        color: '#6b6963',
+                        border: '1px solid rgba(166, 164, 157, 0.2)',
                         '&:hover': {
-                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
-                            border: '1px solid rgba(148, 163, 184, 0.3)',
+                            backgroundColor: 'rgba(166, 164, 157, 0.1)',
+                            border: '1px solid rgba(166, 164, 157, 0.3)',
                         }
                     }}
                 >
@@ -194,11 +194,11 @@ const DeleteConfirmationDialog: React.FC<DeleteConfirmationDialogProps> = ({
                         padding: '10px 20px',
                         textTransform: 'none',
                         fontWeight: 600,
-                        background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                        boxShadow: '0 4px 16px rgba(239, 68, 68, 0.3)',
+                        background: 'linear-gradient(135deg, #e5533d 0%, #d1442f 100%)',
+                        boxShadow: '0 4px 16px rgba(229, 83, 61, 0.3)',
                         '&:hover': {
-                            background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
-                            boxShadow: '0 6px 20px rgba(239, 68, 68, 0.4)',
+                            background: 'linear-gradient(135deg, #d1442f 0%, #b23a28 100%)',
+                            boxShadow: '0 6px 20px rgba(229, 83, 61, 0.4)',
                         }
                     }}
                 >
