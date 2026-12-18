@@ -1,10 +1,11 @@
 {
   "section": {
-    "views": "תצוגות",
-    "settings": "הגדרות"
+    "views": "פירוט",
+    "settings": "ניהול",
+    "main": "ראשי"
   },
   "view": {
-    "flow": "תזרים",
+    "flow": "היום",
     "summary": "סיכום",
     "transactions": "עסקאות",
     "breakdown": "פירוט",
@@ -12,13 +13,20 @@
     "recurring": "הוצאות קבועות",
     "projection": "תחזית",
     "audit": "יומן סנכרון",
-    "accounts": "חשבונות"
+    "accounts": "חשבונות",
+    "cashflow": "החודש",
+    "plan": "תקציב",
+    "fixed": "קבועים",
+    "assets": "נכסים",
+    "monitor": "התראות",
+    "budgetManage": "הגדרת תקציבים"
   },
   "menu": {
     "categories": "קטגוריות",
     "cards": "כרטיסים",
     "backup": "גיבוי",
-    "settings": "הגדרות"
+    "settings": "הגדרות",
+    "sync": "סנכרון"
   },
   "tooltip": {
     "aiAssistant": "עוזר AI",

@@ -27,9 +27,15 @@ const ProjectionView = dynamic(() => import("./ProjectionView"), { ssr: false })
 const AccountsView = dynamic(() => import("./AccountsView"), { ssr: false });
 const VaultLockScreen = dynamic(() => import("./VaultLockScreen"), { ssr: false });
 const InsightsView = dynamic(() => import("./InsightsView"), { ssr: false });
-const CashflowHome = dynamic(() => import("./CashflowHome"), { ssr: false });
+const TodayScreen = dynamic(() => import("./money/screens").then((m) => m.TodayScreen), { ssr: false });
+const MonthScreen = dynamic(() => import("./money/screens").then((m) => m.MonthScreen), { ssr: false });
+const PlanScreen = dynamic(() => import("./money/screens").then((m) => m.PlanScreen), { ssr: false });
+const FixedScreen = dynamic(() => import("./money/screens").then((m) => m.FixedScreen), { ssr: false });
+const AssetsScreen = dynamic(() => import("./money/screens").then((m) => m.AssetsScreen), { ssr: false });
+const AlertsScreen = dynamic(() => import("./money/screens").then((m) => m.AlertsScreen), { ssr: false });
+const MobileTabs = dynamic(() => import("./money/MobileTabs"), { ssr: false });
 
-type ViewType = 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
+export type ViewType = 'flow' | 'cashflow' | 'plan' | 'fixed' | 'assets' | 'monitor' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
 
 // Screen context for AI Assistant
 interface ScreenContext {
@@ -134,7 +140,17 @@ const Layout: React.FC<LayoutProps> = ({ children, defaultView = 'flow' }) => {
   const renderView = () => {
     switch (currentView) {
       case 'flow':
-        return <CashflowHome />;
+        return <TodayScreen />;
+      case 'cashflow':
+        return <MonthScreen />;
+      case 'plan':
+        return <PlanScreen />;
+      case 'fixed':
+        return <FixedScreen />;
+      case 'assets':
+        return <AssetsScreen />;
+      case 'monitor':
+        return <AlertsScreen />;
       case 'summary':
         return <MonthlySummary />;
       case 'budget':
@@ -223,6 +239,7 @@ const LayoutContent: React.FC<{
             component="main"
             sx={{
               marginTop: { xs: '56px', md: '48px' },
+              paddingBottom: { xs: '76px', md: 0 },
               flex: 1,
               zIndex: 1,
               position: 'relative',
@@ -234,6 +251,7 @@ const LayoutContent: React.FC<{
             </ErrorBoundary>
           </Box>
           {currentView !== 'chat' && <Footer />}
+          {!isDesktop && <MobileTabs current={currentView} onChange={handleViewChange} />}
           <AIAssistant screenContext={screenContext} />
           <GlobalEasterEggManager />
         </Box>

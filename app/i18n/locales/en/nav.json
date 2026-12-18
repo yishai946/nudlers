@@ -1,10 +1,11 @@
 {
   "section": {
-    "views": "Views",
-    "settings": "Settings"
+    "views": "Details",
+    "settings": "Manage",
+    "main": "Main"
   },
   "view": {
-    "flow": "Cash flow",
+    "flow": "Today",
     "summary": "Summary",
     "transactions": "Transactions",
     "breakdown": "Breakdown",
@@ -12,13 +13,20 @@
     "recurring": "Recurring",
     "projection": "Projection",
     "audit": "Audit",
-    "accounts": "Accounts"
+    "accounts": "Accounts",
+    "cashflow": "Month",
+    "plan": "Budget",
+    "fixed": "Fixed",
+    "assets": "Assets",
+    "monitor": "Alerts",
+    "budgetManage": "Set budgets"
   },
   "menu": {
     "categories": "Categories",
     "cards": "Cards",
     "backup": "Backup",
-    "settings": "Settings"
+    "settings": "Settings",
+    "sync": "Sync"
   },
   "tooltip": {
     "aiAssistant": "AI Assistant",

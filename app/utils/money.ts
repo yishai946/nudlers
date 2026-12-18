@@ -2,8 +2,13 @@
 // charges, budget lines (set or proposed), upcoming events, the money-flow split
 // and the attention list. Nothing here fetches or writes data.
 
-import type { Cashflow, FixedItem, MoneyEvent, RecurringRow } from "./cashflow";
+import type { Cashflow, MoneyEvent, RecurringRow } from "./cashflow";
 import { day0, parseLocalDate } from "./cashflow";
+import { CARD_SETTLEMENT_RULES } from "./flowClassification";
+
+const BILL_RX = CARD_SETTLEMENT_RULES.map((r: { pattern: string }) => new RegExp(r.pattern, "i"));
+/** A bank debit that pays a credit card bill. Its purchases already show from the card, so the screens leave it out. */
+export const isCardBill = (name: string) => BILL_RX.some((rx: RegExp) => rx.test(name || ""));
 
 export interface DescRow {
     description?: string | null;
@@ -99,17 +104,15 @@ export function spendByCategory(rows: DescRow[], fixedNames: string[]): CatSpend
         .sort((a, b) => b.amount - a.amount);
 }
 
-const median = (xs: number[]) => {
-    const s = [...xs].sort((a, b) => a - b);
-    if (!s.length) return 0;
-    const m = Math.floor(s.length / 2);
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+/** A single purchase this big is a one-off (a trip, a laptop), not a monthly habit. */
+export const ONE_OFF = 1500;
 const roundUp50 = (v: number) => Math.max(100, Math.ceil(v / 50) * 50);
 
 /**
  * Budget lines for this month. A budget set in the app wins; otherwise the line
- * gets a proposal: the median of the previous months, so one trip doesn't inflate it.
+ * gets a proposal: the average of the previous months. One-off big purchases are
+ * left out of the history beforehand (see ONE_OFF), so a trip doesn't inflate it.
  */
 export function budgetLines(current: CatSpend[], history: CatSpend[][], set: BudgetRow[]): BudgetLine[] {
     const setMap = new Map(set.map((b) => [b.category, num(b.budget_limit)]));
@@ -124,9 +127,9 @@ export function budgetLines(current: CatSpend[], history: CatSpend[][], set: Bud
         }
         if (cat === "Uncategorized") return;
         const past = history.map((h) => h.find((c) => c.category === cat)?.amount || 0);
-        const med = median(past);
-        if (med < 40 && spent < 40) return;
-        lines.push({ category: cat, spent, limit: roundUp50(med || spent), proposed: true });
+        const avg = mean(past);
+        if (avg < 40 && spent < 40) return;
+        lines.push({ category: cat, spent, limit: roundUp50(Math.max(avg, spent > 0 && avg < 40 ? spent : 0)), proposed: true });
     });
     return lines.sort((a, b) => b.limit - a.limit);
 }
@@ -196,7 +199,7 @@ const ISSUERS: Array<{ vendor: string; words: string[]; label: string }> = [
 export function buildAlerts(input: {
     lines: BudgetLine[];
     anomalies: Anomaly[];
-    fixed: FixedItem[];
+    bills: Array<{ name: string; amount: number }>;
     accounts: AccountRow[];
     uncategorized: CatSpend | undefined;
     syncedAt: string | null;
@@ -239,7 +242,7 @@ export function buildAlerts(input: {
     const vendors = new Set(input.accounts.map((a) => a.vendor));
     ISSUERS.forEach((iss) => {
         if (vendors.has(iss.vendor)) return;
-        const f = input.fixed.find((x) => iss.words.some((w) => x.name.toLowerCase().includes(w)));
+        const f = input.bills.find((x) => iss.words.some((w) => x.name.toLowerCase().includes(w)));
         if (!f) return;
         out.push({
             key: "blind:" + iss.vendor,

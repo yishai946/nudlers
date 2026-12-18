@@ -28,7 +28,6 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import BackupIcon from '@mui/icons-material/Backup';
 import TimelineIcon from '@mui/icons-material/Timeline';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 
 import dynamic from 'next/dynamic';
@@ -58,8 +57,8 @@ const SyncStatusModal = dynamic(() => import('./SyncStatusModal'), { ssr: false 
 
 
 interface ResponsiveAppBarProps {
-  currentView?: 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
-  onViewChange?: (view: 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights') => void;
+  currentView?: ViewType;
+  onViewChange?: (view: ViewType) => void;
 }
 
 
@@ -86,7 +85,17 @@ const Logo = styled(Typography)({
 
 
 
-import { useView } from "./Layout";
+import { useView, type ViewType } from "./Layout";
+import { useMoney } from "./money/useMoney";
+import Badge from "@mui/material/Badge";
+import NotificationsNoneRounded from "@mui/icons-material/NotificationsNoneRounded";
+import HomeRounded from "@mui/icons-material/HomeRounded";
+import SwapVertRounded from "@mui/icons-material/SwapVertRounded";
+import DonutLargeRounded from "@mui/icons-material/DonutLargeRounded";
+import EventRepeatRounded from "@mui/icons-material/EventRepeatRounded";
+import SavingsRounded from "@mui/icons-material/SavingsRounded";
+import SyncRounded from "@mui/icons-material/SyncRounded";
+import TrackChangesIcon from "@mui/icons-material/TrackChanges";
 
 
 
@@ -156,28 +165,41 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [syncDrawerOpen, isAIOpen, setSyncDrawerOpen, toggleAI]);
 
-  const viewMenuItems = [
-    { label: t('view.flow'), icon: <AccountBalanceWalletIcon />, view: 'flow' as const, color: 'var(--n-primary)' },
-    { label: t('view.summary'), icon: <SummarizeIcon />, view: 'summary' as const, color: 'var(--n-primary)' },
-    { label: t('view.transactions'), icon: <DashboardIcon />, view: 'dashboard' as const, color: 'var(--n-primary)' },
-    { label: t('view.breakdown'), icon: <ViewListIcon />, view: 'breakdown' as const, color: 'var(--n-primary)' },
-    { label: t('view.insights'), icon: <InsightsIcon />, view: 'insights' as const, color: 'var(--n-primary)' },
-    { label: t('view.recurring'), icon: <RepeatIcon />, view: 'recurring' as const, color: 'var(--n-primary)' },
-    { label: t('view.projection'), icon: <TimelineIcon />, view: 'projection' as const, color: 'var(--n-primary)' },
+  const { model: money } = useMoney();
+  const alertCount = money?.alerts.length ?? 0;
 
-    { label: t('view.audit'), icon: <HistoryIcon />, view: 'audit' as const, color: 'var(--n-primary)' },
+  type Item = { label: string; icon: React.ReactNode; view?: ViewType; action?: () => void; color?: string };
+  const mainMenuItems: Item[] = [
+    { label: t('view.flow'), icon: <HomeRounded />, view: 'flow' },
+    { label: t('view.cashflow'), icon: <SwapVertRounded />, view: 'cashflow' },
+    { label: t('view.plan'), icon: <DonutLargeRounded />, view: 'plan' },
+    { label: t('view.fixed'), icon: <EventRepeatRounded />, view: 'fixed' },
+    { label: t('view.assets'), icon: <SavingsRounded />, view: 'assets' },
+    { label: t('view.monitor'), icon: <NotificationsNoneRounded />, view: 'monitor' },
   ];
-
-
-  const settingsMenuItems: Array<{ label: string; icon: React.ReactNode; action?: () => void; view?: 'accounts'; color?: string }> = [
-    { label: t('view.accounts'), icon: <PersonIcon />, view: 'accounts' as const, color: 'var(--n-primary)' },
-    { label: t('menu.categories'), icon: <SettingsIcon />, action: () => setIsCategoryManagementOpen(true) },
+  const viewMenuItems: Item[] = [
+    { label: t('view.transactions'), icon: <DashboardIcon />, view: 'dashboard' },
+    { label: t('view.summary'), icon: <SummarizeIcon />, view: 'summary' },
+    { label: t('view.breakdown'), icon: <ViewListIcon />, view: 'breakdown' },
+    { label: t('view.insights'), icon: <InsightsIcon />, view: 'insights' },
+    { label: t('view.recurring'), icon: <RepeatIcon />, view: 'recurring' },
+    { label: t('view.projection'), icon: <TimelineIcon />, view: 'projection' },
+    { label: t('view.budgetManage'), icon: <TrackChangesIcon />, view: 'budget' },
+    { label: t('view.audit'), icon: <HistoryIcon />, view: 'audit' },
+  ];
+  const settingsMenuItems: Item[] = [
+    { label: t('view.accounts'), icon: <PersonIcon />, view: 'accounts' },
     { label: t('menu.cards'), icon: <CreditCardIcon />, action: () => setIsCardVendorsOpen(true) },
+    { label: t('menu.sync'), icon: <SyncRounded />, action: () => setSyncDrawerOpen(true) },
+    { label: t('menu.categories'), icon: <SettingsIcon />, action: () => setIsCategoryManagementOpen(true) },
     { label: t('menu.backup'), icon: <BackupIcon />, action: () => setIsBackupOpen(true) },
     { label: t('menu.settings'), icon: <TuneIcon />, action: () => setIsSettingsOpen(true) },
   ];
-
-
+  const sections: Array<{ title: string; items: Item[] }> = [
+    { title: t('section.main'), items: mainMenuItems },
+    { title: t('section.views'), items: viewMenuItems },
+    { title: t('section.settings'), items: settingsMenuItems },
+  ];
 
   // Shared drawer content component
   const drawerContent = (isMobile: boolean) => (
@@ -204,106 +226,54 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
         scrollbarWidth: 'none',  /* Firefox */
         msOverflowStyle: 'none',  /* IE and Edge */
       }}>
-        {/* Views Section */}
-        <Box sx={{ p: 1, pb: 0 }}>
-          <Typography sx={{ px: 2, py: 0.5, fontSize: '10px', color: 'text.secondary', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            {t('section.views')}
-          </Typography>
-          <List disablePadding>
-            {viewMenuItems.map((item) => (
-              <ListItem key={item.label} disablePadding>
-                <ListItemButton
-                  onClick={() => {
-                    onViewChange?.(item.view);
-                    if (isMobile) {
-                      handleDrawerToggle();
-                    }
-                  }}
-                  sx={{
-                    borderRadius: '8px',
-                    mx: 1,
-                    mb: 0.25,
-                    py: 0.5,
-                    minHeight: 32,
-                    backgroundColor: currentView === item.view ? 'rgba(166, 164, 157, 0.15)' : 'transparent',
-                    '&:hover': {
-                      backgroundColor: theme.palette.action.hover,
-                    },
-                  }}
-                >
-                  <ListItemIcon sx={{ color: currentView === item.view ? item.color : 'text.secondary', minWidth: 32, '& .MuiSvgIcon-root': { fontSize: 18 } }}>
-                    {item.icon}
-                  </ListItemIcon>
-                  <ListItemText
-                    primary={item.label}
-                    sx={{
-                      m: 0,
-                      '& .MuiTypography-root': {
-                        fontSize: '0.8125rem',
-                        fontWeight: currentView === item.view ? 600 : 500,
-                        color: currentView === item.view ? theme.palette.primary.main : theme.palette.text.secondary,
-                      },
-                    }}
-                  />
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-        </Box>
-
-        <Divider sx={{ my: 0.5 }} />
-
-        {/* Settings Section */}
-        <Box sx={{ p: 1, pb: 0 }}>
-          <Typography sx={{ px: 2, py: 0.5, fontSize: '10px', color: 'text.secondary', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            {t('section.settings')}
-          </Typography>
-          <List disablePadding>
-            {settingsMenuItems.map((item) => (
-              <ListItem key={item.label} disablePadding>
-                <ListItemButton
-                  onClick={() => {
-                    if (item.view) {
-                      onViewChange?.(item.view);
-                    } else if (item.action) {
-                      item.action();
-                    }
-                    if (isMobile) {
-                      handleDrawerToggle();
-                    }
-                  }}
-                  sx={{
-                    borderRadius: '8px',
-                    mx: 1,
-                    mb: 0.25,
-                    py: 0.5,
-                    minHeight: 32,
-                    backgroundColor: item.view && currentView === item.view ? 'rgba(166, 164, 157, 0.15)' : 'transparent',
-                    '&:hover': {
-                      backgroundColor: theme.palette.action.hover,
-                    },
-                  }}
-                >
-                  <ListItemIcon sx={{ color: item.view && currentView === item.view ? (item.color || 'text.secondary') : 'text.secondary', minWidth: 32, '& .MuiSvgIcon-root': { fontSize: 18 } }}>
-                    {item.icon}
-                  </ListItemIcon>
-                  <ListItemText
-                    primary={item.label}
-                    sx={{
-                      m: 0,
-                      '& .MuiTypography-root': {
-                        fontSize: '0.8125rem',
-                        fontWeight: item.view && currentView === item.view ? 600 : 500,
-                        color: item.view && currentView === item.view ? theme.palette.primary.main : theme.palette.text.secondary,
-                      },
-                    }}
-                  />
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-        </Box>
-
+        {sections.map((sec, si) => (
+          <Box key={sec.title} sx={{ p: 1, pb: 0 }}>
+            {si > 0 && <Divider sx={{ my: 0.5 }} />}
+            <Typography sx={{ px: 2, py: 0.75, fontSize: '12px', color: 'text.secondary', fontWeight: 500 }}>
+              {sec.title}
+            </Typography>
+            <List disablePadding>
+              {sec.items.map((item) => {
+                const active = !!item.view && currentView === item.view;
+                return (
+                  <ListItem key={item.label} disablePadding>
+                    <ListItemButton
+                      onClick={() => {
+                        if (item.view) onViewChange?.(item.view);
+                        else item.action?.();
+                        if (isMobile) handleDrawerToggle();
+                      }}
+                      sx={{
+                        borderRadius: '10px',
+                        mx: 1,
+                        mb: 0.25,
+                        py: 0.6,
+                        minHeight: 36,
+                        backgroundColor: active ? 'var(--n-bg-surface-alt)' : 'transparent',
+                        '&:hover': { backgroundColor: theme.palette.action.hover },
+                      }}
+                    >
+                      <ListItemIcon sx={{ color: active ? 'text.primary' : 'text.secondary', minWidth: 32, '& .MuiSvgIcon-root': { fontSize: 19 } }}>
+                        {item.view === 'monitor' ? <Badge badgeContent={alertCount} color="warning" max={9}>{item.icon}</Badge> : item.icon}
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={item.label}
+                        sx={{
+                          m: 0,
+                          '& .MuiTypography-root': {
+                            fontSize: '0.875rem',
+                            fontWeight: active ? 700 : 500,
+                            color: active ? theme.palette.text.primary : theme.palette.text.secondary,
+                          },
+                        }}
+                      />
+                    </ListItemButton>
+                  </ListItem>
+                );
+              })}
+            </List>
+          </Box>
+        ))}
       </Box>
 
     </Box>
@@ -346,11 +316,14 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
 
             {/* Desktop Actions - Only status indicators */}
             <Box sx={{ flexGrow: 0, display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: '8px' }}>
+              <IconButton onClick={() => onViewChange?.('monitor')} sx={{ color: 'text.primary' }} title={t('view.monitor')}>
+                <Badge badgeContent={alertCount} color="warning" max={9}><NotificationsNoneRounded /></Badge>
+              </IconButton>
               <IconButton
                 onClick={toggleAI}
                 sx={{
-                  color: isAIOpen ? '#86847d' : 'text.primary',
-                  background: isAIOpen ? 'rgba(134, 132, 125, 0.1)' : 'transparent',
+                  color: 'text.primary',
+                  background: isAIOpen ? 'var(--n-bg-surface-alt)' : 'transparent',
                   transition: 'all 0.2s',
                   '&:hover': {
                     background: 'rgba(134, 132, 125, 0.2)',
@@ -384,6 +357,9 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
 
             {/* Mobile Status Indicators */}
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, justifyContent: 'flex-end', alignItems: 'center', gap: 1 }}>
+              <IconButton onClick={() => onViewChange?.('monitor')} sx={{ color: 'text.primary' }} title={t('view.monitor')}>
+                <Badge badgeContent={alertCount} color="warning" max={9}><NotificationsNoneRounded /></Badge>
+              </IconButton>
               <IconButton onClick={toggleAI} sx={{ color: isAIOpen ? '#86847d' : 'text.primary' }}>
                 <AutoAwesomeIcon />
               </IconButton>
@@ -418,7 +394,7 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
             width: 250,
-            background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+            background: 'var(--n-bg-main)',
             backdropFilter: 'blur(12px)',
           },
         }}
@@ -436,9 +412,10 @@ function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppB
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
             width: 220,
-            background: theme.palette.mode === 'dark' ? 'rgba(14, 15, 17, 0.4)' : 'rgba(255, 255, 255, 0.4)',
+            background: 'var(--n-bg-main)',
             backdropFilter: 'blur(10px)',
             borderRight: 'none',
+            borderLeft: '1px solid var(--n-border)',
             top: '48px', // Height of AppBar
             height: 'calc(100vh - 48px)',
           },

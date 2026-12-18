@@ -4,7 +4,7 @@ import {
     type Cashflow, type ProjectionDay, type RecurringRow, type SummaryRow, type Totals,
 } from "../../utils/cashflow";
 import {
-    budgetLines, buildAlerts, catLabel, flowSplit, spendByCategory, upcomingEvents,
+    ONE_OFF, budgetLines, buildAlerts, catLabel, flowSplit, isCardBill, spendByCategory, upcomingEvents,
     type AccountRow, type Alert, type Anomaly, type BudgetLine, type BudgetRow, type CatSpend, type DescRow, type FlowNode, type Upcoming,
 } from "../../utils/money";
 
@@ -97,21 +97,34 @@ function fetchRaw(today: Date, force = false): Promise<Raw> {
 
 export function buildModel(raw: Raw, today: Date): MoneyModel | null {
     if (!raw.projection.length) return null;
-    const cf = buildCashflow({ today, monthToDate: raw.mtd, recurring: raw.recurring, projection: raw.projection });
+    // Card bills paid from the bank are left out everywhere: the card's own purchases already show them.
+    const bills: Array<{ name: string; amount: number }> = [];
+    const seenBill = new Set<string>();
+    const projection: ProjectionDay[] = raw.projection.map((d) => ({
+        ...d,
+        ccPayments: [],
+        bankRecurring: (d.bankRecurring || []).filter((r) => {
+            if (!isCardBill(r.name)) return true;
+            if (!seenBill.has(r.name)) { seenBill.add(r.name); bills.push({ name: r.name, amount: Math.abs(Number(r.amount) || 0) }); }
+            return false;
+        }),
+    }));
+    const recurring = raw.recurring.filter((r) => !isCardBill(r.name));
+    const cf = buildCashflow({ today, monthToDate: raw.mtd, recurring, projection });
     const days = raw.projection.map((d) => parseLocalDate(d.date));
     const bal = raw.projection.map((d) => Number(d.totalBalance) || 0);
     const weekStart = addD(today, -today.getDay());
     const weekSpent = variableInRange(raw.wk, cf.fixed, weekStart, today);
     const weekAllowance = Math.max(0, cf.perDayBudget * 7);
-    const fixedNames = [...cf.fixed.map((f) => f.name), ...raw.recurring.map((r) => r.name)];
+    const fixedNames = [...cf.fixed.map((f) => f.name), ...recurring.map((r) => r.name)];
     const cats = spendByCategory(raw.desc, fixedNames);
-    const prevCats = raw.prevDesc.map((d) => spendByCategory(d, fixedNames));
+    const prevCats = raw.prevDesc.map((d) => spendByCategory(d.filter((r) => Math.abs(Number(r.amount) || 0) < ONE_OFF), fixedNames));
     const lines = budgetLines(cats, prevCats, raw.budgets);
-    const events = projectionEvents(raw.projection);
-    const upcoming = upcomingEvents(events, raw.recurring, today, 30);
+    const events = projectionEvents(projection);
+    const upcoming = upcomingEvents(events, recurring, today, 30);
     const flow = flowSplit(cf, cats, lines);
     const alerts = buildAlerts({
-        lines, anomalies: raw.anomalies, fixed: cf.fixed, accounts: raw.accounts,
+        lines, anomalies: raw.anomalies, bills, accounts: raw.accounts,
         uncategorized: cats.find((c) => c.category === "Uncategorized"), syncedAt: raw.syncedAt, today,
     });
     const net = (t: Totals) => t.income - t.bank - t.card;

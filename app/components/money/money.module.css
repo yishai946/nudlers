@@ -1,0 +1,408 @@
+/* "שקל" money screens: one number first, details on demand. Colours come from design-tokens.css (--m-*). */
+.root {
+    direction: rtl;
+    font-family: var(--m-font);
+    color: var(--m-ink);
+    background: var(--m-bg);
+    min-height: 100%;
+    padding: 8px 16px 112px;
+}
+.wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.wide {
+    max-width: 1180px;
+}
+.n {
+    font-family: var(--m-num);
+    font-feature-settings: "tnum" 1;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* hero: the one number */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 30px 8px 14px;
+}
+.heroLabel {
+    font-size: 17px;
+    color: var(--m-mu);
+}
+.heroNum {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+.heroNum b {
+    font-family: var(--m-num);
+    font-feature-settings: "tnum" 1;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-size: clamp(64px, 18vw, 96px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+}
+.heroNum span {
+    font-size: 28px;
+    color: var(--m-mu);
+}
+.heroLine {
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 340px;
+}
+.chip {
+    align-self: center;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 15px;
+    background: var(--m-s1);
+}
+.chipIn {
+    composes: chip;
+    background: rgba(61, 190, 122, 0.12);
+    color: var(--m-in);
+}
+.chipOut {
+    composes: chip;
+    background: rgba(229, 83, 61, 0.12);
+    color: var(--m-out);
+}
+
+/* lines and cards */
+.line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--m-s1);
+    border-radius: 18px;
+    padding: 15px 16px;
+    font-size: 16px;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: right;
+    width: 100%;
+}
+button.line {
+    cursor: pointer;
+}
+button.line:hover {
+    background: var(--m-s2);
+}
+.dotText {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: none;
+}
+.card {
+    background: var(--m-s1);
+    border-radius: 22px;
+    padding: 18px 16px;
+}
+.cardHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.cardHead h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+.sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--m-mu);
+    line-height: 1.5;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--m-s2);
+    font-size: 15px;
+}
+.row:first-of-type {
+    border-top: 0;
+}
+.amt {
+    font-family: var(--m-num);
+    font-feature-settings: "tnum" 1;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.muted {
+    color: var(--m-mu);
+}
+.inC {
+    color: var(--m-in);
+}
+.outC {
+    color: var(--m-out);
+}
+.ambC {
+    color: var(--m-amb);
+}
+
+/* details on demand */
+.more {
+    background: transparent;
+    border-radius: 22px;
+}
+.more > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--m-mu);
+    border-radius: 999px;
+}
+.more > summary::-webkit-details-marker {
+    display: none;
+}
+.more > summary:hover {
+    color: var(--m-ink);
+}
+.more > summary::after {
+    content: "›";
+    display: inline-block;
+    transform: rotate(90deg);
+    transition: transform 0.15s ease;
+}
+.more[open] > summary::after {
+    transform: rotate(-90deg);
+}
+.moreBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+/* bars */
+.bar {
+    position: relative;
+    display: block;
+    height: 8px;
+    background: var(--m-s3);
+    border-radius: 999px;
+}
+.barFill {
+    position: absolute;
+    inset: 0 0 0 auto;
+    border-radius: 999px;
+}
+.barMark {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    background: var(--m-ink);
+    opacity: 0.55;
+}
+.stack {
+    display: flex;
+    height: 18px;
+    border-radius: 7px;
+    overflow: hidden;
+    gap: 2px;
+}
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12px;
+    color: var(--m-mu);
+    margin-top: 10px;
+}
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--m-s2);
+    border-radius: 10px;
+    padding: 4px 0;
+    width: 48px;
+    flex: none;
+}
+.date small {
+    font-size: 10px;
+    color: var(--m-mu);
+}
+.date b {
+    font-family: var(--m-num);
+    font-size: 13px;
+    font-weight: 600;
+}
+.evRow {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--m-s2);
+}
+.evRow:first-of-type {
+    border-top: 0;
+}
+.evName {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 15px;
+}
+.evName > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.evName small {
+    font-size: 12px;
+    color: var(--m-mu);
+}
+
+.alert {
+    background: var(--m-s1);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.alertTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.btn {
+    align-self: flex-start;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--m-ink);
+    background: var(--m-s2);
+    border: 0;
+    border-radius: 999px;
+    padding: 0 14px;
+    min-height: 40px;
+    cursor: pointer;
+}
+.btn:hover {
+    background: var(--m-s3);
+}
+.note {
+    background: var(--m-s2);
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+.err {
+    background: rgba(229, 83, 61, 0.12);
+    color: var(--m-out);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+.wait {
+    text-align: center;
+    color: var(--m-mu);
+    padding: 60px 0;
+}
+.svg {
+    display: block;
+    width: 100%;
+    direction: ltr;
+}
+.grid2 {
+    display: grid;
+    gap: 12px;
+}
+@media (min-width: 1100px) {
+    .grid2 {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+/* mobile tab bar */
+.tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    display: flex;
+    background: color-mix(in srgb, var(--m-bg) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--m-s2);
+    padding: 8px 4px calc(10px + env(safe-area-inset-bottom, 0px));
+    direction: rtl;
+    font-family: var(--m-font);
+}
+.tabs button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    color: var(--m-dim);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 48px;
+    cursor: pointer;
+}
+.tabs button[aria-current="page"] {
+    color: var(--m-ink);
+    font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+    .more > summary::after {
+        transition: none;
+    }
+}

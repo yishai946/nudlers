@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { isCardBill } from "../utils/money";
 import { Box, Typography, CircularProgress, Chip, IconButton, Tooltip as MuiTooltip } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { LineChart } from '@mui/x-charts/LineChart';
 import PageHeader from './PageHeader';
 import TimelineIcon from '@mui/icons-material/Timeline';
-import CreditCardIcon from '@mui/icons-material/CreditCard';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import BlockIcon from '@mui/icons-material/Block';
 import AddIcon from '@mui/icons-material/Add';
@@ -344,7 +344,8 @@ export const ProjectionViewContent: React.FC<ProjectionViewContentProps> = ({
                         }}
                     >
                         {data.map((day, idx) => {
-                            const movements = [...day.bankRecurring, ...day.ccPayments].filter(m => selectedAccount === 'total' || m.account_number === selectedAccount);
+                            // Card bills paid from the bank are left out of the list: the card's own purchases already show them.
+                            const movements = day.bankRecurring.filter(m => !isCardBill(m.name)).filter(m => selectedAccount === 'total' || m.account_number === selectedAccount);
                             if (movements.length === 0) return null;
 
                             return (
@@ -377,6 +378,7 @@ export const ProjectionViewContent: React.FC<ProjectionViewContentProps> = ({
 
                                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                                         {day.bankRecurring
+                                            .filter(br => !isCardBill(br.name))
                                             .filter(br => selectedAccount === 'total' || br.account_number === selectedAccount)
                                             .map((br, i) => (
                                                 <Box key={`br-${i}`} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -405,22 +407,6 @@ export const ProjectionViewContent: React.FC<ProjectionViewContentProps> = ({
                                                 </Box>
                                             ))}
 
-                                        {day.ccPayments
-                                            .filter(cc => selectedAccount === 'total' || cc.account_number === selectedAccount)
-                                            .map((cc, i) => (
-                                                <Box key={`cc-${i}`} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                                    <Box sx={{ p: 0.8, borderRadius: '10px', background: 'rgba(166, 164, 157, 0.1)', display: 'flex' }}>
-                                                        <CreditCardIcon sx={{ fontSize: 18, color: '#a6a49d' }} />
-                                                    </Box>
-                                                    <Box sx={{ flexGrow: 1 }}>
-                                                        <Typography variant="body2" sx={{ fontWeight: 700 }}>{cc.displayName}</Typography>
-                                                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('projection.ccSettlement', { count: cc.count })}</Typography>
-                                                    </Box>
-                                                    <Typography variant="body2" color={cc.amount < 0 ? "error.main" : "success.main"} sx={{ fontWeight: 800 }}>
-                                                        {cc.amount > 0 ? '+' : ''}{formatCurrency(cc.amount)}
-                                                    </Typography>
-                                                </Box>
-                                            ))}
                                     </Box>
                                 </Box>
                             );
