@@ -4,6 +4,7 @@
     "settings": "הגדרות"
   },
   "view": {
+    "flow": "תזרים",
     "summary": "סיכום",
     "transactions": "עסקאות",
     "breakdown": "פירוט",

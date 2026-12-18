@@ -27,8 +27,9 @@ const ProjectionView = dynamic(() => import("./ProjectionView"), { ssr: false })
 const AccountsView = dynamic(() => import("./AccountsView"), { ssr: false });
 const VaultLockScreen = dynamic(() => import("./VaultLockScreen"), { ssr: false });
 const InsightsView = dynamic(() => import("./InsightsView"), { ssr: false });
+const CashflowHome = dynamic(() => import("./CashflowHome"), { ssr: false });
 
-type ViewType = 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
+type ViewType = 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
 
 // Screen context for AI Assistant
 interface ScreenContext {
@@ -85,7 +86,7 @@ interface LayoutProps {
   defaultView?: ViewType;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, defaultView = 'summary' }) => {
+const Layout: React.FC<LayoutProps> = ({ children, defaultView = 'flow' }) => {
   const [currentView, setCurrentView] = useState<ViewType>(defaultView);
   const [screenContext, setScreenContext] = useState<ScreenContext>({ view: 'summary' });
   const [syncDrawerOpen, setSyncDrawerOpen] = useState(false);
@@ -132,6 +133,8 @@ const Layout: React.FC<LayoutProps> = ({ children, defaultView = 'summary' }) =>
 
   const renderView = () => {
     switch (currentView) {
+      case 'flow':
+        return <CashflowHome />;
       case 'summary':
         return <MonthlySummary />;
       case 'budget':

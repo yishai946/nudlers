@@ -4,6 +4,7 @@
     "settings": "Settings"
   },
   "view": {
+    "flow": "Cash flow",
     "summary": "Summary",
     "transactions": "Transactions",
     "breakdown": "Breakdown",

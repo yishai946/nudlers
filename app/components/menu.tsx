@@ -28,6 +28,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import BackupIcon from '@mui/icons-material/Backup';
 import TimelineIcon from '@mui/icons-material/Timeline';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 
 import dynamic from 'next/dynamic';
@@ -57,8 +58,8 @@ const SyncStatusModal = dynamic(() => import('./SyncStatusModal'), { ssr: false 
 
 
 interface ResponsiveAppBarProps {
-  currentView?: 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
-  onViewChange?: (view: 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights') => void;
+  currentView?: 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights';
+  onViewChange?: (view: 'flow' | 'dashboard' | 'summary' | 'budget' | 'chat' | 'audit' | 'recurring' | 'design' | 'breakdown' | 'projection' | 'accounts' | 'insights') => void;
 }
 
 
@@ -98,7 +99,7 @@ import { useView } from "./Layout";
 
 
 
-function ResponsiveAppBar({ currentView = 'summary', onViewChange }: ResponsiveAppBarProps) {
+function ResponsiveAppBar({ currentView = 'flow', onViewChange }: ResponsiveAppBarProps) {
   const theme = useTheme();
   const { t } = useTranslation('nav');
   const { toggleColorMode, mode } = useColorMode();
@@ -165,7 +166,7 @@ function ResponsiveAppBar({ currentView = 'summary', onViewChange }: ResponsiveA
   }, [syncDrawerOpen, isAIOpen, setSyncDrawerOpen, toggleAI]);
 
   const viewMenuItems = [
-
+    { label: t('view.flow'), icon: <AccountBalanceWalletIcon />, view: 'flow' as const, color: 'var(--n-primary)' },
     { label: t('view.summary'), icon: <SummarizeIcon />, view: 'summary' as const, color: 'var(--n-primary)' },
     { label: t('view.transactions'), icon: <DashboardIcon />, view: 'dashboard' as const, color: 'var(--n-primary)' },
     { label: t('view.breakdown'), icon: <ViewListIcon />, view: 'breakdown' as const, color: 'var(--n-primary)' },
